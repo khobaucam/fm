@@ -8543,7 +8543,7 @@ screen interaction_result(worker, interaction, message_index=0, show_image_only=
         add Solid("#000000"):
             xsize _ir_sw
             ysize _ir_sh
-        if media_file and isinstance(media_file, str) and media_file.lower().endswith(('.webm', '.mp4')):
+        if media_file and isinstance(media_file, str) and media_file.lower().endswith(('.webm', '.mp4')) and not getattr(store, "fm_safe_mode", False):
             add Movie(
                 play=media_file,
                 size=(1920, 1080),
@@ -8774,7 +8774,7 @@ screen take_a_walk_result(stage=0):
         add Solid("#000000dd")
         
         # Show interaction image/video
-        if bg_image and bg_image.lower().endswith(('.webm', '.mp4')):
+        if bg_image and bg_image.lower().endswith(('.webm', '.mp4')) and not getattr(store, "fm_safe_mode", False):
             add Movie(
                 play=bg_image,
                 size=(1920, 1080),

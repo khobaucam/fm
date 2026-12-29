@@ -288,5 +288,87 @@ class RecruitmentExamineAssignmentTests(unittest.TestCase):
         self.assertLess(scrub_at, clear_at)
 
 
+class TrainingMasochistFinalStepTests(unittest.TestCase):
+    """Masochist must be defined at training's final step for high rebels.
+
+    The flow is refuse -> command -> second refusal -> punished, and the
+    acceptance roll (comfort bonus + 100 - rebelliousness) funnels
+    high-rebelliousness workers into that final punished outcome. It is
+    training's only Masochist source (trait_chance); every real training
+    entry must define it there, and the roll must actually grant it.
+    """
+
+    def test_every_entry_defines_masochist_at_final_step(self):
+        entries = load_json("game/data/interactions/interactions_training.json")
+        checked = 0
+        for entry in entries:
+            if entry.get("id") == "_training_flow_copy":
+                continue
+            checked += 1
+            punished = (entry.get("training_results") or {}).get("punished") or {}
+            chances = punished.get("trait_chance") or []
+            mas = next((c for c in chances if str(c.get("trait")) == "Masochist"), None)
+            self.assertIsNotNone(mas, entry.get("id"))
+            self.assertGreater(int(mas.get("chance_percent", 0)), 0, entry.get("id"))
+        self.assertEqual(checked, 29)
+
+    def test_trait_roll_grants_masochist_on_hit(self):
+        source = read("game/scripts/workers/worker_training.rpy")
+        granted = []
+
+        def add_trait_with_duration(worker, name, duration):
+            worker.setdefault("traits", []).append(name)
+            granted.append((name, duration))
+
+        worker = {"name": "Test", "traits": []}
+        namespace = {
+            "store": SimpleNamespace(add_trait_with_duration=add_trait_with_duration),
+            "renpy": SimpleNamespace(
+                random=SimpleNamespace(randint=lambda lo, hi: lo),
+                log=lambda *a: None,
+            ),
+            "training_resolve_worker": lambda w: w,
+            "content_object_is_restricted": lambda tdef: False,
+            "persistent": SimpleNamespace(nsfw_enabled=True),
+        }
+        extract_function(source, "training_trait_chance_entry_name", namespace)
+        extract_function(source, "_worker_has_trait_named", namespace)
+        fn = extract_function(source, "training_try_trait_chances", namespace)
+        changes = {}
+        fn(worker, [{"trait": "Masochist", "chance_percent": 3}], changes)
+        self.assertEqual(granted, [("Masochist", 0)])
+        self.assertEqual(changes.get("traits_from_training"), ["Masochist"])
+        self.assertIn("Masochist", worker["traits"])
+
+
+class CrashDiagnosticsTests(unittest.TestCase):
+    """Intermittent hard crashes must leave evidence behind.
+
+    Native crashes bypass Ren'Py's traceback.txt and log.txt is truncated
+    on every launch, so options.rpy installs faulthandler + excepthooks
+    appending to fm_crash.log, and every Movie display site stays behind
+    the fm_safe_mode gate.
+    """
+
+    def test_options_installs_faulthandler_and_excepthooks(self):
+        source = read("game/scripts/core/options.rpy")
+        self.assertIn("faulthandler.enable", source)
+        self.assertIn("fm_crash.log", source)
+        self.assertIn("_fm_sys.excepthook = _fm_excepthook", source)
+        self.assertIn("_fm_threading.excepthook = _fm_thread_excepthook", source)
+
+    def test_every_movie_site_is_safe_mode_gated(self):
+        for rel in ("game/scripts/core/screens.rpy", "game/scripts/events/events.rpy"):
+            lines = read(rel).splitlines()
+            for i, line in enumerate(lines):
+                if "Movie(" not in line:
+                    continue
+                window = lines[max(0, i - 2):i]
+                self.assertTrue(
+                    any("fm_safe_mode" in w for w in window),
+                    "%s:%d Movie site is not gated by fm_safe_mode" % (rel, i + 1),
+                )
+
+
 if __name__ == "__main__":
     unittest.main()

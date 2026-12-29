@@ -65,6 +65,49 @@ init python:
         config.has_voice = False
         renpy.log("SAFE MODE: sound/music/voice disabled by FM_SAFE_MODE (video backgrounds will use stills).")
 
+    # Crash diagnostics (fork): hard/native crashes bypass Ren'Py's
+    # traceback.txt, and log.txt is truncated on every launch, so
+    # intermittent crashes used to leave no evidence at all. faulthandler
+    # dumps the stack on fatal signals; the excepthooks mirror uncaught
+    # Python/thread exceptions. Everything appends to fm_crash.log in the
+    # game directory and survives across sessions.
+    try:
+        import faulthandler as _fm_faulthandler
+        import sys as _fm_sys
+        import threading as _fm_threading
+        import traceback as _fm_traceback
+        _fm_crash_file = open(_fm_os.path.join(config.gamedir, "fm_crash.log"), "a", buffering=1, encoding="utf-8", errors="replace")
+        _fm_crash_file.write("\n=== session start ===\n")
+        _fm_crash_file.flush()
+        _fm_faulthandler.enable(file=_fm_crash_file)
+
+        def _fm_write_crash(title, exc_type, exc_value, exc_tb):
+            try:
+                _fm_crash_file.write("\n--- %s ---\n" % title)
+                _fm_traceback.print_exception(exc_type, exc_value, exc_tb, file=_fm_crash_file)
+                _fm_crash_file.flush()
+            except Exception:
+                pass
+
+        _fm_prev_excepthook = _fm_sys.excepthook
+
+        def _fm_excepthook(exc_type, exc_value, exc_tb):
+            _fm_write_crash("uncaught exception", exc_type, exc_value, exc_tb)
+            _fm_prev_excepthook(exc_type, exc_value, exc_tb)
+
+        _fm_sys.excepthook = _fm_excepthook
+
+        def _fm_thread_excepthook(args):
+            _fm_write_crash("thread exception (%s)" % getattr(args, "thread", "?"), args.exc_type, args.exc_value, args.exc_traceback)
+
+        _fm_threading.excepthook = _fm_thread_excepthook
+        renpy.log("CRASH DIAGNOSTICS: faulthandler + excepthooks append to fm_crash.log")
+    except Exception as _fm_diag_error:
+        try:
+            renpy.log("CRASH DIAGNOSTICS unavailable: %r" % (_fm_diag_error,))
+        except Exception:
+            pass
+
 
 
 ## To allow the user to play a test sound on the sound or voice channel,

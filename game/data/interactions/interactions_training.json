@@ -3090,7 +3090,13 @@
         "effect": {
           "rebelliousness": -3,
           "joy": -5
-        }
+        },
+        "trait_chance": [
+          {
+            "trait": "Masochist",
+            "chance_percent": 3
+          }
+        ]
       },
       "learn_fail": {
         "skill_uses": 0,
@@ -3216,7 +3222,13 @@
         "effect": {
           "rebelliousness": -3,
           "joy": -5
-        }
+        },
+        "trait_chance": [
+          {
+            "trait": "Masochist",
+            "chance_percent": 3
+          }
+        ]
       },
       "learn_fail": {
         "skill_uses": 0,
@@ -3342,7 +3354,13 @@
         "effect": {
           "rebelliousness": -3,
           "joy": -5
-        }
+        },
+        "trait_chance": [
+          {
+            "trait": "Masochist",
+            "chance_percent": 3
+          }
+        ]
       },
       "learn_fail": {
         "skill_uses": 0,

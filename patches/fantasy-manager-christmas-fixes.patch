@@ -1,31 +1,27 @@
-From 588d992b7629e1dea31bc8260b4507229acb5307 Mon Sep 17 00:00:00 2001
+From a498eb47dfdb8b189d109bcceb20f3712fa1451a Mon Sep 17 00:00:00 2001
 From: Arena Agent <agent@arena.invalid>
-Date: Tue, 29 Dec 2026 22:22:56 +0000
+Date: Tue, 29 Dec 2026 23:16:18 +0000
 Subject: [PATCH] fix: recruitment sentinel crash, log-spam gates, Christmas
  features
 
-Changes on top of the current upstream base. See docs/CHRISTMAS_FIXES_2026-12-29.md in the khobaucam/fm repo.
-
-Follow-up: role assignment from Examine Worker no longer ends
-recruitment (_fm_void_call wraps the True/False-returning assignment
-helpers at screen call sites; unhired candidates are scrubbed from
-buildings when recruitment ends).
+Changes on top of the current upstream base. See
+docs/CHRISTMAS_FIXES_2026-12-29.md in the khobaucam/fm repo.
 ---
  Fantasy_Manager_Safe_Mode.cmd                 |  14 +
- docs/CHRISTMAS_FIXES_2026-12-29.md            | 183 ++++++
+ docs/CHRISTMAS_FIXES_2026-12-29.md            | 203 ++++++
  .../events/events_character_arcs_sfw.json     | 249 ++++++++
  game/data/events/events_special.json          | 105 +++-
  .../recruit/event_recruit_unique_workers.json |  82 +++
- .../interactions/interactions_training.json   | 557 +++++++++++++++++-
+ .../interactions/interactions_training.json   | 581 +++++++++++++++++-
  game/data/personal_time_scenes.json           |  62 ++
  game/data/workers/workers_nsfw_unique.json    |  50 +-
  game/data/workers/workers_sfw_unique.json     |  50 +-
  game/scripts/config.rpy                       |   4 +-
  game/scripts/core/gameplay_improvements.rpy   |  70 +++
  .../scripts/core/gameplay_improvements_ui.rpy |  10 +-
- game/scripts/core/options.rpy                 |  14 +
+ game/scripts/core/options.rpy                 |  57 ++
  game/scripts/core/personal_time.rpy           | 154 +++++
- game/scripts/core/screens.rpy                 |  65 +-
+ game/scripts/core/screens.rpy                 |  69 ++-
  game/scripts/events/event_visuals.rpy         | 261 +++++---
  game/scripts/events/events.rpy                |   4 +-
  game/scripts/events/events_logic.rpy          |  12 +-
@@ -39,9 +35,9 @@ buildings when recruitment ends).
  game/scripts/workers/worker_interactions.rpy  |   6 +-
  game/scripts/yvara/yvara_complete.rpy         |   8 +-
  tests/fixtures/event_arc_reviews.json         |  18 +
- tests/test_christmas_update_contracts.py      | 292 +++++++++
+ tests/test_christmas_update_contracts.py      | 374 +++++++++++
  tests/test_event_presentation_contracts.py    |   2 +-
- 30 files changed, 2319 insertions(+), 195 deletions(-)
+ 30 files changed, 2487 insertions(+), 200 deletions(-)
  create mode 100644 Fantasy_Manager_Safe_Mode.cmd
  create mode 100644 docs/CHRISTMAS_FIXES_2026-12-29.md
  create mode 100644 game/data/personal_time_scenes.json
@@ -70,10 +66,10 @@ index 0000000..c055ae7
 +)
 diff --git a/docs/CHRISTMAS_FIXES_2026-12-29.md b/docs/CHRISTMAS_FIXES_2026-12-29.md
 new file mode 100644
-index 0000000..d0b873b
+index 0000000..1b11f10
 --- /dev/null
 +++ b/docs/CHRISTMAS_FIXES_2026-12-29.md
-@@ -0,0 +1,183 @@
+@@ -0,0 +1,203 @@
 +# Christmas fixes & feature implementation — 29 December 2026
 +
 +Built on upstream `Horologist1/fantasy-manager` @ `3421a17` (0.9.6.2t1),
@@ -257,6 +253,26 @@ index 0000000..d0b873b
 +detaches such a candidate when recruitment ends; hired workers are never
 +touched. It runs in both flow exits (start + resume), before the
 +recruitment context is cleared.
++
++## 9. Follow-up: Masochist defined at training's final step + crash diagnostics
++
++Training resolves refuse → command → second refusal → **punished**, and
++the acceptance roll (comfort bonus + 100 − rebelliousness) funnels
++high-rebelliousness workers into that final step. The `punished` outcome
++is training's only Masochist source (3% `trait_chance`), and the three
++SFW entries (`training_sfw_service/_agility/_charm`) were the only ones
++missing that definition. They now define the same 3% Masochist chance at
++the final step; with NSFW content disabled the trait roll itself still
++refuses NSFW traits, so this only takes effect when NSFW is enabled —
++matching every other entry.
++
++Intermittent hard crashes left no evidence: native crashes bypass
++Ren'Py's `traceback.txt`, and `log.txt` is truncated on every launch (the
++crash session's log is overwritten by the next run). `options.rpy` now
++installs faulthandler plus sys/threading excepthooks appending to
++`game/fm_crash.log`, which survives across sessions; the two remaining
++ungated `Movie(...)` display sites in `screens.rpy` got the same
++`fm_safe_mode` gate as the other three.
 diff --git a/game/data/events/events_character_arcs_sfw.json b/game/data/events/events_character_arcs_sfw.json
 index 9ffae7f..9e96e29 100644
 --- a/game/data/events/events_character_arcs_sfw.json
@@ -823,10 +839,55 @@ index 8830c20..f913d06 100644
      ]
    }
 diff --git a/game/data/interactions/interactions_training.json b/game/data/interactions/interactions_training.json
-index 88b0d94..0474820 100644
+index 88b0d94..f88d900 100644
 --- a/game/data/interactions/interactions_training.json
 +++ b/game/data/interactions/interactions_training.json
-@@ -3443,5 +3443,560 @@
+@@ -3090,7 +3090,13 @@
+         "effect": {
+           "rebelliousness": -3,
+           "joy": -5
+-        }
++        },
++        "trait_chance": [
++          {
++            "trait": "Masochist",
++            "chance_percent": 3
++          }
++        ]
+       },
+       "learn_fail": {
+         "skill_uses": 0,
+@@ -3216,7 +3222,13 @@
+         "effect": {
+           "rebelliousness": -3,
+           "joy": -5
+-        }
++        },
++        "trait_chance": [
++          {
++            "trait": "Masochist",
++            "chance_percent": 3
++          }
++        ]
+       },
+       "learn_fail": {
+         "skill_uses": 0,
+@@ -3342,7 +3354,13 @@
+         "effect": {
+           "rebelliousness": -3,
+           "joy": -5
+-        }
++        },
++        "trait_chance": [
++          {
++            "trait": "Masochist",
++            "chance_percent": 3
++          }
++        ]
+       },
+       "learn_fail": {
+         "skill_uses": 0,
+@@ -3443,5 +3461,560 @@
          "money": "Money"
        }
      }
@@ -1709,10 +1770,10 @@ index 08cb6f6..64a52ad 100644
  
          # Return button inset onto the parchment, top-right (same as worker_history_popup)
 diff --git a/game/scripts/core/options.rpy b/game/scripts/core/options.rpy
-index c273e92..00ea95a 100644
+index c273e92..06e1e2e 100644
 --- a/game/scripts/core/options.rpy
 +++ b/game/scripts/core/options.rpy
-@@ -52,6 +52,20 @@ define config.has_sound = True
+@@ -52,6 +52,63 @@ define config.has_sound = True
  define config.has_music = True
  define config.has_voice = True
  
@@ -1728,6 +1789,49 @@ index c273e92..00ea95a 100644
 +        config.has_music = False
 +        config.has_voice = False
 +        renpy.log("SAFE MODE: sound/music/voice disabled by FM_SAFE_MODE (video backgrounds will use stills).")
++
++    # Crash diagnostics (fork): hard/native crashes bypass Ren'Py's
++    # traceback.txt, and log.txt is truncated on every launch, so
++    # intermittent crashes used to leave no evidence at all. faulthandler
++    # dumps the stack on fatal signals; the excepthooks mirror uncaught
++    # Python/thread exceptions. Everything appends to fm_crash.log in the
++    # game directory and survives across sessions.
++    try:
++        import faulthandler as _fm_faulthandler
++        import sys as _fm_sys
++        import threading as _fm_threading
++        import traceback as _fm_traceback
++        _fm_crash_file = open(_fm_os.path.join(config.gamedir, "fm_crash.log"), "a", buffering=1, encoding="utf-8", errors="replace")
++        _fm_crash_file.write("\n=== session start ===\n")
++        _fm_crash_file.flush()
++        _fm_faulthandler.enable(file=_fm_crash_file)
++
++        def _fm_write_crash(title, exc_type, exc_value, exc_tb):
++            try:
++                _fm_crash_file.write("\n--- %s ---\n" % title)
++                _fm_traceback.print_exception(exc_type, exc_value, exc_tb, file=_fm_crash_file)
++                _fm_crash_file.flush()
++            except Exception:
++                pass
++
++        _fm_prev_excepthook = _fm_sys.excepthook
++
++        def _fm_excepthook(exc_type, exc_value, exc_tb):
++            _fm_write_crash("uncaught exception", exc_type, exc_value, exc_tb)
++            _fm_prev_excepthook(exc_type, exc_value, exc_tb)
++
++        _fm_sys.excepthook = _fm_excepthook
++
++        def _fm_thread_excepthook(args):
++            _fm_write_crash("thread exception (%s)" % getattr(args, "thread", "?"), args.exc_type, args.exc_value, args.exc_traceback)
++
++        _fm_threading.excepthook = _fm_thread_excepthook
++        renpy.log("CRASH DIAGNOSTICS: faulthandler + excepthooks append to fm_crash.log")
++    except Exception as _fm_diag_error:
++        try:
++            renpy.log("CRASH DIAGNOSTICS unavailable: %r" % (_fm_diag_error,))
++        except Exception:
++            pass
 +
 +
  
@@ -1894,7 +1998,7 @@ index 0000000..52b57dc
 +                action Return()
 +    key "K_BACKSPACE" action Return()
 diff --git a/game/scripts/core/screens.rpy b/game/scripts/core/screens.rpy
-index d72e47c..6611220 100644
+index d72e47c..f8782da 100644
 --- a/game/scripts/core/screens.rpy
 +++ b/game/scripts/core/screens.rpy
 @@ -1835,6 +1835,15 @@ screen load():
@@ -1986,6 +2090,24 @@ index d72e47c..6611220 100644
                                      Hide("building_selection"),
                                      If(return_to_workers, Show("workers"), NullAction())
                                  ]
+@@ -8532,7 +8543,7 @@ screen interaction_result(worker, interaction, message_index=0, show_image_only=
+         add Solid("#000000"):
+             xsize _ir_sw
+             ysize _ir_sh
+-        if media_file and isinstance(media_file, str) and media_file.lower().endswith(('.webm', '.mp4')):
++        if media_file and isinstance(media_file, str) and media_file.lower().endswith(('.webm', '.mp4')) and not getattr(store, "fm_safe_mode", False):
+             add Movie(
+                 play=media_file,
+                 size=(1920, 1080),
+@@ -8763,7 +8774,7 @@ screen take_a_walk_result(stage=0):
+         add Solid("#000000dd")
+         
+         # Show interaction image/video
+-        if bg_image and bg_image.lower().endswith(('.webm', '.mp4')):
++        if bg_image and bg_image.lower().endswith(('.webm', '.mp4')) and not getattr(store, "fm_safe_mode", False):
+             add Movie(
+                 play=bg_image,
+                 size=(1920, 1080),
 @@ -9053,28 +9064,25 @@ screen adjust_comfort(worker):
                              text "Adjust Comfort:" size font_size(24) color gui.journal_text_color
                              hbox:
@@ -3501,10 +3623,10 @@ index 994e80b..02e3e5b 100644
  }
 diff --git a/tests/test_christmas_update_contracts.py b/tests/test_christmas_update_contracts.py
 new file mode 100644
-index 0000000..7a91c87
+index 0000000..fbea369
 --- /dev/null
 +++ b/tests/test_christmas_update_contracts.py
-@@ -0,0 +1,292 @@
+@@ -0,0 +1,374 @@
 +"""Contracts for the 2026-12-29 fixes + Christmas-update features.
 +
 +Covers the crash root cause from the 0.9.6.2 traceback (a bare Return()
@@ -3793,6 +3915,88 @@ index 0000000..7a91c87
 +        clear_at = source.index('clear_restricted_recruitment_context("resume_complete")')
 +        # Resume path must scrub while current_recruitment_worker is still set.
 +        self.assertLess(scrub_at, clear_at)
++
++
++class TrainingMasochistFinalStepTests(unittest.TestCase):
++    """Masochist must be defined at training's final step for high rebels.
++
++    The flow is refuse -> command -> second refusal -> punished, and the
++    acceptance roll (comfort bonus + 100 - rebelliousness) funnels
++    high-rebelliousness workers into that final punished outcome. It is
++    training's only Masochist source (trait_chance); every real training
++    entry must define it there, and the roll must actually grant it.
++    """
++
++    def test_every_entry_defines_masochist_at_final_step(self):
++        entries = load_json("game/data/interactions/interactions_training.json")
++        checked = 0
++        for entry in entries:
++            if entry.get("id") == "_training_flow_copy":
++                continue
++            checked += 1
++            punished = (entry.get("training_results") or {}).get("punished") or {}
++            chances = punished.get("trait_chance") or []
++            mas = next((c for c in chances if str(c.get("trait")) == "Masochist"), None)
++            self.assertIsNotNone(mas, entry.get("id"))
++            self.assertGreater(int(mas.get("chance_percent", 0)), 0, entry.get("id"))
++        self.assertEqual(checked, 29)
++
++    def test_trait_roll_grants_masochist_on_hit(self):
++        source = read("game/scripts/workers/worker_training.rpy")
++        granted = []
++
++        def add_trait_with_duration(worker, name, duration):
++            worker.setdefault("traits", []).append(name)
++            granted.append((name, duration))
++
++        worker = {"name": "Test", "traits": []}
++        namespace = {
++            "store": SimpleNamespace(add_trait_with_duration=add_trait_with_duration),
++            "renpy": SimpleNamespace(
++                random=SimpleNamespace(randint=lambda lo, hi: lo),
++                log=lambda *a: None,
++            ),
++            "training_resolve_worker": lambda w: w,
++            "content_object_is_restricted": lambda tdef: False,
++            "persistent": SimpleNamespace(nsfw_enabled=True),
++        }
++        extract_function(source, "training_trait_chance_entry_name", namespace)
++        extract_function(source, "_worker_has_trait_named", namespace)
++        fn = extract_function(source, "training_try_trait_chances", namespace)
++        changes = {}
++        fn(worker, [{"trait": "Masochist", "chance_percent": 3}], changes)
++        self.assertEqual(granted, [("Masochist", 0)])
++        self.assertEqual(changes.get("traits_from_training"), ["Masochist"])
++        self.assertIn("Masochist", worker["traits"])
++
++
++class CrashDiagnosticsTests(unittest.TestCase):
++    """Intermittent hard crashes must leave evidence behind.
++
++    Native crashes bypass Ren'Py's traceback.txt and log.txt is truncated
++    on every launch, so options.rpy installs faulthandler + excepthooks
++    appending to fm_crash.log, and every Movie display site stays behind
++    the fm_safe_mode gate.
++    """
++
++    def test_options_installs_faulthandler_and_excepthooks(self):
++        source = read("game/scripts/core/options.rpy")
++        self.assertIn("faulthandler.enable", source)
++        self.assertIn("fm_crash.log", source)
++        self.assertIn("_fm_sys.excepthook = _fm_excepthook", source)
++        self.assertIn("_fm_threading.excepthook = _fm_thread_excepthook", source)
++
++    def test_every_movie_site_is_safe_mode_gated(self):
++        for rel in ("game/scripts/core/screens.rpy", "game/scripts/events/events.rpy"):
++            lines = read(rel).splitlines()
++            for i, line in enumerate(lines):
++                if "Movie(" not in line:
++                    continue
++                window = lines[max(0, i - 2):i]
++                self.assertTrue(
++                    any("fm_safe_mode" in w for w in window),
++                    "%s:%d Movie site is not gated by fm_safe_mode" % (rel, i + 1),
++                )
 +
 +
 +if __name__ == "__main__":

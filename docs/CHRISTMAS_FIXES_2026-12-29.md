@@ -181,3 +181,23 @@ would otherwise linger in a building's `assigned_servants` as a ghost.
 detaches such a candidate when recruitment ends; hired workers are never
 touched. It runs in both flow exits (start + resume), before the
 recruitment context is cleared.
+
+## 9. Follow-up: Masochist defined at training's final step + crash diagnostics
+
+Training resolves refuse → command → second refusal → **punished**, and
+the acceptance roll (comfort bonus + 100 − rebelliousness) funnels
+high-rebelliousness workers into that final step. The `punished` outcome
+is training's only Masochist source (3% `trait_chance`), and the three
+SFW entries (`training_sfw_service/_agility/_charm`) were the only ones
+missing that definition. They now define the same 3% Masochist chance at
+the final step; with NSFW content disabled the trait roll itself still
+refuses NSFW traits, so this only takes effect when NSFW is enabled —
+matching every other entry.
+
+Intermittent hard crashes left no evidence: native crashes bypass
+Ren'Py's `traceback.txt`, and `log.txt` is truncated on every launch (the
+crash session's log is overwritten by the next run). `options.rpy` now
+installs faulthandler plus sys/threading excepthooks appending to
+`game/fm_crash.log`, which survives across sessions; the two remaining
+ungated `Movie(...)` display sites in `screens.rpy` got the same
+`fm_safe_mode` gate as the other three.
