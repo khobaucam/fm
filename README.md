@@ -40,5 +40,5 @@ Hướng dẫn đầy đủ (áp thủ công, cách chuyển nền khi upstream 
 [docs/APPLYING_CHANGES_VI.md](docs/APPLYING_CHANGES_VI.md)
 
 **Đã cài game trên Windows (itch.io)?** Double-click `APPLY_CHRISTMAS_FIXES.cmd`
-để áp thẳng vào bản cài (tự sao lưu để hoàn nguyên bằng `RESTORE_ORIGINAL_GAME.cmd`).
+để áp thẳng vào bản copy để thử (folder gốc giữ nguyên; log quá trình ở `apply_log.txt`, xem lỗi bằng `XEM_LOG.cmd`).
 Hướng dẫn ngắn: [HUONG_DAN_AP_VAO_GAME_DA_CAI.txt](HUONG_DAN_AP_VAO_GAME_DA_CAI.txt)

@@ -14,9 +14,10 @@
 #   4. Chep 26 file thuoc game (.rpy + JSON + .cmd) de len ban cai, xoa .rpyc cu
 #      tuong ung de Ren'Py bien dich lai, xoa thu muc game\cache.
 #
-# Hoan nguyen ban goc bat cu luc nao:
-#   powershell -ExecutionPolicy Bypass -File .\apply_to_installed_game.ps1 -Restore
-# (hoac double-click RESTORE_ORIGINAL_GAME.cmd)
+# Quy trinh lam viec: giu nguyen folder goc, chi ap len BAN COPY (thu muc "- Test").
+# Muon lam lai tu dau: xoa thu muc copy, chep lai tu folder goc, chay lai .cmd la xong.
+# Toan bo qua trinh duoc ghi vao apply_log.txt (canh script nay) de theo doi song song
+# voi log.txt / traceback.txt mac dinh cua game; mo ca ba bang XEM_LOG.cmd.
 #
 # Tien ich tuy chon:
 #   -PatchedDir <duong dan>  Chi dinh cay da ap patch co san (bo qua buoc clone).
@@ -24,8 +25,7 @@
 [CmdletBinding()]
 param(
     [string]$GameDir = "",
-    [string]$PatchedDir = "",
-    [switch]$Restore
+    [string]$PatchedDir = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -63,7 +63,25 @@ $RootCmdFile = "Fantasy_Manager_Safe_Mode.cmd"
 $ScriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 function Say($msg) { Write-Host $msg }
-function Die($msg) { Write-Host ""; Write-Host "LOI: $msg" -ForegroundColor Red; exit 1 }
+function Stop-Log {
+    try { Stop-Transcript | Out-Null } catch { }
+}
+function Die($msg) {
+    Write-Host ""; Write-Host "LOI: $msg" -ForegroundColor Red
+    try { "LOI: $msg" | Out-File -Append -FilePath $LogFile -Encoding UTF8 } catch { }
+    Stop-Log
+    exit 1
+}
+
+# Log rieng cua qua trinh ap ban va (song song voi log.txt/traceback.txt cua game).
+$LogFile = Join-Path $ScriptRoot "apply_log.txt"
+try {
+    Start-Transcript -Path $LogFile -Append | Out-Null
+    Say "Log ap ban va: $LogFile"
+} catch {
+    $LogFile = $null
+    Say "Khong ghi duoc apply_log.txt (van ap tiep, chi khong co log rieng)."
+}
 
 function Test-GameDir($dir) {
     if (-not $dir) { return $false }
@@ -154,53 +172,6 @@ function Resolve-PatchedDir {
 }
 
 # ---------------------------------------------------------------------------
-# HOAN NGUYEN
-# ---------------------------------------------------------------------------
-if ($Restore) {
-    if (-not $GameDir) {
-        $GameDir = Find-GameDir
-        if (-not $GameDir) {
-            $GameDir = Read-Host "Nhap duong dan thu muc game da cai (vi du C:\Games\Fantasy_Manager-0.9.6.2-pc)"
-        }
-    }
-    if (-not (Test-GameDir $GameDir)) { Die "Khong nhan ra thu muc game: '$GameDir'" }
-    $backupRoot = Join-Path $GameDir "_christmas_fixes_backup"
-    if (-not (Test-Path $backupRoot)) { Die "Chua co backup nao trong: $backupRoot" }
-    $latest = Get-ChildItem $backupRoot -Directory | Sort-Object Name -Descending | Select-Object -First 1
-    if (-not $latest) { Die "Thu muc backup rong: $backupRoot" }
-    Say "Khoi phuc tu: $($latest.FullName)"
-    $manifest = Join-Path $latest.FullName "manifest.txt"
-    $restored = 0; $removed = 0
-    foreach ($line in (Get-Content $manifest)) {
-        if (-not $line.Trim()) { continue }
-        $parts = $line -split '\|'
-        $rel = $parts[0].Trim()
-        $kind = $parts[1].Trim()
-        $dest = Join-Path $GameDir $rel
-        if ($kind -eq "NEW") {
-            if (Test-Path $dest) { Remove-Item $dest -Force; $removed++ }
-        } else {
-            $src = Join-Path $latest.FullName $rel
-            if (Test-Path $src) {
-                New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dest) | Out-Null
-                Copy-Item $src $dest -Force
-                $restored++
-            }
-        }
-        if ($rel -like "*.rpy") {
-            $rpyc = $dest -replace '\.rpy$', '.rpyc'
-            if (Test-Path $rpyc) { Remove-Item $rpyc -Force }
-        }
-    }
-    $cache = Join-Path $GameDir "game\cache"
-    if (Test-Path $cache) { Remove-Item $cache -Recurse -Force }
-    Say ""
-    Say "DA HOAN NGUYEN: $restored file goc da tra lai, $removed file moi da xoa."
-    Say "Mo lai game de Ren'Py bien dich lai ban goc."
-    return
-}
-
-# ---------------------------------------------------------------------------
 # AP BAN VA
 # ---------------------------------------------------------------------------
 if (-not $GameDir) {
@@ -256,17 +227,20 @@ Say "Da sao luu ban goc vao: $backupDir"
 
 # 2) Chep de cac file thuoc game; xoa .rpyc cu tuong ung.
 $copied = 0
+$rpycRemoved = 0
 foreach ($rel in $allFiles) {
     $src = Join-Path $PatchedDir $rel
     $dest = Join-Path $GameDir $rel
     New-Item -ItemType Directory -Force -Path (Split-Path -Parent $dest) | Out-Null
     Copy-Item $src $dest -Force
     $copied++
+    Say "  [copy] $rel"
     if ($rel -like "*.rpy") {
         $rpyc = $dest -replace '\.rpy$', '.rpyc'
-        if (Test-Path $rpyc) { Remove-Item $rpyc -Force }
+        if (Test-Path $rpyc) { Remove-Item $rpyc -Force; $rpycRemoved++ }
     }
 }
+Say "Da xoa $rpycRemoved file .rpyc cu (game se bien dich lai tu .rpy moi)."
 
 # 3) Xoa cache bien dich de Ren'Py dung lai tu .rpy moi.
 $cache = Join-Path $GameDir "game\cache"
@@ -293,5 +267,11 @@ Say "  3. Mo Adjust Comfort -> nut - (trai) / + (phai) to ro."
 Say "  4. Sau khi het ngay va xem Daily Report -> co them man Personal Time sau vai ngay."
 Say "  5. Man hinh Load co nut 'Daily Autosave' (trang 7)."
 Say ""
-Say "Hoan nguyen ban goc bat cu luc nao: double-click RESTORE_ORIGINAL_GAME.cmd"
-Say "hoac chay lai script nay voi -Restore."
+Say "Lam lai tu dau neu can: xoa thu muc copy, chep lai tu folder goc, chay lai APPLY_CHRISTMAS_FIXES.cmd."
+Say ""
+Say "Theo doi loi song song:"
+Say "  - Log ap ban va (file nay): $LogFile"
+Say ("  - Log cua game: {0}" -f (Join-Path $GameDir "log.txt"))
+Say ("  - Traceback neu game crash: {0}" -f (Join-Path $GameDir "traceback.txt"))
+Say "Mo ca ba bang XEM_LOG.cmd."
+Stop-Log

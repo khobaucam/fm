@@ -8,9 +8,11 @@ LƯU Ý TRƯỚC: nên có sẵn git trên máy (https://git-scm.com) và mạng
 (script tải mã nguồn mới nhất từ GitHub và tự áp bản vá). Nếu đã có thư mục
 "fantasy-manager-latest" (đã áp patch) cạnh file script thì không cần mạng/git.
 
-LƯU Ý CHO MÁY NÀY: file APPLY_CHRISTMAS_FIXES.cmd đã được sửa để áp thẳng vào
-    D:\Games\x\fm\Fantasy_Manager-0.9.6.2-pc - Test
-mà không cần tìm/hỏi đường dẫn (nếu thư mục đó không tồn tại, script tự dò lại như cũ).
+CÁCH LÀM VIỆC TRÊN MÁY NÀY (2 thư mục):
+  * Folder GỐC:  D:\Games\x\fm\Fantasy_Manager-0.9.6.2-pc        -> giữ nguyên, không đụng vào.
+  * Folder TEST: D:\Games\x\fm\Fantasy_Manager-0.9.6.2-pc - Test  -> bản copy để áp bản vá và chơi thử.
+File APPLY_CHRISTMAS_FIXES.cmd đã được sửa để trỏ thẳng vào folder TEST.
+Muốn chơi bản vá: mở FantasyManager.exe TRONG folder TEST (không phải folder gốc).
 Muốn đổi thư mục đích: mở APPLY_CHRISTMAS_FIXES.cmd bằng Notepad và sửa dòng set "GAMEDIR=...".
 
 ----------------------------------------------------------------------
@@ -74,12 +76,37 @@ Double-click file  Fantasy_Manager_Safe_Mode.cmd  trong thư mục game
 được thay bằng ảnh tĩnh. Muốn chơi thường thì mở bằng icon FantasyManager.exe như cũ.
 
 ----------------------------------------------------------------------
-QUAY LẠI BẢN GỐC (HOÀN NGUYÊN) BẤT CỨ LÚC NÀO
+THEO DÕI LỖI BẰNG FILE LOG RIÊNG (chạy song song với log của game)
 ----------------------------------------------------------------------
 
-Double-click  RESTORE_ORIGINAL_GAME.cmd  trong thư mục repo.
-Script khôi phục đúng các file gốc từ thư mục backup đã lưu, xóa các file mới
-(kể cả Safe Mode .cmd nếu trước đó chưa có) và cache. Chơi tiếp bình thường.
+Mỗi lần chạy APPLY_CHRISTMAS_FIXES.cmd, script ghi toàn bộ quá trình vào file:
+    apply_log.txt        (nằm trong thư mục repo này, cạnh file .cmd)
+gồm: thư mục game đích, nguồn bản vá, thư mục backup, từng file đã chép,
+số file .rpyc đã xóa, và mọi lỗi xảy ra.
+
+Để xem cả ba loại log cùng lúc, double-click:
+    XEM_LOG.cmd
+sẽ mở Notepad với:
+  1) apply_log.txt                         — log của quá trình áp bản vá (1)
+  2) <folder Test>\log.txt                 — log mặc định của game khi chơi (2)
+  3) <folder Test>\traceback.txt          — chi tiết crash nếu game văng (3)
+(Số trong ngoặc là thứ tự đánh số tự động của chương trình ở đầu mỗi phiên log.)
+
+Lưu ý: Ren'Py còn lưu một bản sao log ở  %APPDATA%\RenPy\Fantasy Manager\log.txt
+— xem khi cần đối chiếu nhiều phiên chơi.
+
+----------------------------------------------------------------------
+LÀM LẠI TỪ ĐẦU (khi cần) — không cần file restore
+----------------------------------------------------------------------
+
+Vì bạn làm việc trên bản COPY, muốn quay lại trạng thái sạch chỉ cần:
+  1. Xóa thư mục  Fantasy_Manager-0.9.6.2-pc - Test
+  2. Chép lại từ folder gốc:
+        D:\Games\x\fm\Fantasy_Manager-0.9.6.2-pc  ->  ...\Fantasy_Manager-0.9.6.2-pc - Test
+  3. Chạy lại APPLY_CHRISTMAS_FIXES.cmd.
+Folder gốc không bao giờ bị đụng tới nên luôn còn nguyên để chép lại.
+(Thư mục backup _christmas_fixes_backup bên trong folder Test vẫn được tạo mỗi lần
+áp, để bạn tự khôi phục từng file gốc bằng tay nếu muốn mà không cần xóa cả bản copy.)
 
 ----------------------------------------------------------------------
 LÀM TAY NẾU KHÔNG DÙNG ĐƯỢC SCRIPT (không khuyến khích, nhưng làm được)

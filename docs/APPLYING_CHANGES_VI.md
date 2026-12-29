@@ -55,8 +55,10 @@ Dành cho người đã cài sẵn `Fantasy_Manager-0.9.6.2-pc` mà không muố
    `<GameDir>\_christmas_fixes_backup\<ngày-giờ>\`, chép đè 26 file thuộc game
    (18 `.rpy` + 7 JSON + `Fantasy_Manager_Safe_Mode.cmd` cạnh exe), xóa `.rpyc` cũ
    tương ứng và `game\cache` để Ren'Py biên dịch lại.
-3. Mở game bình thường. Hoàn nguyên bất cứ lúc nào bằng
-   **`RESTORE_ORIGINAL_GAME.cmd`** (khôi phục từ backup đã lưu, xóa file mới).
+3. Mở game trong thư mục copy để chơi thử. Muốn làm lại từ đầu: xóa thư mục copy,
+   chép lại từ folder gốc, chạy lại `.cmd` (không cần file restore riêng).
+   Toàn bộ quá trình áp được ghi vào `apply_log.txt` cạnh script; mở song song với
+   `log.txt`/`traceback.txt` của game bằng `XEM_LOG.cmd`.
 
 Hướng dẫn ngắn gọn cho người dùng cuối: `HUONG_DAN_AP_VAO_GAME_DA_CAI.txt` ở gốc repo.
 Lưu ý: cách này cần bản cài còn giữ file `.rpy` (mặc định của bản itch); nếu bản build
