@@ -1,6 +1,6 @@
 @echo off
 rem Ap ban va Christmas len BAN COPY dung de thu:
-D:\Games\x\fm\Fantasy_Manager-0.9.6.2-pc - Test
+rem D:\Games\x\fm\Fantasy_Manager-0.9.6.2-pc - Test
 rem Folder goc (khong co hau to " - Test") duoc giu nguyen, khong dung toi.
 rem Muon lam lai tu dau: xoa thu muc Test, chep lai tu folder goc, chay lai file nay.
 rem Muon doi thu muc dich: sua dong GAMEDIR ben duoi bang Notepad.
