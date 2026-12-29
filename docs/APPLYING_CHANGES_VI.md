@@ -80,7 +80,9 @@ không có file `.rpyc` đã biên dịch. Muốn chơi ngay trên thư mục v�
 ## Cách 2 — Áp thủ công
 
 ```bash
-git clone https://github.com/Horologist1/fantasy-manager.git
+# Trên Windows thêm -c core.autocrlf=false để cây làm việc giữ nguyên LF như blob gốc
+# (mặc định autocrlf=true của Git for Windows đổi file thành CRLF và patch sẽ không khớp):
+git clone -c core.autocrlf=false https://github.com/Horologist1/fantasy-manager.git
 cd fantasy-manager
 git apply ../patches/fantasy-manager-christmas-fixes.patch
 # Nếu lỗi do upstream đã thay đổi vùng code liên quan:

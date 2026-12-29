@@ -170,10 +170,18 @@ function Resolve-PatchedDir {
             Die "Khong tim thay patches\fantasy-manager-christmas-fixes.patch va tai tu GitHub that bai. Hay tai ca repo khobaucam/fm ve mot thu muc roi chay lai tu do."
         }
     }
+    # Chuan hoa patch ve LF: file patch trong repo co the da bi git checkout tren
+    # Windows doi thanh CRLF (autocrlf mac dinh), lam lenh context lech voi blob LF
+    # va git apply bao "patch does not apply" o moi file (da tai hien dung loi nay).
+    $patchLf = Join-Path $env:TEMP "fantasy-manager-christmas-fixes-lf.patch"
+    $patchText = [System.IO.File]::ReadAllText($patchFile) -replace "`r`n", "`n"
+    [System.IO.File]::WriteAllText($patchLf, $patchText, (New-Object System.Text.UTF8Encoding($false)))
+    $patchFile = $patchLf
     $target = Join-Path $env:TEMP "fm-christmas-patched-latest"
     if (Test-Path $target) { Remove-Item $target -Recurse -Force }
     Say "Dang tai upstream moi nhat va ap ban va (co the mat vai phut)..."
-    $cloneCode = Invoke-Git @("clone", "--quiet", "https://github.com/Horologist1/fantasy-manager.git", $target) "clone upstream"
+    # autocrlf=false: cay lam viec giu nguyen byte cua blob (LF) de patch ap khop 100%.
+    $cloneCode = Invoke-Git @("clone", "--quiet", "-c", "core.autocrlf=false", "https://github.com/Horologist1/fantasy-manager.git", $target) "clone upstream"
     if ($cloneCode -ne 0) { Die "Clone upstream that bai. Kiem tra mang (git + github.com) roi chay lai." }
     Push-Location $target
     $applyCode = Invoke-Git @("apply", "--3way", "--whitespace=nowarn", $patchFile) "apply patch theo kieu 3way"

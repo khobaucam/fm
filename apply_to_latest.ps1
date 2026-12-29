@@ -49,6 +49,13 @@ $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Patch = Join-Path $Root "patches\fantasy-manager-christmas-fixes.patch"
 if (-not (Test-Path $Patch)) { Die "Không thấy patch: $Patch" }
 
+# Chuẩn hóa patch về LF (checkout trên Windows với autocrlf có thể đã đổi thành CRLF,
+# khiến git apply báo "patch does not apply" ở mọi file). Xem .gitattributes.
+$PatchLf = Join-Path $env:TEMP "fantasy-manager-christmas-fixes-lf.patch"
+$patchText = [System.IO.File]::ReadAllText($Patch) -replace "`r`n", "`n"
+[System.IO.File]::WriteAllText($PatchLf, $patchText, (New-Object System.Text.UTF8Encoding($false)))
+$Patch = $PatchLf
+
 if (Test-Path $Dest) {
     if ((Get-ChildItem -Force $Dest | Select-Object -First 1)) {
         Die "Thư mục đích '$Dest' đã tồn tại và không trống. Chọn tên khác hoặc xóa thư mục đó trước."
@@ -57,7 +64,8 @@ if (Test-Path $Dest) {
 }
 
 Say "== Tải bản upstream mới nhất từ $UpstreamUrl =="
-$cloneCode = Invoke-Git @("clone", "--quiet", $UpstreamUrl, $Dest) "clone upstream"
+# autocrlf=false: cây làm việc giữ nguyên byte của blob (LF) để patch áp khớp 100%.
+$cloneCode = Invoke-Git @("clone", "--quiet", "-c", "core.autocrlf=false", $UpstreamUrl, $Dest) "clone upstream"
 if ($cloneCode -ne 0) { Die "Clone thất bại (mạng?). Kiểm tra kết nối rồi chạy lại." }
 Set-Location $Dest
 

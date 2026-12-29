@@ -51,8 +51,16 @@ if [ -e "$DEST" ]; then
     rmdir "$DEST"
 fi
 
+# Chuẩn hóa patch về LF: trên Windows (Git for Windows), file patch có thể đã bị
+# checkout thành CRLF khiến git apply báo "patch does not apply" ở mọi file.
+PATCH_LF="$(mktemp)"
+trap 'rm -f "$PATCH_LF"' EXIT
+tr -d '\r' < "$PATCH" > "$PATCH_LF"
+PATCH="$PATCH_LF"
+
 say "== Tải bản upstream mới nhất từ $UPSTREAM_URL =="
-git clone --quiet "$UPSTREAM_URL" "$DEST" || die "Clone thất bại (mạng?). Kiểm tra kết nối rồi chạy lại."
+# autocrlf=false: cây làm việc giữ nguyên byte của blob (LF) để patch áp khớp 100%.
+git clone --quiet -c core.autocrlf=false "$UPSTREAM_URL" "$DEST" || die "Clone thất bại (mạng?). Kiểm tra kết nối rồi chạy lại."
 cd "$DEST"
 
 HEAD_SHA="$(git rev-parse HEAD)"

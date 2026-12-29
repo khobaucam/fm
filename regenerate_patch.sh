@@ -54,6 +54,8 @@ trap 'rm -rf "$WORK"' EXIT
 (cd "$PRISTINE" && tar --exclude='./.git' -cf - .) | tar -xf - -C "$WORK"
 cd "$WORK"
 git init -q
+# Giu blob nguyen byte (ke ca tren Windows) de patch sinh ra khop blob upstream.
+git config core.autocrlf false
 git add -A
 git -c user.name="base" -c user.email="base@local" \
     commit -qm "Upstream pristine base for patch generation"

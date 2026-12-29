@@ -1,2 +1,5 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Patch files must stay LF byte-exact (git apply context must match LF blobs);
+# without this, autocrlf=true checkouts rewrite them to CRLF and apply fails.
+patches/*.patch -text
