@@ -1,0 +1,1487 @@
+{
+  "building_types": [
+    {
+      "id": "academy",
+      "name": "Academy",
+      "skill_name": "Academy Training",
+      "skill_description": "The Academy offers structured courses with an optional curriculum focus. A focused course grants 7 uses to its primary skill and 3 to its secondary skill; a flexible course keeps its original balanced training.",
+      "nsfw": false,
+      "show_in_manage_buildings": false,
+      "allowed_map_locations": [
+        "N5academy"
+      ],
+      "professions": [
+        {
+          "id": "academy_academics",
+          "name": "Academics",
+          "description": "A teacher sharpens the student's mind through Clever and a secondary discipline. Set a focused curriculum for a 7/3 split, or leave it Flexible for the original 5/5 training.",
+          "nsfw": false,
+          "difficulty": "medium",
+          "skills": [
+            "Clever"
+          ],
+          "training_skills_distribution": {
+            "Clever": 5,
+            "random_one": 5
+          },
+          "training_curriculum": {
+            "primary_uses": 7,
+            "secondary_uses": 3,
+            "fixed_primary": "Clever",
+            "focus_pool": "visible"
+          },
+          "max_daily_workers": 99,
+          "daily_story_count": {
+            "base": 1,
+            "bonus_formula": "0"
+          },
+          "daily_stories": [
+            {
+              "id": "academy_academics",
+              "weight": 1,
+              "used_skill": "Clever",
+              "report": "Academics: Clever & Logic",
+              "description": "{worker_name} spent the day in the Academy's lecture halls and scriptorium, working through logic puzzles and dialectics. By evening they could feel their wits sharpening—and the tutors had them practise one other discipline at random, to keep the mind supple.",
+              "story_image": "",
+              "failure_image": "",
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              },
+              "consequences": {
+                "success": {
+                  "energy": -4,
+                  "health": 0,
+                  "joy": 0,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 0,
+                  "libido": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "academy_amatory",
+          "name": "Amatory Arts",
+          "description": "A teacher develops two amatory disciplines. Set a focused curriculum for a 7/3 split, or leave it Flexible so the lesson varies between compatible skills.",
+          "nsfw": true,
+          "difficulty": "medium",
+          "skills": [
+            "Sex",
+            "Anal",
+            "BDSM",
+            "Special",
+            "Extreme",
+            "Homo",
+            "Striptease"
+          ],
+          "training_skills_distribution": {
+            "Sex": 5,
+            "Anal": 5,
+            "BDSM": 5,
+            "Special": 5,
+            "Extreme": 5,
+            "Homo": 5,
+            "Striptease": 5
+          },
+          "training_curriculum": {
+            "primary_uses": 7,
+            "secondary_uses": 3,
+            "focus_pool": "profession"
+          },
+          "max_daily_workers": 99,
+          "daily_story_count": {
+            "base": 1,
+            "bonus_formula": "0"
+          },
+          "daily_stories": [
+            {
+              "id": "academy_amatory_sex",
+              "weight": 1,
+              "used_skill": "Sex",
+              "report": "Amatory Arts: Core Intimacy",
+              "description": "{worker_name} joined the discreet amatory class today. The instructor led them through core intimate techniques—breath, touch, and presence—and paired them with exercises in another art, so each lesson stays focused yet varied.",
+              "story_image": "",
+              "failure_image": "",
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              },
+              "consequences": {
+                "success": {
+                  "energy": -4,
+                  "health": 0,
+                  "joy": 0,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 0,
+                  "libido": 0
+                }
+              }
+            },
+            {
+              "id": "academy_amatory_anal",
+              "weight": 1,
+              "used_skill": "Anal",
+              "report": "Amatory Arts: Anal Techniques",
+              "description": "{worker_name} attended the amatory module on anal techniques: safety, pacing, and communication. The tutor then wove in practice from another discipline, leaving them a little flushed but clearer on how to blend skills.",
+              "story_image": "",
+              "failure_image": "",
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              },
+              "consequences": {
+                "success": {
+                  "energy": -4,
+                  "health": 0,
+                  "joy": 0,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 0,
+                  "libido": 0
+                }
+              }
+            },
+            {
+              "id": "academy_amatory_bdsm",
+              "weight": 1,
+              "used_skill": "BDSM",
+              "report": "Amatory Arts: BDSM & Control",
+              "description": "{worker_name} spent the day in the BDSM and control module—negotiation, boundaries, and the theatre of power exchange. The instructor combined it with drills from another amatory art, so the lesson felt coherent but never repetitive.",
+              "story_image": "",
+              "failure_image": "",
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              },
+              "consequences": {
+                "success": {
+                  "energy": -4,
+                  "health": 0,
+                  "joy": 0,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 0,
+                  "libido": 0
+                }
+              }
+            },
+            {
+              "id": "academy_amatory_special",
+              "weight": 1,
+              "used_skill": "Special",
+              "report": "Amatory Arts: Special Techniques",
+              "description": "{worker_name} worked on special techniques in the amatory wing: the kind that require patience and finesse. Today's focus was paired with another discipline at the tutor's choice, and they left with new ideas to try when the moment is right.",
+              "story_image": "",
+              "failure_image": "",
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              },
+              "consequences": {
+                "success": {
+                  "energy": -4,
+                  "health": 0,
+                  "joy": 0,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 0,
+                  "libido": 0
+                }
+              }
+            },
+            {
+              "id": "academy_amatory_extreme",
+              "weight": 1,
+              "used_skill": "Extreme",
+              "report": "Amatory Arts: Extreme Practices",
+              "description": "{worker_name} attended the module on more intense practices—always within the Academy's strict rules of consent and aftercare. The tutor rounded the session with practice in another art, so they left stirred but grounded.",
+              "story_image": "",
+              "failure_image": "",
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              },
+              "consequences": {
+                "success": {
+                  "energy": -4,
+                  "health": 0,
+                  "joy": 0,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 0,
+                  "libido": 0
+                }
+              }
+            },
+            {
+              "id": "academy_amatory_homo",
+              "weight": 1,
+              "used_skill": "Homo",
+              "report": "Amatory Arts: Same-Sex Arts",
+              "description": "{worker_name} joined the same-sex arts class today. The instructor emphasised desire, respect, and technique regardless of who shares the bed, and combined it with drills from another amatory discipline so the lesson stayed varied.",
+              "story_image": "",
+              "failure_image": "",
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              },
+              "consequences": {
+                "success": {
+                  "energy": -4,
+                  "health": 0,
+                  "joy": 0,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 0,
+                  "libido": 0
+                }
+              }
+            },
+            {
+              "id": "academy_amatory_striptease",
+              "weight": 1,
+              "used_skill": "Striptease",
+              "report": "Amatory Arts: Seduction & Dance",
+              "description": "{worker_name} spent the day on seduction and striptease—presence, gaze, and the art of undressing for an audience. The tutor wove in practice from another amatory art, so they left with a sharper sense of how to hold a room.",
+              "story_image": "",
+              "failure_image": "",
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              },
+              "consequences": {
+                "success": {
+                  "energy": -4,
+                  "health": 0,
+                  "joy": 0,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 0,
+                  "libido": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "academy_hospitality",
+          "name": "Hospitality Arts",
+          "description": "A teacher develops both Charm and Service. Set which one receives the 7/3 emphasis, or leave the course Flexible for an even 5/5 split.",
+          "nsfw": false,
+          "difficulty": "medium",
+          "skills": [
+            "Charm",
+            "Service"
+          ],
+          "training_skills_distribution": {
+            "Charm": 5,
+            "Service": 5
+          },
+          "training_curriculum": {
+            "primary_uses": 7,
+            "secondary_uses": 3,
+            "focus_pool": "profession"
+          },
+          "max_daily_workers": 99,
+          "daily_story_count": {
+            "base": 1,
+            "bonus_formula": "0"
+          },
+          "daily_stories": [
+            {
+              "id": "academy_hospitality_charm",
+              "weight": 1,
+              "used_skill": "Charm",
+              "report": "Hospitality: Charm & Etiquette",
+              "description": "{worker_name} was in the hospitality wing today, practising charm and etiquette—how to greet guests, read a room, and put strangers at ease. They paired it with service drills so both presence and attentiveness improved by evening.",
+              "story_image": "",
+              "failure_image": "",
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              },
+              "consequences": {
+                "success": {
+                  "energy": -4,
+                  "health": 0,
+                  "joy": 0,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 0,
+                  "libido": 0
+                }
+              }
+            },
+            {
+              "id": "academy_hospitality_service",
+              "weight": 1,
+              "used_skill": "Service",
+              "report": "Hospitality: Service & Care",
+              "description": "{worker_name} trained in service and attentive care: anticipating needs, carrying trays and messages, and staying one step ahead of the house. The instructors mixed in charm and poise so they left feeling both useful and presentable.",
+              "story_image": "",
+              "failure_image": "",
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              },
+              "consequences": {
+                "success": {
+                  "energy": -4,
+                  "health": 0,
+                  "joy": 0,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 0,
+                  "libido": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "academy_artisan",
+          "name": "Artisan Studies",
+          "description": "A teacher develops Craft through practical work alongside a secondary discipline. Set a focused curriculum for a 7/3 split, or leave it Flexible for the original 5/5 training.",
+          "nsfw": false,
+          "difficulty": "medium",
+          "skills": [
+            "Craft"
+          ],
+          "training_skills_distribution": {
+            "Craft": 5,
+            "random_one": 5
+          },
+          "training_curriculum": {
+            "primary_uses": 7,
+            "secondary_uses": 3,
+            "fixed_primary": "Craft",
+            "focus_pool": "visible"
+          },
+          "max_daily_workers": 99,
+          "daily_story_count": {
+            "base": 1,
+            "bonus_formula": "0"
+          },
+          "daily_stories": [
+            {
+              "id": "academy_artisan",
+              "weight": 1,
+              "used_skill": "Craft",
+              "report": "Artisan Studies: Craft & Apothecary",
+              "description": "{worker_name} spent the day at the Academy's workbenches and laboratory tables—measuring, mixing, and shaping under the eye of a patient artisan. The tutors paired the craft drills with one other discipline at random, to keep the hands and the head working together.",
+              "story_image": "",
+              "failure_image": "",
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              },
+              "consequences": {
+                "success": {
+                  "energy": -4,
+                  "health": 0,
+                  "joy": 0,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 0,
+                  "libido": 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "rest",
+          "name": "Rest",
+          "description": "Student takes a day away from lectures and drills to sleep, eat, and recover. No classes today while strength returns.",
+          "nsfw": false,
+          "difficulty": "none",
+          "skills": [],
+          "training_skills_distribution": {},
+          "max_daily_workers": 99,
+          "daily_story_count": {
+            "base": 1,
+            "bonus_formula": "0"
+          },
+          "daily_stories": [
+            {
+              "id": "rest_academy",
+              "weight": 1,
+              "description": "{worker_name} skips the formal routine for a recovery day—extra sleep, plain meals, and quiet corners of the campus. Tutors may mark an absence, but muscles and minds knit back together.",
+              "report": "Taking a Break",
+              "story_image": "rest_adventurer",
+              "consequences": {
+                "success": {
+                  "energy": 3,
+                  "health": 3,
+                  "joy": 2
+                }
+              },
+              "nsfw_only": false
+            },
+            {
+              "id": "rest_nsfw_relief_academy",
+              "weight": 1,
+              "report": "Private Relief",
+              "description": "{worker_name} finds a private moment away from scheduled drills and shared dorms—tension drains, breath evens, and tomorrow's ink looks a little less like a cage.",
+              "nsfw_only": true,
+              "stat_requirements": {
+                "libido": 20
+              },
+              "consequences": {
+                "success": {
+                  "energy": 2,
+                  "health": 1,
+                  "joy": 1,
+                  "libido": -3
+                }
+              },
+              "story_image": "rest_libido",
+              "story_image_fallback_patterns": ["rest_adventurer"],
+              "trait_roll_modifiers": {}
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arena",
+      "name": "Arena",
+      "skill_name": "Arena",
+      "skill_description": "The Arena hosts authentic combat and spectacle: Exhibition bouts, Proving bouts, Championship fights, Bikini Bouts, Oil & Chains, and The Spectacle. Every format preserves real winners and earned yields.",
+      "nsfw": false,
+      "show_in_manage_buildings": false,
+      "allowed_map_locations": [
+        "arena"
+      ],
+      "professions": [
+        {
+          "id": "arena_exhibition",
+          "name": "Exhibition fighter",
+          "description": "Controlled bouts with blunted or wooden weapons before a crowd. Low risk, small purse. Proves form and showmanship.",
+          "nsfw": false,
+          "difficulty": "easy",
+          "skills": [
+            "Combat"
+          ],
+          "training_skills_distribution": {
+            "Combat": 5
+          },
+          "max_daily_workers": 8,
+          "daily_story_count": {
+            "base": 1
+          },
+          "daily_stories": [
+            {
+              "id": "arena_exhibition_drill",
+              "weight": 1,
+              "report": "Arena: Exhibition bout",
+              "difficulty_modifier": 10,
+              "skill_options": [
+                "Combat"
+              ],
+              "relevant_traits": [
+                "Energetic",
+                "Confident",
+                "Tough"
+              ],
+              "trait_success": "The crowd loved {worker_name}'s {trait} during the exhibition.",
+              "earnings": {
+                "success": "50 + skill",
+                "critical_success": "50 + skill * 2",
+                "mediocre": "skill",
+                "failure": "-(roll - skill)"
+              },
+              "story_image": "",
+              "failure_image": "",
+              "descriptions": {
+                "failure": "{worker_name} steps into the exhibition ring for a choreographed bout with blunted blades. The opponent—a seasoned arena drill-master—leads the pace, but {worker_name} fumbles the forms and the crowd murmurs. They leave the sand with pride bruised and purse light.",
+                "mediocre": "{worker_name} faces the drill-master in a display bout. The exchange is correct but uninspired; the crowd claps politely. A modest purse and a lesson in presence.",
+                "success": "{worker_name} delivers a crisp exhibition against the drill-master. Blunted steel rings, the crowd cheers the clean parries and showy strikes. The Lanista nods; the purse is theirs.",
+                "critical_success": "{worker_name} turns the exhibition into theatre. Against the drill-master they combine flawless form and flair—the crowd roars. The Lanista raises a hand in approval and the purse is generous."
+              },
+              "consequences": {
+                "failure": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": -1,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -3,
+                  "libido": 0
+                },
+                "mediocre": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": -1,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -3,
+                  "libido": 0
+                },
+                "success": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": 1,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 5,
+                  "libido": 0
+                },
+                "critical_success": {
+                  "energy": -2,
+                  "health": 0,
+                  "joy": 2,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 10,
+                  "libido": 0
+                }
+              },
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              }
+            },
+            {
+              "id": "arena_exhibition_crowd",
+              "weight": 1,
+              "report": "Arena: Exhibition vs recruit",
+              "difficulty_modifier": 10,
+              "skill_options": [
+                "Combat"
+              ],
+              "relevant_traits": [
+                "Energetic",
+                "Confident"
+              ],
+              "trait_success": "{worker_name}'s {trait} shone in the exhibition.",
+              "earnings": {
+                "success": "50 + skill",
+                "critical_success": "50 + skill * 2",
+                "mediocre": "skill",
+                "failure": "-(roll - skill)"
+              },
+              "story_image": "",
+              "failure_image": "",
+              "descriptions": {
+                "failure": "{worker_name} is paired with another recruit for a friendly exhibition. Wooden swords, no blood—but they hesitate and the other fighter dominates the exchange. The crowd sees a novice; the purse is scant.",
+                "mediocre": "{worker_name} and a fellow recruit trade blows in a controlled exhibition. Neither shines; the bout ends in a draw. A small purse and a reminder that the sand demands more.",
+                "success": "{worker_name} meets a recruit in the exhibition ring and takes control. Clean strikes and solid defence please the crowd; the Lanista's purse rewards the showing.",
+                "critical_success": "{worker_name} dominates the exhibition against a recruit—fluid, confident, no wasted motion. The crowd chants; the Lanista notes the name. A fine purse and growing reputation."
+              },
+              "consequences": {
+                "failure": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": -1,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -3,
+                  "libido": 0
+                },
+                "mediocre": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": -1,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -3,
+                  "libido": 0
+                },
+                "success": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": 1,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 5,
+                  "libido": 0
+                },
+                "critical_success": {
+                  "energy": -2,
+                  "health": 0,
+                  "joy": 2,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 10,
+                  "libido": 0
+                }
+              },
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              }
+            }
+          ]
+        },
+        {
+          "id": "arena_proving",
+          "name": "Proving fighter",
+          "description": "Real steel and veteran opponents. Higher stakes, real risk of injury. Proves worth before the Lanista and the crowd.",
+          "nsfw": false,
+          "difficulty": "medium",
+          "skills": [
+            "Combat"
+          ],
+          "training_skills_distribution": {
+            "Combat": 5
+          },
+          "max_daily_workers": 5,
+          "daily_story_count": {
+            "base": 1
+          },
+          "daily_stories": [
+            {
+              "id": "arena_proving_veteran",
+              "weight": 1,
+              "report": "Arena: Proving vs veteran",
+              "difficulty_modifier": 0,
+              "skill_options": [
+                "Combat"
+              ],
+              "relevant_traits": [
+                "Tough",
+                "Confident",
+                "Brawler"
+              ],
+              "trait_success": "{worker_name}'s {trait} carried the day against the veteran.",
+              "earnings": {
+                "success": "50 + skill * 2",
+                "critical_success": "50 + skill * 3",
+                "mediocre": "skill",
+                "failure": "-(roll - skill)"
+              },
+              "story_image": "",
+              "failure_image": "",
+              "descriptions": {
+                "failure": "{worker_name} is matched with a grizzled veteran of the sands—real steel, no choreography. The veteran reads every move and lands heavy blows. {worker_name} leaves the ring bloodied and humbled; the purse is forfeit and the crowd silent.",
+                "mediocre": "{worker_name} survives a hard bout against the veteran. They take hits and give some back; the Lanista calls it a draw. Bruised but standing, they take a modest purse.",
+                "success": "{worker_name} proves themselves against the veteran. Steel clashes, the crowd holds its breath—and when the dust settles, {worker_name} has earned the veteran's nod. A solid purse and respect.",
+                "critical_success": "{worker_name} bests the veteran in a bout that has the crowd on its feet. Parry, strike, composure—the Lanista rises to acknowledge a fighter worthy of the sands. The purse is substantial."
+              },
+              "consequences": {
+                "failure": {
+                  "energy": -4,
+                  "health": -5,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -5,
+                  "libido": 0
+                },
+                "mediocre": {
+                  "energy": -4,
+                  "health": -2,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -5,
+                  "libido": 0
+                },
+                "success": {
+                  "energy": -4,
+                  "health": -2,
+                  "joy": 1,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 5,
+                  "libido": 0
+                },
+                "critical_success": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": 3,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 10,
+                  "libido": 0
+                }
+              },
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              }
+            },
+            {
+              "id": "arena_proving_gladiator",
+              "weight": 1,
+              "report": "Arena: Proving vs gladiator",
+              "difficulty_modifier": 0,
+              "skill_options": [
+                "Combat"
+              ],
+              "relevant_traits": [
+                "Tough",
+                "Confident"
+              ],
+              "trait_success": "{worker_name}'s {trait} saw them through the proving bout.",
+              "earnings": {
+                "success": "50 + skill * 2",
+                "critical_success": "50 + skill * 3",
+                "mediocre": "skill",
+                "failure": "-(roll - skill)"
+              },
+              "story_image": "",
+              "failure_image": "",
+              "descriptions": {
+                "failure": "{worker_name} is sent into a proving bout against an established gladiator—someone who has already earned the crowd's favour. The gladiator shows no mercy; {worker_name} is beaten down and leaves the sand with cuts and a hollow purse.",
+                "mediocre": "{worker_name} holds their own against the gladiator but never gains the upper hand. A long, punishing exchange ends with the Lanista stopping the bout. They leave bruised and with a small share of the purse.",
+                "success": "{worker_name} stands toe-to-toe with the gladiator and earns a clear result. The crowd roars; the Lanista marks them as proven. A good purse and a step toward the champion's circle.",
+                "critical_success": "{worker_name} defeats the gladiator in a proving bout that becomes the talk of the day. Steel and grit carry the hour—the Lanista grants a hefty purse and the crowd chants their name."
+              },
+              "consequences": {
+                "failure": {
+                  "energy": -4,
+                  "health": -5,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -5,
+                  "libido": 0
+                },
+                "mediocre": {
+                  "energy": -4,
+                  "health": -2,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -5,
+                  "libido": 0
+                },
+                "success": {
+                  "energy": -4,
+                  "health": -2,
+                  "joy": 1,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 5,
+                  "libido": 0
+                },
+                "critical_success": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": 3,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 10,
+                  "libido": 0
+                }
+              },
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              }
+            }
+          ]
+        },
+        {
+          "id": "arena_championship",
+          "name": "Championship fighter",
+          "description": "Face champions and beasts of the arena. Highest stakes and real danger—minotaurs, mythical creatures, or the Lanista's own champions.",
+          "nsfw": false,
+          "difficulty": "hard",
+          "skills": [
+            "Combat"
+          ],
+          "training_skills_distribution": {
+            "Combat": 5
+          },
+          "max_daily_workers": 3,
+          "daily_story_count": {
+            "base": 1
+          },
+          "daily_stories": [
+            {
+              "id": "arena_championship_minotaur",
+              "weight": 1,
+              "report": "Arena: Championship vs minotaur",
+              "difficulty_modifier": -10,
+              "skill_options": [
+                "Combat"
+              ],
+              "relevant_traits": [
+                "Tough",
+                "Audacity",
+                "Brawler"
+              ],
+              "trait_success": "{worker_name}'s {trait} was the key against the minotaur.",
+              "earnings": {
+                "success": "50 + skill * 2",
+                "critical_success": "50 + skill * 3",
+                "mediocre": "skill",
+                "failure": "-(roll - skill)"
+              },
+              "story_image": "",
+              "failure_image": "",
+              "descriptions": {
+                "failure": "{worker_name} enters the pit to face the arena's captive minotaur—half bull, half nightmare. The beast charges; {worker_name} is gored and thrown. Healers drag them from the sand; the crowd is silent and the purse is lost.",
+                "mediocre": "{worker_name} survives the minotaur. They dodge, strike, and bleed—the bout is stopped before the beast lands a killing blow. They leave with scars and a fraction of the purse.",
+                "success": "{worker_name} faces the minotaur and wins. Axe and horn meet steel and nerve; when the beast falls, the crowd erupts. The Lanista grants the champion's purse and a place in legend.",
+                "critical_success": "{worker_name} slays the minotaur in a display of cold precision. No wasted movement—the crowd rises as one. The Lanista presents a champion's blade and a purse that echoes their name."
+              },
+              "consequences": {
+                "failure": {
+                  "energy": -4,
+                  "health": -8,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -3,
+                  "libido": -1
+                },
+                "mediocre": {
+                  "energy": -4,
+                  "health": -3,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -3,
+                  "libido": -1
+                },
+                "success": {
+                  "energy": -4,
+                  "health": -3,
+                  "joy": 3,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 8,
+                  "libido": 0
+                },
+                "critical_success": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": 5,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 15,
+                  "libido": 0
+                }
+              },
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              }
+            },
+            {
+              "id": "arena_championship_beast",
+              "weight": 1,
+              "report": "Arena: Championship vs mythical beast",
+              "difficulty_modifier": -10,
+              "skill_options": [
+                "Combat"
+              ],
+              "relevant_traits": [
+                "Audacity",
+                "Tough",
+                "Adventurer"
+              ],
+              "trait_success": "{worker_name}'s {trait} prevailed against the beast.",
+              "earnings": {
+                "success": "50 + skill * 2",
+                "critical_success": "50 + skill * 3",
+                "mediocre": "skill",
+                "failure": "-(roll - skill)"
+              },
+              "story_image": "",
+              "failure_image": "",
+              "descriptions": {
+                "failure": "{worker_name} is sent against a creature from the deep—scales, fangs, and fury. The beast overwhelms them; they are pulled from the sand broken and unconscious. The crowd gasps; the purse is forfeit.",
+                "mediocre": "{worker_name} battles the mythical beast to a standstill. Blood is shed on both sides; the Lanista calls the bout before anyone falls. They leave scarred but alive, with a share of the champion's purse.",
+                "success": "{worker_name} defeats the beast. The arena shakes with roars—man and monster—until the creature falls. The crowd chants; the Lanista pays the full champion's purse and honours their name.",
+                "critical_success": "{worker_name} turns the beast into a trophy. Flawless footwork, lethal strikes—the creature never had a chance. The Lanista crowns the moment; the purse and the legend are theirs."
+              },
+              "consequences": {
+                "failure": {
+                  "energy": -4,
+                  "health": -8,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -3,
+                  "libido": -1
+                },
+                "mediocre": {
+                  "energy": -4,
+                  "health": -3,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -3,
+                  "libido": -1
+                },
+                "success": {
+                  "energy": -4,
+                  "health": -3,
+                  "joy": 3,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 8,
+                  "libido": 0
+                },
+                "critical_success": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": 5,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 15,
+                  "libido": 0
+                }
+              },
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              }
+            },
+            {
+              "id": "arena_championship_champion",
+              "weight": 1,
+              "report": "Arena: Championship vs arena champion",
+              "difficulty_modifier": -10,
+              "skill_options": [
+                "Combat"
+              ],
+              "relevant_traits": [
+                "Brawler",
+                "Confident",
+                "Tough"
+              ],
+              "trait_success": "The crowd saw {worker_name}'s {trait} defeat the champion.",
+              "earnings": {
+                "success": "50 + skill * 2",
+                "critical_success": "50 + skill * 3",
+                "mediocre": "skill",
+                "failure": "-(roll - skill)"
+              },
+              "story_image": "",
+              "failure_image": "",
+              "descriptions": {
+                "failure": "{worker_name} challenges the Lanista's reigning champion—a fighter who has never fallen. The champion dismantles them with brutal efficiency. {worker_name} is carried out; the crowd pities the fool who dared.",
+                "mediocre": "{worker_name} goes the distance with the champion. They land blows and take many more; the bout is stopped to save them. They leave with broken ribs and a sliver of the purse—and the crowd's respect.",
+                "success": "{worker_name} defeats the champion. The sands have never seen such an upset—steel on steel until the titan falls. The Lanista declares a new champion; the purse and the glory are immense.",
+                "critical_success": "{worker_name} destroys the champion. A masterclass in combat—the crowd is in rapture. The Lanista rises and hands them the champion's blade; the arena has a new legend."
+              },
+              "consequences": {
+                "failure": {
+                  "energy": -4,
+                  "health": -8,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -3,
+                  "libido": -1
+                },
+                "mediocre": {
+                  "energy": -4,
+                  "health": -3,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -3,
+                  "libido": -1
+                },
+                "success": {
+                  "energy": -4,
+                  "health": -3,
+                  "joy": 3,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 8,
+                  "libido": 0
+                },
+                "critical_success": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": 5,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 15,
+                  "libido": 0
+                }
+              },
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              }
+            }
+          ]
+        },
+        {
+          "id": "arena_pinup_barbarian",
+          "name": "Bikini Bouts",
+          "description": "Real exhibition combat in deliberately minimal armour. Combat decides the winner; charm and striptease shape how skill, scars, and bodies are presented to the crowd.",
+          "nsfw": true,
+          "required_flag": "lanista_pinup_unlocked",
+          "difficulty": "easy",
+          "skills": [
+            "Combat",
+            "Charm",
+            "Striptease"
+          ],
+          "training_skills_distribution": {
+            "Combat": 5,
+            "Charm": 2,
+            "Striptease": 2
+          },
+          "max_daily_workers": 6,
+          "daily_story_count": {
+            "base": 1
+          },
+          "daily_stories": [
+            {
+              "id": "arena_pinup_warrior",
+              "weight": 1,
+              "report": "Arena: Bikini Bout",
+              "difficulty_modifier": 5,
+              "skill_options": [
+                "Combat",
+                "Charm",
+                "Striptease"
+              ],
+              "relevant_traits": [
+                "Charming",
+                "Beautiful",
+                "Confident"
+              ],
+              "trait_success": "{worker_name}'s {trait} made the authentic Bikini Bout impossible to look away from.",
+              "earnings": {
+                "success": "50 + skill",
+                "critical_success": "50 + skill * 2",
+                "mediocre": "skill",
+                "failure": "-(roll - skill)"
+              },
+              "story_image": "",
+              "failure_image": "",
+              "descriptions": {
+                "failure": "{worker_name} enters a real Bikini Bout in minimal armour, but poor footwork costs them the match. The winner is honest; the crowd jeers the weak display and the purse is thin.",
+                "mediocre": "{worker_name} completes a real Bikini Bout without disgrace. The exchanges and result are sound, but neither combat nor presentation catches fire. A modest purse.",
+                "success": "{worker_name} wins a real Bikini Bout with clean technique, then works the crowd with bared confidence. The result is authentic and the purse is strong.",
+                "critical_success": "{worker_name} turns a real Bikini Bout into the day's legend: flawless combat earns the win, and fearless presentation sends coins and flowers onto the sand."
+              },
+              "consequences": {
+                "failure": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -5,
+                  "libido": 0
+                },
+                "mediocre": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -5,
+                  "libido": 0
+                },
+                "success": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": 1,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 5,
+                  "libido": 0
+                },
+                "critical_success": {
+                  "energy": -2,
+                  "health": 0,
+                  "joy": 2,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 10,
+                  "libido": 0
+                }
+              },
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              }
+            },
+            {
+              "id": "arena_pinup_gladiator",
+              "weight": 1,
+              "report": "Arena: Bikini Bout exhibition",
+              "difficulty_modifier": 5,
+              "skill_options": [
+                "Combat",
+                "Charm",
+                "Striptease"
+              ],
+              "relevant_traits": [
+                "Sexy Air",
+                "Playful",
+                "Charming"
+              ],
+              "trait_success": "{worker_name}'s {trait} made the Bikini Bout unforgettable without cheapening the result.",
+              "earnings": {
+                "success": "50 + skill",
+                "critical_success": "50 + skill * 2",
+                "mediocre": "skill",
+                "failure": "-(roll - skill)"
+              },
+              "story_image": "",
+              "failure_image": "",
+              "descriptions": {
+                "failure": "{worker_name} loses a real Bikini Bout after exposing the wrong flank. The defeat is authentic, the presentation awkward, and the crowd's purse nearly empty.",
+                "mediocre": "{worker_name} fights a sound Bikini Bout in sparse gladiator gear. The result is real but the display is forgettable; applause and coin remain modest.",
+                "success": "{worker_name} earns a decisive Bikini Bout victory, then lets helmet, scars, and attitude sell the truth of it. The crowd rewards both fighter and show.",
+                "critical_success": "{worker_name} becomes the Bikini Bouts highlight: the winner is settled by flawless combat, and the victorious display leaves the whole Arena chanting their name."
+              },
+              "consequences": {
+                "failure": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -5,
+                  "libido": 0
+                },
+                "mediocre": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -5,
+                  "libido": 0
+                },
+                "success": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": 1,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 5,
+                  "libido": 0
+                },
+                "critical_success": {
+                  "energy": -2,
+                  "health": 0,
+                  "joy": 2,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 10,
+                  "libido": 0
+                }
+              },
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              }
+            }
+          ]
+        },
+        {
+          "id": "arena_oil_chains",
+          "name": "Oil & Chains",
+          "description": "Real submission combat on oiled sand. Combat earns the pin and yield; chains, BDSM, and striptease shape the erotic display only after the authentic result.",
+          "nsfw": true,
+          "required_flag": "lanista_oilchains_unlocked",
+          "difficulty": "medium",
+          "skills": [
+            "Combat",
+            "BDSM",
+            "Striptease"
+          ],
+          "training_skills_distribution": {
+            "Combat": 5,
+            "BDSM": 3,
+            "Striptease": 2
+          },
+          "max_daily_workers": 6,
+          "daily_story_count": {
+            "base": 1
+          },
+          "daily_stories": [
+            {
+              "id": "arena_oil_chains_show",
+              "weight": 1,
+              "report": "Arena: Oil & Chains show",
+              "difficulty_modifier": 5,
+              "skill_options": [
+                "Combat",
+                "BDSM",
+                "Striptease"
+              ],
+              "relevant_traits": [
+                "Beautiful",
+                "Masochist",
+                "Exhibitionist"
+              ],
+              "trait_success": "{worker_name}'s {trait} set the Oil & Chains crowd alight.",
+              "earnings": {
+                "success": "70 + skill",
+                "critical_success": "70 + skill * 2",
+                "mediocre": "skill",
+                "failure": "-(roll - skill)"
+              },
+              "story_image": "",
+              "failure_image": "",
+              "descriptions": {
+                "failure": "{worker_name} loses the real Oil & Chains bout after giving an honest yield. The winner sustains the earned hold, but the display never catches fire and the purse is thin.",
+                "mediocre": "{worker_name} completes a real Oil & Chains contest with a sound result. The pin is earned and safely displayed, though the crowd finds little heat in it.",
+                "success": "{worker_name} earns the winning pin in real combat, hears the yield, then turns the secured hold and taut chain into a commanding display. Coins fly.",
+                "critical_success": "{worker_name} wins a brutal, authentic Oil & Chains bout before transforming the earned surrender into a display the crowd will discuss for weeks."
+              },
+              "consequences": {
+                "failure": {
+                  "energy": -4,
+                  "health": -1,
+                  "joy": -2,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -5,
+                  "libido": -1
+                },
+                "mediocre": {
+                  "energy": -4,
+                  "health": 0,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -3,
+                  "libido": 0
+                },
+                "success": {
+                  "energy": -4,
+                  "health": 0,
+                  "joy": 1,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 5,
+                  "libido": 1
+                },
+                "critical_success": {
+                  "energy": -3,
+                  "health": 0,
+                  "joy": 2,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 10,
+                  "libido": 2
+                }
+              },
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              }
+            }
+          ]
+        },
+        {
+          "id": "arena_spectacle",
+          "name": "The Spectacle",
+          "description": "The Arena's fully erotic main event. Real combat determines the winner before both fighters may choose to carry the earned hierarchy into sex and spectacle.",
+          "nsfw": true,
+          "required_flag": "lanista_spectacle_unlocked",
+          "difficulty": "hard",
+          "skills": [
+            "Combat",
+            "Sex",
+            "Striptease"
+          ],
+          "training_skills_distribution": {
+            "Combat": 5,
+            "Sex": 3,
+            "Striptease": 2
+          },
+          "max_daily_workers": 6,
+          "daily_story_count": {
+            "base": 1
+          },
+          "daily_stories": [
+            {
+              "id": "arena_spectacle_show",
+              "weight": 1,
+              "report": "Arena: The Spectacle",
+              "difficulty_modifier": 5,
+              "skill_options": [
+                "Combat",
+                "Sex",
+                "Striptease"
+              ],
+              "relevant_traits": [
+                "Nympho",
+                "Porn Star",
+                "Exhibitionist"
+              ],
+              "trait_success": "{worker_name}'s {trait} made The Spectacle an event no one in the arena will forget.",
+              "earnings": {
+                "success": "100 + skill",
+                "critical_success": "100 + skill * 2",
+                "mediocre": "skill",
+                "failure": "-(roll - skill)"
+              },
+              "story_image": "",
+              "failure_image": "",
+              "descriptions": {
+                "failure": "{worker_name} loses The Spectacle's real opening bout, then cannot turn the authentic result into a convincing erotic display. The purse is barely worth the shame.",
+                "mediocre": "{worker_name} completes The Spectacle with a real winner and a consensual second act, but bodies, sweat, and desire never quite ignite. Modest pay.",
+                "success": "{worker_name} earns victory in The Spectacle's real combat phase, then carries that authentic result into an erotic second act that puts the crowd on its feet.",
+                "critical_success": "{worker_name} becomes legend in The Spectacle: a flawless real victory establishes the winner before combat, surrender, and sex fuse into the season's greatest event."
+              },
+              "consequences": {
+                "failure": {
+                  "energy": -5,
+                  "health": -2,
+                  "joy": -3,
+                  "rebelliousness": 2,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -8,
+                  "libido": -2
+                },
+                "mediocre": {
+                  "energy": -5,
+                  "health": -1,
+                  "joy": -1,
+                  "rebelliousness": 1,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": -3,
+                  "libido": 0
+                },
+                "success": {
+                  "energy": -5,
+                  "health": -1,
+                  "joy": 2,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 8,
+                  "libido": 2
+                },
+                "critical_success": {
+                  "energy": -4,
+                  "health": -1,
+                  "joy": 3,
+                  "rebelliousness": 0,
+                  "romance": 0,
+                  "relationship": 0,
+                  "reputation": 15,
+                  "libido": 3
+                }
+              },
+              "loot": {
+                "rolls": 0,
+                "loot_yield_scale": 0.73
+              }
+            }
+          ]
+        },
+        {
+          "id": "rest",
+          "name": "Rest",
+          "description": "Worker takes a break to regenerate health and energy. No arena bouts today.",
+          "nsfw": false,
+          "difficulty": "none",
+          "skills": [],
+          "training_skills_distribution": {},
+          "max_daily_workers": 99,
+          "daily_story_count": {
+            "base": 1,
+            "bonus_formula": "0"
+          },
+          "daily_stories": [
+            {
+              "id": "rest_arena_break",
+              "weight": 1,
+              "description": "The fighter stays off the sand—bandages, water, and sleep—so they can return ready for the next match.",
+              "report": "Taking a Break",
+              "story_image": "rest_adventurer",
+              "consequences": {
+                "success": {
+                  "energy": 3,
+                  "health": 3,
+                  "joy": 2
+                }
+              },
+              "nsfw_only": false
+            },
+            {
+              "id": "rest_nsfw_relief_arena",
+              "weight": 1,
+              "report": "Private Relief",
+              "description": "{worker_name} slips away from the training yard crowd for private relief—muscles unclench, pulse settles, and the next bout feels one step farther from reckless.",
+              "nsfw_only": true,
+              "stat_requirements": {
+                "libido": 20
+              },
+              "consequences": {
+                "success": {
+                  "energy": 2,
+                  "health": 1,
+                  "joy": 1,
+                  "libido": -3
+                }
+              },
+              "story_image": "rest_libido",
+              "story_image_fallback_patterns": ["rest_adventurer"],
+              "trait_roll_modifiers": {}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

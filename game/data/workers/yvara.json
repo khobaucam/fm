@@ -1,0 +1,42 @@
+[
+    {
+        "name": "Yvara",
+        "folder": "yvara",
+        "cost": 0,
+        "nsfw": true,
+        "unique": true,
+        "recruitment_locked": true,
+        "encounter_only": false,
+        "monster": false,
+        "procedural": false,
+        "skills": {
+            "Sex": 58,
+            "Anal": 41,
+            "BDSM": 37,
+            "Hand": 56,
+            "Oral": 56,
+            "Homo": 58,
+            "Special": 45,
+            "Group": 50,
+            "Extreme": 33,
+            "Striptease": 52,
+            "Combat": 28,
+            "Clever": 62,
+            "Charm": 60,
+            "Service": 58,
+            "Agility": 30,
+            "Craft": 52
+        },
+        "names_list": "western_female",
+        "traits": [
+            "Human",
+            "Teacher",
+            "Mature Body",
+            "Elegant",
+            "Wise"
+        ],
+        "description": "The Academy Director. She runs an institution by day and serves your establishment by arrangement.",
+        "gender": "female",
+        "comfort_desired": 2
+    }
+]

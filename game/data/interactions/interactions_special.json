@@ -1,0 +1,70 @@
+[
+  {
+    "id": "violet_special",
+    "name": "Violet's Special Performance",
+    "description": "Violet clears a space, sets a single chair at the center of it, and tells you to sit. The dance that follows is nothing she uses on the common floor — slow, exact, more withheld than revealed, and all the more distracting for it. By the end you understand two things: the performance was for an audience of one, and the audience was being studied as closely as the dancer.",
+    "cost_energy": 0,
+    "effect": {
+      "romance": 3,
+      "relationship": 5,
+      "joy": 2,
+      "flags": {
+        "violet_special_moment": {
+          "value": true,
+          "duration": 5
+        }
+      },
+      "rebelliousness": 0,
+      "libido": 0
+    },
+    "gender_filter": null,
+    "worker_gender": "female",
+    "categories": [
+      "Special"
+    ],
+    "image": "violet_special",
+    "nsfw": true,
+    "specific_workers": [
+      "Violet"
+    ],
+    "excluded_flags": {
+      "violet_special_moment": true
+    }
+  },
+  {
+    "id": "charming_beauty",
+    "name": "Enchanting Presence",
+    "description": "An hour in this worker's company rearranges the room: conversations tilt toward their table, drinks arrive that nobody ordered, even the regulars sit straighter. You claim the hour for yourself instead, and it passes the way their admirers always insist it does — too quickly, and with the firm conviction that you were the most interesting person in it. That last part is the craft. Knowing so changes nothing.",
+    "cost_energy": 0,
+    "effect": {
+      "romance": 3,
+      "joy": 2,
+      "relationship": 5,
+      "flags": {
+        "enchanted_by_beauty": {
+          "value": true,
+          "duration": 4
+        }
+      },
+      "rebelliousness": 0,
+      "libido": 0
+    },
+    "gender_filter": null,
+    "worker_gender": null,
+    "categories": [
+      "Romance"
+    ],
+    "image": "beauty",
+    "nsfw": false,
+    "stat_requirements": {
+      "romance": 15
+    },
+    "required_traits": [
+      "Beautiful",
+      "Charming"
+    ],
+    "excluded_flags": {
+      "enchanted_by_beauty": true
+    }
+  }
+]

@@ -1,0 +1,1097 @@
+[
+  {
+    "id": "adventurers_guild_arcane_breach",
+    "description": "An unstable rift tears open near your Adventurers Guild hall, spilling wild mana and panic into the street. Apprentices and mercenaries crowd behind barricades while the air cracks with violet sparks. The breach will either be sealed with controlled spellcraft or explode into a district-wide disaster.",
+    "weight": 4,
+    "cooldown_days": 10,
+    "worker_selection": "choose",
+    "building_type": [
+      "adventurers_guild"
+    ],
+    "nsfw": true,
+    "background_image": "guild_magic_breach",
+    "success_image": "guild_magic_success",
+    "failure_image": "guild_magic_failure",
+    "choices": [
+      {
+        "option": "Stabilize the breach with a Mystical worker. (Requires Mystical; Potential: Money, Reputation)",
+        "condition": "Special",
+        "threshold": 35,
+        "image_skill": null,
+        "required_traits": [
+          "Mystical"
+        ],
+        "trait_visibility": "blocked",
+        "blocked_message": "Requires a worker with the Mystical trait.",
+        "message_success": "[acting_worker] traces a precise sigil in the air and forces the rift's energy into a controlled spiral. The pressure drops, the sparks fade, and the gathered adventurers erupt in cheers as the breach seals cleanly. Your guild earns respect for handling arcane crises responsibly. ({actual_money}, {actual_reputation} reputation)",
+        "message_failure": "[acting_worker] starts the incantation, but the rift lashes out before the final seal forms. The blast scorches equipment and sends everyone scrambling for cover. You contain the damage, but repairs and compensation are costly. ({actual_money}, {actual_reputation} reputation)",
+        "effect": {
+          "success": {
+            "money": 1400,
+            "reputation": 18
+          },
+          "failure": {
+            "money": -800,
+            "reputation": -10
+          },
+          "success_chance": 0,
+          "joy": 0,
+          "recruit_worker": false,
+          "cost_modifier": 0,
+          "relationship_bonus": 0
+        }
+      },
+      {
+        "option": "Evacuate civilians and hire outside mages. (Cost: Money; Gain: Reputation)",
+        "message": "You choose caution over heroics. You clear the nearby streets and pay a senior circle of mages to seal the rift. The crisis ends without major injuries, but the guild is seen as dependent on outside help. ({actual_money}, {actual_reputation} reputation)",
+        "effect": {
+          "money": -450,
+          "reputation": 4
+        }
+      }
+    ],
+    "event_music": null,
+    "event_type": null,
+    "worker_name": null,
+    "dialogue": null,
+    "unlimited": false,
+    "random_worker": false,
+    "always_available": false,
+    "worker_filter": {},
+    "player_gender_requirement": null
+  },
+  {
+    "id": "unique_cedar_lore_event",
+    "arc_id": "cedar_personal",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": false,
+    "completion_timestamp_flag": "cedar_personal_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {"min_level": 2},
+    "description": "Cedar is waiting in the back office, tension written across their jaw. They produce a crumpled letter—cheap ink, expensive seal. A debt collector from Cedar's past has tracked them to your district. The letter names an inflated sum and a three-day deadline. 'The original amount was a fraction of this,' Cedar says. 'They've been stacking interest since I left. If they come here looking for me, it won't just be my problem.'",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Cedar",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Cedar"
+    },
+    "excluded_flags": {
+      "unique_cedar_lore_done": true
+    },
+    "choices": [
+      {
+        "option": "Challenge the debt before a neutral arbiter. (Potential: Money; Risk: Money, Reputation)",
+        "message_success": "Cedar produces their original contract—not the doctored copy—and the arbiter's expression turns cold. The inflated interest is struck down. The collector leaves with a fraction of what they demanded, and word travels that your household doesn't fold under pressure. ({actual_money})",
+        "message_failure": "The collector arrives with a countersigned duplicate so clean it makes the original look like the forgery. The arbiter, unable to rule either way, splits the difference and lets the claim stand at half. You pay it to end the matter. Cedar stares at the table long after the man leaves. 'He was ready for this,' they say. 'He's done it before.' ({actual_money}, {actual_reputation} reputation)",
+        "effect": {
+          "success_chance": 0.8,
+          "success": {
+            "money": 200,
+            "event_flags": {
+              "unique_cedar_lore_done": true
+            }
+          },
+          "failure": {
+            "money": -150,
+            "reputation": -1,
+            "event_flags": {
+              "unique_cedar_lore_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Pay the full amount to make it disappear tonight. (Cost: Money)",
+        "message": "You count out the coins in silence and slide the purse to the collector's messenger. No arbiter, no witnesses, no trail. Cedar exhales slowly. 'I'll pay you back,' they say. You both know the math doesn't work that way—but the threat is gone, and your household sleeps soundly tonight. ({actual_money})",
+        "effect": {
+          "money": -450,
+          "event_flags": {
+            "unique_cedar_lore_done": true
+          }
+        }
+      }
+    ],
+    "event_music": null,
+    "event_type": null,
+    "dialogue": null,
+    "unlimited": false,
+    "random_worker": false,
+    "always_available": false,
+    "worker_filter": {},
+    "player_gender_requirement": null
+  },
+  {
+    "id": "unique_laurel_lore_event",
+    "arc_id": "laurel_personal",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": false,
+    "completion_timestamp_flag": "laurel_personal_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {"min_level": 2},
+    "description": "A sealed letter arrives at dusk, carried by a boy who won't give his name. The wax bears the crest of a house that no longer exists—at least, not officially. Laurel recognizes it at once. 'This is from someone who owned me before,' they say. The letter is devastatingly polite. It requests a meeting and closes with a line that reads like velvet over iron: 'I trust we can resolve this between friends, without involving the magistrate.' Laurel sets it down. 'If I don't answer, they'll come here. If I answer wrong, they'll use it against me.'",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Laurel",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Laurel"
+    },
+    "excluded_flags": {
+      "unique_laurel_lore_done": true
+    },
+    "choices": [
+      {
+        "option": "Draft a careful reply together—your seal, your authority. (Potential: Money; Risk: Money, Reputation)",
+        "message_success": "You compose a response that says everything and nothing—courteous, firm, carrying your official seal. Two days later, the old patron 'withdraws their enquiry with regret.' A small gift of silver accompanies it—face-saving wrapped in coin. Some doors close best when you let the other person pretend they chose to walk away. ({actual_money})",
+        "message_failure": "The reply is courteous, firm, sealed—and read as an opening bid. The old patron writes back within days, warmer and more familiar, this time copying a district clerk 'for good order.' Ending the correspondence properly takes an advocate's letter and an advocate's fee, and the clerk's office now knows Laurel's name is worth writing down. ({actual_money}, {actual_reputation} reputation)",
+        "effect": {
+          "success_chance": 0.8,
+          "success": {
+            "money": 180,
+            "event_flags": {
+              "unique_laurel_lore_done": true
+            }
+          },
+          "failure": {
+            "money": -120,
+            "reputation": -1,
+            "event_flags": {
+              "unique_laurel_lore_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Burn the letter. No response, no engagement. (Cost: Money)",
+        "message": "You feed the letter to the hearth and watch the wax crest melt. Over the following week, you hire a runner to watch the district entrances and pay a clerk to bury certain records. The old patron never writes again. The precautions aren't cheap, but they buy something money can't replace: silence. ({actual_money})",
+        "effect": {
+          "money": -300,
+          "event_flags": {
+            "unique_laurel_lore_done": true
+          }
+        }
+      }
+    ],
+    "event_music": null,
+    "event_type": null,
+    "dialogue": null,
+    "unlimited": false,
+    "random_worker": false,
+    "always_available": false,
+    "worker_filter": {},
+    "player_gender_requirement": null
+  },
+  {
+    "id": "unique_sage_lore_event",
+    "arc_id": "sage_personal",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": false,
+    "completion_timestamp_flag": "sage_personal_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {"min_level": 2},
+    "description": "Sage finds you before breakfast with a map spread across your desk—fresh ink, their hand. 'I recognized the markings on yesterday's supply crate. Those aren't merchant stamps. They're smuggler glyphs from a network I used to run with.' The map shows three transfer points in your district. Sage taps the nearest one. 'This drop happens tomorrow night. The cargo is valuable—medicines, rare dyes. We can intercept it, or report it and let the guard handle it. Slower, safer, and we don't make coin.'",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Sage",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Sage"
+    },
+    "excluded_flags": {
+      "unique_sage_lore_done": true
+    },
+    "choices": [
+      {
+        "option": "Intercept the shipment using Sage's knowledge. (Potential: Money; Risk: Money)",
+        "message_success": "You move at dusk. The drop is a false-bottomed crate behind a chandler's shop—rare dyes and healing tonics worth a fortune. You take what you can carry and leave just enough to make it look like a short count, not a raid. By morning, the goods are sold through trusted contacts. The smugglers will suspect each other before they suspect you. ({actual_money})",
+        "message_failure": "The drop comes a night early. By the time you reach the chandler's shop the false-bottomed crate holds ballast and an insult: a single jar of dye left like a tip. You've paid a carter and a lookout for nothing, and somewhere in the network a ledger now carries a note about movement near the transfer point. Sage burns the map without being asked. ({actual_money})",
+        "effect": {
+          "success_chance": 0.8,
+          "success": {
+            "money": 500,
+            "event_flags": {
+              "unique_sage_lore_done": true
+            }
+          },
+          "failure": {
+            "money": -100,
+            "event_flags": {
+              "unique_sage_lore_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Report it anonymously and stay clear. (Cost: Money)",
+        "message": "You send a sealed note to the district watch through a paid intermediary. The guard raids the drop and seizes the cargo. It makes the broadsheets. The intermediary's fee and the cost of keeping your involvement invisible add up, and there's nothing to show for it except knowing you did the cautious thing. ({actual_money})",
+        "effect": {
+          "money": -200,
+          "event_flags": {
+            "unique_sage_lore_done": true
+          }
+        }
+      }
+    ],
+    "event_music": null,
+    "event_type": null,
+    "dialogue": null,
+    "unlimited": false,
+    "random_worker": false,
+    "always_available": false,
+    "worker_filter": {},
+    "player_gender_requirement": null
+  },
+  {
+    "id": "unique_lotus_lore_event",
+    "arc_id": "lotus_personal",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": true,
+    "completion_timestamp_flag": "lotus_personal_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {"min_level": 2},
+    "description": "A troupe of traveling performers has camped in the market square—acrobats, fire-eaters, a fortune teller. Their lead dancer keeps glancing toward your establishment. Lotus notices. 'The Stellara Company. I trained with them before I came here. Their patron pulled funding and they've been playing market squares instead of theaters.' Lotus turns from the window. 'Maren won't beg, but she wants a joint performance. My name draws a crowd. Theirs doesn't, not anymore.'",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Lotus",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Lotus"
+    },
+    "excluded_flags": {
+      "unique_lotus_lore_done": true
+    },
+    "choices": [
+      {
+        "option": "Stage the joint performance under your banner. (Potential: Money; Risk: Money, Reputation)",
+        "message_success": "You rent the square and hang your colors alongside the Stellara's faded pennants. Lotus performs with an intensity you haven't seen before, fed by the old partnership. The crowd swells past the square and into adjoining streets. A noble insists on booking a private recital. By the time the last torch gutters out, you've turned a market square into an event people will talk about for weeks. ({actual_money})",
+        "message_failure": "Mid-performance, one of the Stellara's rigging lines gives—old rope, hard luck. No one falls far, but the gasp that runs through the crowd is the wrong kind, and the square empties faster than it filled. You cover refunds and a healer's visit for a bruised acrobat. Lotus sits with Maren until dawn; neither of them talks about the finale that never happened. ({actual_money}, {actual_reputation} reputation)",
+        "effect": {
+          "success_chance": 0.8,
+          "success": {
+            "money": 600,
+            "event_flags": {
+              "unique_lotus_lore_done": true
+            }
+          },
+          "failure": {
+            "money": -200,
+            "reputation": -2,
+            "event_flags": {
+              "unique_lotus_lore_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Decline the show. Help them quietly instead. (Cost: Money)",
+        "message": "You meet Maren privately and press a leather pouch into her hand—enough to cover the troupe's road costs to the next city. No banners, no spectacle, no association. Maren counts the coin. 'This is generous,' she says, and means it. Lotus watches them leave from the window, expression unreadable. Some debts aren't yours, and paying them anyway is its own kind of investment. ({actual_money})",
+        "effect": {
+          "money": -250,
+          "event_flags": {
+            "unique_lotus_lore_done": true
+          }
+        }
+      }
+    ],
+    "event_music": null,
+    "event_type": null,
+    "dialogue": null,
+    "unlimited": false,
+    "random_worker": false,
+    "always_available": false,
+    "worker_filter": {},
+    "player_gender_requirement": null
+  },
+  {
+    "id": "unique_primrose_lore_event",
+    "arc_id": "primrose_personal",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": false,
+    "completion_timestamp_flag": "primrose_personal_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {"min_level": 2},
+    "description": "Primrose hasn't been themselves for three days—quieter, distracted, lingering in doorways. You corner them in the storeroom. A former employer has been spreading whispers through the district: that Primrose left under a cloud, that they stole from the house. None of it is true, but gossip is faster than truth. Merchants and suppliers are already forming opinions. Primrose pulls out copied broadsheets, each carrying the same poisoned insinuations. 'If we don't answer this, it answers itself.'",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Primrose",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Primrose"
+    },
+    "excluded_flags": {
+      "unique_primrose_lore_done": true
+    },
+    "choices": [
+      {
+        "option": "Launch a public counter-campaign with evidence. (Potential: Money; Risk: Money, Reputation)",
+        "message_success": "You assemble Primrose's actual employment records and post them in the market square. The whisper campaign collapses under the weight of paper and ink. Within a week, people are talking about the employer's vindictiveness instead. Two merchants who had cooled on you send notes of apology—one includes a standing order that more than covers the campaign's cost. ({actual_money})",
+        "message_failure": "The employer answers paper with paper. A hired scribe reshuffles dates and half-quotes until Primrose's records read like a confession, and the market enjoys the duel too much to pick a winner. You keep printing; suppliers keep waiting to see who runs out of ink first. The whispers fade eventually—from boredom, not vindication—and the campaign's bill stays. ({actual_money}, {actual_reputation} reputation)",
+        "effect": {
+          "success_chance": 0.8,
+          "success": {
+            "money": 350,
+            "event_flags": {
+              "unique_primrose_lore_done": true
+            }
+          },
+          "failure": {
+            "money": -150,
+            "reputation": -2,
+            "event_flags": {
+              "unique_primrose_lore_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Pay the former employer for silence. (Cost: Money)",
+        "message": "You send a discreet intermediary with a purse and a message: money for silence, not settlement. The employer takes the coin without argument—which tells you everything about the kind of person you're dealing with. The broadsheets stop. The whispers die. The cost sits in your ledger like a bruise—ugly, but it fades. ({actual_money})",
+        "effect": {
+          "money": -400,
+          "event_flags": {
+            "unique_primrose_lore_done": true
+          }
+        }
+      }
+    ],
+    "event_music": null,
+    "event_type": null,
+    "dialogue": null,
+    "unlimited": false,
+    "random_worker": false,
+    "always_available": false,
+    "worker_filter": {},
+    "player_gender_requirement": null
+  },
+  {
+    "id": "unique_jasmine_lore_event",
+    "arc_id": "jasmine_personal",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": false,
+    "completion_timestamp_flag": "jasmine_personal_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {"min_level": 2},
+    "description": "Two strangers arrive within an hour, neither knowing about the other. Both ask for Jasmine by name. 'The Varenthi siblings,' Jasmine explains after you seat them in separate rooms. 'They were my employers before the family split over an inheritance. Both used me as a go-between. Now each claims I can settle the dispute with my testimony.' The problem: whichever side loses will not forget. 'If I pick wrong,' Jasmine says, 'the other one burns every bridge they can reach. Including yours.'",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Jasmine",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Jasmine"
+    },
+    "excluded_flags": {
+      "unique_jasmine_lore_done": true
+    },
+    "choices": [
+      {
+        "option": "Host a formal mediation. Charge both sides. (Potential: Money; Risk: Money, Reputation)",
+        "message_success": "You set the terms: neutral ground, your rules, mediator's fee paid by both parties before Jasmine says a word. Jasmine testifies with a precision that silences the room. The outcome isn't clean—compromises never are—but both sides leave with enough to operate, and the fees cover your trouble and then some. Jasmine collapses into a chair afterward. 'Never again,' they say. ({actual_money})",
+        "message_failure": "Neutral ground holds for an hour. Then the elder Varenthi produces a letter that was supposed to be burned years ago, and the mediation becomes an inventory of every wound the family owns. Both siblings refuse to pay the fee on the grounds that you favored the other. Jasmine locks the good glassware away without being asked. ({actual_money}, {actual_reputation} reputation)",
+        "effect": {
+          "success_chance": 0.8,
+          "success": {
+            "money": 450,
+            "event_flags": {
+              "unique_jasmine_lore_done": true
+            }
+          },
+          "failure": {
+            "money": -100,
+            "reputation": -2,
+            "event_flags": {
+              "unique_jasmine_lore_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Turn both away. Pay for Jasmine's safety. (Cost: Money)",
+        "message": "You deliver the same message to each sibling: Jasmine is under your protection and will not testify. Both leave unsatisfied. Over the next week, you pay for a watcher on the street, relocate Jasmine's quarters, and hire a clerk to draft a formal statement of non-involvement. The cost of neutrality is real, but so is the peace it buys. ({actual_money})",
+        "effect": {
+          "money": -350,
+          "event_flags": {
+            "unique_jasmine_lore_done": true
+          }
+        }
+      }
+    ],
+    "event_music": null,
+    "event_type": null,
+    "dialogue": null,
+    "unlimited": false,
+    "random_worker": false,
+    "always_available": false,
+    "worker_filter": {},
+    "player_gender_requirement": null
+  },
+  {
+    "id": "unique_daisy_lore_event",
+    "arc_id": "marigold_personal",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": false,
+    "completion_timestamp_flag": "marigold_personal_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {"min_level": 2},
+    "description": "Marigold bursts into your office holding a contract—not yours. The seal is a convincing replica of your own, the paper the right weight, but the terms are fabricated: inflated fees, penalty clauses that would bankrupt anyone who signs. 'I found this in the morning post, addressed to a new family in the market district. They were about to sign.' Someone is using your name to defraud newcomers. If it continues, the victims will come looking for you, and no amount of protest will undo the damage.",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Marigold",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Marigold"
+    },
+    "excluded_flags": {
+      "unique_daisy_lore_done": true
+    },
+    "choices": [
+      {
+        "option": "Set a trap with Marigold's help and catch the forger. (Potential: Money; Risk: Money, Reputation)",
+        "message_success": "Marigold knows how forgers think. Within two days, you've identified the culprit—a disgraced clerk. Marigold poses as a buyer, and when the clerk produces the printing plates bearing your stolen seal, you walk in with a watchman. The plates are confiscated, the targeted families send gifts of gratitude, and the forger's equipment fetches a decent price at auction. ({actual_money})",
+        "message_failure": "The clerk smells the trap—perhaps the buyer's questions were one shade too specific. The printing room is empty by the time the watchman kicks the door: plates gone, ashes warm. Worse, the market family signed the false contract the day before, and unwinding it quietly costs your own coin. Marigold takes it personally in a way that promises a second round. ({actual_money}, {actual_reputation} reputation)",
+        "effect": {
+          "success_chance": 0.8,
+          "success": {
+            "money": 400,
+            "event_flags": {
+              "unique_daisy_lore_done": true
+            }
+          },
+          "failure": {
+            "money": -200,
+            "reputation": -1,
+            "event_flags": {
+              "unique_daisy_lore_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Buy up the forgeries quietly before they spread. (Cost: Money)",
+        "message": "You send Marigold to track down every circulating copy. It takes three days and more coin than you'd like—some copies have already been sold to intermediaries who know their value as leverage. One by one, the forgeries come back. You burn them that evening. The forger is still out there, but without the plates and copies, they'd need to start from scratch. ({actual_money})",
+        "effect": {
+          "money": -350,
+          "event_flags": {
+            "unique_daisy_lore_done": true
+          }
+        }
+      }
+    ],
+    "event_music": null,
+    "event_type": null,
+    "dialogue": null,
+    "unlimited": false,
+    "random_worker": false,
+    "always_available": false,
+    "worker_filter": {},
+    "player_gender_requirement": null
+  },
+  {
+    "id": "unique_poppy_lore_event",
+    "arc_id": "poppy_personal",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": false,
+    "completion_timestamp_flag": "poppy_personal_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {"min_level": 2},
+    "description": "The man in your front room doesn't look like trouble—well-dressed, patient, hands folded. But Poppy freezes the moment they see him. 'That's Harwick,' Poppy whispers. 'He's a broker. He finds workers, trains them just enough, and leases them on terms that make them dependent for life. I broke free, but the contract was designed so that leaving looks like breach.' Harwick's proposal is simple: Poppy returns to his roster, or your household compensates him. The figure he names is calculated to hurt.",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Poppy",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Poppy"
+    },
+    "excluded_flags": {
+      "unique_poppy_lore_done": true
+    },
+    "choices": [
+      {
+        "option": "Challenge Harwick's contract in front of witnesses. (Potential: Money; Risk: Money, Reputation)",
+        "message_success": "You invite Harwick into the common room—publicly, with staff present. Under a dozen gazes, you produce the district's labor code. Harwick's contract violates three provisions. Poppy speaks up, describing the real terms they worked under. Harwick retreats to the door and drops a purse on the table. 'For the inconvenience,' he says, as if it were his idea. Someone in the room starts clapping. ({actual_money})",
+        "message_failure": "Harwick came dressed for exactly this. At the first mention of the labor code, an advocate steps in from the doorway and recites the amendments—recent, narrow, and inconvenient. Nothing is conceded. Harwick leaves promising a magistrate's hearing with the satisfaction of a man who has been handed a stage, and you retain an advocate of your own before nightfall. Poppy doesn't sleep. ({actual_money}, {actual_reputation} reputation)",
+        "effect": {
+          "success_chance": 0.8,
+          "success": {
+            "money": 350,
+            "event_flags": {
+              "unique_poppy_lore_done": true
+            }
+          },
+          "failure": {
+            "money": -200,
+            "reputation": -1,
+            "event_flags": {
+              "unique_poppy_lore_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Pay Harwick's fee to end it now. (Cost: Money)",
+        "message": "You count out the coins without argument. Harwick watches with the expression of a man who expected a fight and got a transaction. 'Pleasure doing business,' he says, tucking the purse away. He leaves without looking at Poppy. The silence that follows is the expensive kind. But Poppy shows up early the next morning, and they don't flinch at the front door anymore. ({actual_money})",
+        "effect": {
+          "money": -500,
+          "event_flags": {
+            "unique_poppy_lore_done": true
+          }
+        }
+      }
+    ],
+    "event_music": null,
+    "event_type": null,
+    "dialogue": null,
+    "unlimited": false,
+    "random_worker": false,
+    "always_available": false,
+    "worker_filter": {},
+    "player_gender_requirement": null
+  },
+  {
+    "id": "unique_aspen_lore_event",
+    "arc_id": "aspen_personal",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": true,
+    "completion_timestamp_flag": "aspen_personal_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {"min_level": 2},
+    "description": "Aspen is pacing with focused energy, closing every window before speaking. A former associate called Corvus has resurfaced—someone from the crew Aspen ran with before joining you. Corvus has been asking questions in places where answers cost money. 'I left the crew without permission,' Aspen says. 'In their world, that's betrayal. They've been patient because they didn't know where I was. Now they do.' Corvus operates with a small band of enforcers, and their method is direct.",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Aspen",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Aspen"
+    },
+    "excluded_flags": {
+      "unique_aspen_lore_done": true
+    },
+    "choices": [
+      {
+        "option": "Use Aspen's knowledge to set a trap. (Potential: Money; Risk: Money)",
+        "message_success": "Aspen knows how Corvus operates. A bait shipment of empty crates travels through the district at the expected time. Corvus takes the bait. When the enforcers open the crates and find stone ballast, the city watch closes in from three sides—tipped off by your anonymous letter. The watch captain forwards a modest finder's fee to your household. 'They won't come back,' Aspen says. ({actual_money})",
+        "message_failure": "Corvus splits his crew: half take the bait, half watch the street to see who set it. The watch nets two hirelings and a pile of stone ballast—and Corvus, untouched, now knows exactly whose letter tipped them. The district stays quiet, but it is the quiet of a held breath, and guards cost more when they know what they're guarding against. ({actual_money})",
+        "effect": {
+          "success_chance": 0.8,
+          "success": {
+            "money": 300,
+            "event_flags": {
+              "unique_aspen_lore_done": true
+            }
+          },
+          "failure": {
+            "money": -150,
+            "event_flags": {
+              "unique_aspen_lore_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Move Aspen to a safe location and wait it out. (Cost: Money)",
+        "message": "You relocate Aspen to a rented room on the far side of the district. For two weeks, they live like a ghost—different routes, odd hours, never the same door twice. Corvus's people visit your establishment three times, find nothing, and move on. The safe house costs more than you budgeted, but no blood was spilled and no doors were kicked in. ({actual_money})",
+        "effect": {
+          "money": -300,
+          "event_flags": {
+            "unique_aspen_lore_done": true
+          }
+        }
+      }
+    ],
+    "event_music": null,
+    "event_type": null,
+    "dialogue": null,
+    "unlimited": false,
+    "random_worker": false,
+    "always_available": false,
+    "worker_filter": {},
+    "player_gender_requirement": null
+  },
+  {
+    "id": "unique_florian_lore_event",
+    "arc_id": "florian_personal",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": true,
+    "completion_timestamp_flag": "florian_personal_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {"min_level": 2},
+    "description": "A courier delivers a parcel wrapped in oiled cloth—inside, a half-finished manuscript of breathtaking artistry. Florian recognizes it instantly. 'Master Aldric. The best illuminator in the province, until the governor decided independent artists were a political risk.' The note explains: Aldric needs Florian's hands to complete a genealogical record for a noble house. His eyesight is failing. The work is sensitive—the noble house has enemies who'd pay to see it botched. Completing it means payment and a powerful ally, but also days away in a location that isn't safe.",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Florian",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Florian"
+    },
+    "excluded_flags": {
+      "unique_florian_lore_done": true
+    },
+    "choices": [
+      {
+        "option": "Send Florian with an escort. Negotiate a fee. (Potential: Money; Risk: Money)",
+        "message_success": "You accompany Florian to Aldric's cramped studio. They work in near-silence for four days. The noble house's representative visits twice—once to check progress, once to increase the payment 'for the inconvenience of discretion.' The finished record is exquisite. They pay in coin, not promises. Aldric presses more into your hand. 'For keeping Florian safe,' he says. ({actual_money})",
+        "message_failure": "The noble house's enemies find the studio first. A night break-in—ink spoiled, three finished leaves torn, nothing stolen that matters except time. Aldric insists on starting over and the representative trims the fee to 'expenses, given the delay.' The escort's wages and the ruined materials come out of your purse. Florian works on; their hands, at least, don't shake. ({actual_money})",
+        "effect": {
+          "success_chance": 0.8,
+          "success": {
+            "money": 450,
+            "event_flags": {
+              "unique_florian_lore_done": true
+            }
+          },
+          "failure": {
+            "money": -100,
+            "event_flags": {
+              "unique_florian_lore_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Decline. Send materials and payment to Aldric. (Cost: Money)",
+        "message": "You send Florian's regrets along with the finest brushes you can source, a set of mineral pigments, and enough coin to hire a local assistant. Whether Aldric can finish without Florian is an open question. A week later, a short note arrives: 'The work continues. Thank you for the brushes. They are better than mine.' Florian reads it twice and puts it away without comment. ({actual_money})",
+        "effect": {
+          "money": -280,
+          "event_flags": {
+            "unique_florian_lore_done": true
+          }
+        }
+      }
+    ],
+    "event_music": null,
+    "event_type": null,
+    "dialogue": null,
+    "unlimited": false,
+    "random_worker": false,
+    "always_available": false,
+    "worker_filter": {},
+    "player_gender_requirement": null
+  },
+  {
+    "id": "unique_violet_lore_event",
+    "arc_id": "violet_personal",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": true,
+    "completion_timestamp_flag": "violet_personal_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {"min_level": 2},
+    "description": "Violet pulls you aside after the evening service. Three glass vials sit in a velvet-lined case—each a different perfume. 'Smell the middle one,' they say. Under rose and sandalwood, there's a faint chemical sharpness. 'That's a cipher scent. Information brokers use coded perfumes to mark safe houses and dead drops. This one means a broker's cache is active in our neighborhood.' The cache would contain a ledger of transactions—leverage, or a liability. 'We can find it,' Violet says. 'But once we open it, we own whatever's inside.'",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Violet",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Violet"
+    },
+    "excluded_flags": {
+      "unique_violet_lore_done": true
+    },
+    "choices": [
+      {
+        "option": "Find the cache and sell the information. (Potential: Money; Risk: Money)",
+        "message_success": "Violet leads you through the district after midnight, reading scent markers like a language written in air. The cache is behind a loose brick in a disused well house—a ledger naming crooked merchants, bribed officials, double-collecting landlords. You sell the information selectively and anonymously to the parties who benefit most from the truth. Each transaction is clean, deniable, and profitable. ({actual_money})",
+        "message_failure": "The cache is real, and it is guarded the way brokers guard things—not with locks, with consequences. A vial shatters as the brick comes loose, and the scent that soaks Violet's sleeve is a marker, not a message. For a week, unfamiliar faces take turns idling across the street. Being forgotten by the network costs a middleman's fee and every drop of the perfume case. ({actual_money})",
+        "effect": {
+          "success_chance": 0.8,
+          "success": {
+            "money": 550,
+            "event_flags": {
+              "unique_violet_lore_done": true
+            }
+          },
+          "failure": {
+            "money": -200,
+            "event_flags": {
+              "unique_violet_lore_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Destroy the cache and erase Violet's trail. (Cost: Money)",
+        "message": "You retrieve the cache unopened. The temptation to read the ledger is real, but Violet's expression says everything about what happens to people who get tangled in broker networks. You burn the ledger, scatter the letters, and pay a contact to re-seal the hiding spot with a counter-scent marking it compromised. The cleanup isn't cheap, but when Violet sees the empty well house, the tension leaves their shoulders. ({actual_money})",
+        "effect": {
+          "money": -300,
+          "event_flags": {
+            "unique_violet_lore_done": true
+          }
+        }
+      }
+    ],
+    "event_music": null,
+    "event_type": null,
+    "dialogue": null,
+    "unlimited": false,
+    "random_worker": false,
+    "always_available": false,
+    "worker_filter": {},
+    "player_gender_requirement": null
+  },
+  {
+    "id": "unique_lily_lore_event",
+    "arc_id": "lily_personal",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": true,
+    "completion_timestamp_flag": "lily_personal_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {"min_level": 2},
+    "description": "A gaunt man in dusty scholar's robes appears at your door, clutching a worn parchment. His eyes linger on Lily with the cold satisfaction of a creditor. 'She signed,' he says, spreading the document on your table. 'Years of training—dancing, poise, comportment—all financed by this contract.' He names a sum that would crush most households. Lily stands rigid. 'I thought I had paid... I worked for him for seasons...' The tutor smirks. 'The contract says five years. You served two. Three remain—or you settle now.' He taps the parchment. 'The law backs me.'",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Lily",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Lily"
+    },
+    "excluded_flags": {
+      "unique_lily_lore_done": true
+    },
+    "choices": [
+      {
+        "option": "Challenge the contract's legality in public. (Potential: Money; Risk: Money, Reputation)",
+        "message_success": "You demand an open hearing. In the crowded hall, you read the contract clause by clause—usurious interest, ambiguous definitions, a clause extending the term if the signatory falls ill. The magistrate rules it unconscionable and void. The tutor is ordered to pay court costs and a penalty for filing a predatory claim. Lily is freed. The coin goes to you as the representing party. ({actual_money})",
+        "message_failure": "The magistrate calls the contract ugly, predatory—and lawful. He strikes the interest but upholds the term, converting it to structured payments 'in consideration of service rendered.' You advance the first instalment on the spot rather than let the tutor leave with any claim on Lily's person. Lily thanks you twice, then stops, because there is no good way to finish the sentence. ({actual_money}, {actual_reputation} reputation)",
+        "effect": {
+          "success_chance": 0.8,
+          "success": {
+            "money": 250,
+            "event_flags": {
+              "unique_lily_lore_done": true
+            }
+          },
+          "failure": {
+            "money": -200,
+            "reputation": -1,
+            "event_flags": {
+              "unique_lily_lore_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Settle privately to end the dispute now. (Cost: Money)",
+        "message": "You negotiate behind closed doors. The tutor drives a hard bargain, but you pay the settlement in full. The document is destroyed; the matter is closed. Lily breathes easier, but your coffers are lighter. Some battles are won by walking away. ({actual_money})",
+        "effect": {
+          "money": -380,
+          "event_flags": {
+            "unique_lily_lore_done": true
+          }
+        }
+      }
+    ],
+    "event_music": null,
+    "event_type": null,
+    "dialogue": null,
+    "unlimited": false,
+    "random_worker": false,
+    "always_available": false,
+    "worker_filter": {},
+    "player_gender_requirement": null
+  },
+  {
+    "id": "unique_rose_lore_event",
+    "arc_id": "rose_personal",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": true,
+    "completion_timestamp_flag": "rose_personal_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {"min_level": 2},
+    "description": "Rose is staring at a handbill advertising 'The Crimson Petal'—a new act at a rival venue with a silhouette that looks uncomfortably familiar. 'That's my routine,' Rose says, voice flat. 'The opening, the costume changes, even the signature finale. Someone memorized my show and is selling it as their own.' Worse, the imitator performs under a name deliberately close to Rose's, charging premium prices. 'If this goes on, people will stop coming to see me. Why pay for the real thing when the copy is cheaper?'",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Rose",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Rose"
+    },
+    "excluded_flags": {
+      "unique_rose_lore_done": true
+    },
+    "choices": [
+      {
+        "option": "Stage a public performance that makes the copy irrelevant. (Potential: Money; Risk: Money, Reputation)",
+        "message_success": "You book the largest venue in the district. Rose rehearses with an intensity that borders on fury—new sequences the imitator has never seen, a finale that requires genuine skill. The venue fills to standing room. Over the following week, the rival's attendance drops sharply. 'The Crimson Petal' quietly disappears from the handbills. The venue's take, after expenses, sits comfortably in your accounts. ({actual_money})",
+        "message_failure": "The imitator answers your handbills with their own: same night, half the price, hired criers on every corner. Both rooms end half-full—spite splits an audience it can't grow. After the venue's cost, the take is a rounding error, and the district now follows the rivalry like a serial. Rose's new finale lands beautifully, for the people who came. ({actual_money}, {actual_reputation} reputation)",
+        "effect": {
+          "success_chance": 0.8,
+          "success": {
+            "money": 500,
+            "event_flags": {
+              "unique_rose_lore_done": true
+            }
+          },
+          "failure": {
+            "money": -150,
+            "reputation": -1,
+            "event_flags": {
+              "unique_rose_lore_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Pay the rival venue to drop the act. (Cost: Money)",
+        "message": "You visit the rival venue's owner—a pragmatist who cares about coin, not art. You pay enough to cover the lost revenue from dropping the imitator. 'Business is business,' they say, the truest thing spoken all night. The handbills come down, the imitator drifts away. Rose never learns exactly how you resolved it, though they notice the absence and draw their own conclusions. ({actual_money})",
+        "effect": {
+          "money": -350,
+          "event_flags": {
+            "unique_rose_lore_done": true
+          }
+        }
+      }
+    ],
+    "event_music": null,
+    "event_type": null,
+    "dialogue": null,
+    "unlimited": false,
+    "random_worker": false,
+    "always_available": false,
+    "worker_filter": {},
+    "player_gender_requirement": null
+  },
+  {
+    "id": "unique_iris_lore_event",
+    "arc_id": "iris_personal",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": true,
+    "completion_timestamp_flag": "iris_personal_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {"min_level": 2},
+    "description": "A black envelope arrives sealed with silver wax—no crest, no return address. Just a date, a time, and a location in elegant script. 'The Silvered Table,' Iris says after a long pause. 'Brokers of favors and arrangements that don't appear in any ledger. I was connected to them before—not a member, a resource.' An invitation means they want something and they're willing to pay. 'But they'll want something in return. They always do. And once you sit at their table, they remember your face.'",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Iris",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Iris"
+    },
+    "excluded_flags": {
+      "unique_iris_lore_done": true
+    },
+    "choices": [
+      {
+        "option": "Attend the meeting and hear their offer. (Potential: Money; Risk: Reputation)",
+        "message_success": "The salon is candlelit and tasteful. Four people sit at a round table. The offer: a discreet courier job within the city. Legal cargo, sensitive timing, far above market rate. You accept. A sealed case travels from warehouse to residence without incident. The payment arrives the next morning in an unmarked pouch. 'They'll remember this,' Iris says. Whether that's a promise or a warning is a question for another day. ({actual_money})",
+        "message_failure": "The salon is candlelit and tasteful, and the job sounds simple: a sealed case, a warehouse, a residence. It goes wrong in the last hundred paces—a porter with too much curiosity, a door that opens a minute early. The case arrives, but so does the story. Half payment comes the next morning with a one-line note: 'The Table remembers care as well as carelessness.' Iris reads it twice and doesn't translate the silence for you. ({actual_money}, {actual_reputation} reputation)",
+        "effect": {
+          "success_chance": 0.8,
+          "success": {
+            "money": 400,
+            "event_flags": {
+              "unique_iris_lore_done": true
+            }
+          },
+          "failure": {
+            "money": 200,
+            "reputation": -2,
+            "event_flags": {
+              "unique_iris_lore_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Decline and sever the connection. (Cost: Money)",
+        "message": "You send the envelope back with a modest gift of wine—the traditional signal for 'no, but no offense.' Over the following days, small disruptions appear: a reliable supplier becomes 'unavailable,' a confirmed booking gets cancelled. Nothing dramatic. Just the subtle friction of doors closing you didn't know the Table was keeping open. Rebuilding through other channels costs more than you'd like. ({actual_money})",
+        "effect": {
+          "money": -350,
+          "event_flags": {
+            "unique_iris_lore_done": true
+          }
+        }
+      }
+    ],
+    "event_music": null,
+    "event_type": null,
+    "dialogue": null,
+    "unlimited": false,
+    "random_worker": false,
+    "always_available": false,
+    "worker_filter": {},
+    "player_gender_requirement": null
+  },
+  {
+    "id": "unique_margarita_lore_event",
+    "arc_id": "margarita_bond",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": false,
+    "completion_timestamp_flag": "margarita_bond_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {
+      "min_level": 2
+    },
+    "description": "A southern factor in a dust-coloured coat sets a brass tally-stick on your counter and asks, politely, for Margarita's earrings. The hoops are a caravan house's bond mark, he explains: issued to a guard on hire, returned on discharge. She left the caravan in your city and never gave them back. 'She is not a thief,' he says, and appears to mean it. 'She is undischarged. Either she finishes the contract on the next run south, or the bond is paid in coin.' Margarita has gone very still. She has not taken those hoops off once since the day she walked in.",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Margarita",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Margarita"
+    },
+    "excluded_flags": {
+      "unique_margarita_bond_done": true
+    },
+    "choices": [
+      {
+        "option": "Send for the caravan house's ledger and read it against the tally-stick. (Potential: Money; Risk: Money, Reputation)",
+        "message_success": "The ledger copy arrives at dusk and you lay the notches beside it. The stick counts eleven days of guard duty that the ledger already records as settled in kind, with her keep on the road north entered as the payment. The bond was discharged before she ever reached the gates. The factor recuts his stick on the spot and pays the customary penalty for a false claim.",
+        "message_failure": "You read the notches confidently and read them wrong: what you take for days of service are stages of the road. The factor lets you finish before correcting you in front of the room. You pay the bond, and the correction, and Margarita keeps her hoops with a look you do not enjoy.",
+        "effect": {
+          "success_chance": 0.7,
+          "success": {
+            "money": 450,
+            "joy": 6,
+            "joy_worker_name": "Margarita",
+            "event_flags": {
+              "unique_margarita_bond_done": true
+            }
+          },
+          "failure": {
+            "money": -520,
+            "reputation": -4,
+            "event_flags": {
+              "unique_margarita_bond_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Pay the bond outright and have the discharge written in full. (Cost: Money; Potential: Relationship, Reputation)",
+        "message": "You pay without haggling, and ask the factor to write the discharge out in full, in both languages, in front of her. He does. Margarita reads it twice, folds it, and puts it away where the tally-stick would have gone. She does not say thank you. She starts calling the house 'here' instead of 'this city'.",
+        "effect": {
+          "money": -350,
+          "reputation": 6,
+          "joy": 10,
+          "joy_worker_name": "Margarita",
+          "event_flags": {
+            "unique_margarita_bond_done": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique_chestnut_lore_event",
+    "arc_id": "chestnut_relay",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": false,
+    "completion_timestamp_flag": "chestnut_relay_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {
+      "min_level": 2
+    },
+    "description": "A young courier from the Running Horse relay arrives on lathered legs with the route ledger strapped across her back, and she is too nervous to sit. Chestnut's name is still written against four stages of the King's Road, which means the relay still answers for roads Chestnut no longer walks, and the relay master will not carry that liability another season. The courier has been sent with two papers: one signs the stages over to her, name and all, and one calls Chestnut back to walk them in person until a replacement is trained. Chestnut looks at the ledger the way people look at a house they grew up in.",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Chestnut",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Chestnut"
+    },
+    "excluded_flags": {
+      "unique_chestnut_relay_done": true
+    },
+    "choices": [
+      {
+        "option": "Have the stages signed over properly, with the relay's seal and a witness. (Potential: Money, Reputation; Risk: Money)",
+        "message_success": "You send for a scrivener and make a ceremony of it. The stages pass to the courier under seal, with Chestnut named as the holder who kept them clean for nine years, and the relay pays the customary courtesy for an orderly handover. The courier leaves at a gallop with her own name in the ledger for the first time. Chestnut watches the road a while after she has gone, then goes back to work.",
+        "message_failure": "You let the courier's papers stand as written. Weeks later a claim arrives anyway: the handover was never sealed and the relay's liability for a broken culvert follows the name in the ledger, which is still hers. You pay it to keep her out of a magistrate's court.",
+        "effect": {
+          "success_chance": 0.7,
+          "success": {
+            "money": 260,
+            "reputation": 5,
+            "joy": 5,
+            "joy_worker_name": "Chestnut",
+            "event_flags": {
+              "unique_chestnut_relay_done": true
+            }
+          },
+          "failure": {
+            "money": -430,
+            "reputation": -3,
+            "event_flags": {
+              "unique_chestnut_relay_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Buy the stages out of the ledger so her name comes off free and clear. (Cost: Money; Potential: Relationship)",
+        "message": "You pay the relay what the four stages are worth and take the liability off their books entirely, so nothing needs signing away and nobody needs calling back. The courier keeps the route. Chestnut keeps the name. She asks what it cost, you tell her, and she does not argue, which is not like her at all.",
+        "effect": {
+          "money": -400,
+          "joy": 12,
+          "joy_worker_name": "Chestnut",
+          "event_flags": {
+            "unique_chestnut_relay_done": true
+          }
+        }
+      }
+    ]
+  }
+]
