@@ -8,6 +8,11 @@ LƯU Ý TRƯỚC: nên có sẵn git trên máy (https://git-scm.com) và mạng
 (script tải mã nguồn mới nhất từ GitHub và tự áp bản vá). Nếu đã có thư mục
 "fantasy-manager-latest" (đã áp patch) cạnh file script thì không cần mạng/git.
 
+LƯU Ý CHO MÁY NÀY: file APPLY_CHRISTMAS_FIXES.cmd đã được sửa để áp thẳng vào
+    D:\Games\x\fm\Fantasy_Manager-0.9.6.2-pc - Test
+mà không cần tìm/hỏi đường dẫn (nếu thư mục đó không tồn tại, script tự dò lại như cũ).
+Muốn đổi thư mục đích: mở APPLY_CHRISTMAS_FIXES.cmd bằng Notepad và sửa dòng set "GAMEDIR=...".
+
 ----------------------------------------------------------------------
 CÁCH LÀM (3 bước)
 ----------------------------------------------------------------------
