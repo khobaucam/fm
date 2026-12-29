@@ -27,3 +27,14 @@ Time, daily autosave 2 recovery slots, Batch Assign cho Academy/Arena kèm
 preview ghế, estimated success trên job card, training Sex/Special cặp
 FF/MM, Safe Mode Windows, ngưỡng Lanista corruption mới, nút −/+ Adjust
 Comfort, và worker mới Snowdrop. Chi tiết: [docs/CHRISTMAS_FIXES_2026-12-29.md](docs/CHRISTMAS_FIXES_2026-12-29.md)
+
+## Áp dụng thay đổi vào phiên bản mới nhất
+
+Toàn bộ thay đổi nằm trong `patches/fantasy-manager-christmas-fixes.patch` (30 file).
+Chạy một lệnh để tải upstream mới nhất và áp patch:
+
+- Windows: `powershell -ExecutionPolicy Bypass -File .\apply_to_latest.ps1 -Test`
+- Linux/macOS: `./apply_to_latest.sh ./fantasy-manager-latest --test`
+
+Hướng dẫn đầy đủ (áp thủ công, cách chuyển nền khi upstream ra bản mới, xử lý xung đột):
+[docs/APPLYING_CHANGES_VI.md](docs/APPLYING_CHANGES_VI.md)
