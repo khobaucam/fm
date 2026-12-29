@@ -387,9 +387,79 @@ init python:
         except (TypeError, ValueError):
             return default
 
+    def batch_picker_buildings():
+        """Buildings offered by the batch building picker.
+
+        Owned standard buildings, plus the Academy (once enrolled) and the
+        Arena (once unlocked) — the Christmas-update Batch Assign covers
+        jobs, the Academy and the Arena. Order is stable; duplicates removed.
+        """
+        names = []
+        for name in (getattr(store, "owned_buildings", []) or []):
+            building = available_buildings.get(name, {}) or {}
+            if building and is_standard_managed_building(name, building):
+                names.append(name)
+        if getattr(store, "academy_enrolled", False) and "Academy" in available_buildings:
+            names.append("Academy")
+        if getattr(store, "arena_unlocked", False) and "Arena" in available_buildings:
+            names.append("Arena")
+        seen = set()
+        result = []
+        for name in names:
+            if name not in seen:
+                seen.add(name)
+                result.append(name)
+        return result
+
+    def batch_building_headcount(building_name):
+        """How many roster workers are currently assigned to a building."""
+        resolved = _resolve_building_key(building_name)
+        if not resolved:
+            return 0
+        return sum(
+            1 for worker in (getattr(store, "workers", []) or [])
+            if _resolve_building_key(worker.get("assigned_building")) == resolved
+        )
+
+    def batch_job_seat_preview(building_name, profession):
+        """(label_suffix, has_free_seat) for one row of the batch job picker.
+
+        Mirrors the single-assign screen: counts ACTIVE holders only (auto-rest
+        reservations never hold a seat), against the level-scaled seat limit.
+        Rest never fills, so it always reports a free seat and no suffix.
+        """
+        try:
+            if str(profession.get("id", "")).strip().lower() == "rest":
+                return ("", True)
+            resolved = _resolve_building_key(building_name)
+            building = available_buildings.get(resolved, {}) or {}
+            from fm_autorest.capacity import count_job_slots
+            workers_here = [
+                worker for worker in (getattr(store, "workers", []) or [])
+                if _resolve_building_key(worker.get("assigned_building")) == resolved
+            ]
+            active = count_job_slots(
+                building.get("servant_jobs", {}) or {},
+                workers_here,
+                str(profession.get("id", "")).strip().lower(),
+                include_reservations=False,
+            )
+            limit = get_max_daily_workers(building, profession)
+            return (" (%d/%d)" % (active, limit), active < limit)
+        except Exception:
+            return ("", True)
+
     def _batch_building_is_owned(building_name, building):
         if not building or not hasattr(building, "get"):
             return False
+        # Academy/Arena are map-only buildings (excluded from generic lists)
+        # but Batch Assign explicitly covers them once unlocked.
+        _type_id = str(building.get("type", "") or "").strip().lower()
+        if _type_id == "academy":
+            return bool(getattr(store, "academy_enrolled", False)) and building.get("owned") is not False
+        if _type_id == "arena":
+            _owned_list = getattr(store, "owned_buildings", []) or []
+            return (bool(getattr(store, "arena_unlocked", False)) or str(building_name) in _owned_list) and building.get("owned") is not False
         if not is_standard_managed_building(building_name, building):
             return False
         if building.get("owned") is False:

@@ -397,6 +397,15 @@ label recruitment_event_flow(event, worker):
             # User returned from worker details - go back to choices
             jump recruitment_choice_loop
 
+        # A dismissed screen returns a legacy sentinel instead of a choice:
+        # config screen_close_actions uses Return(), which yields True in
+        # Ren'Py (same trap the main event flow already guards in events.rpy).
+        # Calling .get() on that bool crashed the game (traceback
+        # 2026-11-14, recruitment_flow.rpy:400). Any non-dict result other
+        # than the explicit None/examine path is a polite dismissal.
+        if not hasattr(chosen_choice_data, "get"):
+            return
+
         if chosen_choice_data.get("_dismiss_recruitment", False):
             return
     

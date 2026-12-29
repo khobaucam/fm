@@ -92,9 +92,13 @@ init python:
             store.yvara_stage = 4
         elif gate_s3 and aff >= 64:
             store.yvara_stage = 4
-        elif aff >= 39:
+        elif aff >= 39 and len(getattr(store, "yvara_s2_talks_done", []) or []) >= 3:
+            # Gifted past the Stage-3 line with Stage-2 talks still pending:
+            # hold at Stage 2 so the unlocked talks are not skipped (Christmas
+            # fix: "gifts were skipping Yvara's stage talks"). Advancing here
+            # made the remaining Stage-2 talks permanently unreachable.
             store.yvara_stage = 3
-        elif aff >= 20:
+        elif aff >= 20 and len(getattr(store, "yvara_s1_talks_done", []) or []) >= 3:
             store.yvara_stage = 2
         else:
             store.yvara_stage = 1

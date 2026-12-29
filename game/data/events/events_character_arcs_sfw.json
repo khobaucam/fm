@@ -2006,5 +2006,254 @@
         }
       }
     ]
+  },
+  {
+    "id": "snowdrop_personal_stage_1",
+    "arc_id": "snowdrop_personal",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "completion_timestamp_flag": "snowdrop_personal_stage_1_at",
+    "description": "Snowdrop asks, very quietly, whether the house might keep a corner of green through the winter — a shelf of cuttings, nothing grand. She has already chosen the windowsill that catches first light. Every other gardener she knows has gone to ground for the season. She has not. She would rather keep something alive in public.",
+    "weight": 2,
+    "limited": true,
+    "event_probability": 25,
+    "max_occurrences": 1,
+    "cooldown_days": 5,
+    "worker_name": "Snowdrop",
+    "worker_selection": "random",
+    "worker_progress": {
+      "min_level": 2
+    },
+    "background_image": "worker_charm",
+    "conditions": {
+      "start_when": "has_worker:Snowdrop"
+    },
+    "excluded_flags": {
+      "snowdrop_personal_stage_1_done": true
+    },
+    "nsfw": false,
+    "choices": [
+      {
+        "option": "Let Snowdrop make the house feel like spring coming early. (Requires Charm 40+; Potential: Reputation)",
+        "condition": "Charm",
+        "threshold": 40,
+        "message_success": "Word of the winter garden reaches the street before the flowers do. Guests drift in just to sit near the green wall Snowdrop built from cuttings and old shelving, and two of them book rooms for the following week ( +3 Charm, +150 gold, +5 reputation ).",
+        "message_failure": "The cuttings sulk and the room smells of damp soil instead. Guests are kind about it, which is worse. Snowdrop apologises twice and is quiet for the rest of the evening ( +1 Charm, -120 gold ).",
+        "effect": {
+          "success": {
+            "money": 150,
+            "reputation": 5,
+            "skill_modifiers": {
+              "Charm": 3
+            },
+            "event_flags": {
+              "snowdrop_personal_stage_1_done": true
+            }
+          },
+          "failure": {
+            "money": -120,
+            "skill_modifiers": {
+              "Charm": 1
+            },
+            "event_flags": {
+              "snowdrop_personal_stage_1_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Have her tend the household stores and cut the waste. (Requires Craft 40+; Potential: Money)",
+        "condition": "Craft",
+        "threshold": 40,
+        "message_success": "Snowdrop finds money hiding in the larder: herbs dried instead of rotted, roots stored nose-down in sand, preserves sealed while there's still heat in them. The month's food bill drops with nothing taken from any plate ( +3 Craft, +200 gold ).",
+        "message_failure": "Her system asks more questions than the kitchen can answer, and two shelves of good stores go to seed while everyone decides where they belong ( +1 Craft, -140 gold ).",
+        "effect": {
+          "success": {
+            "money": 200,
+            "skill_modifiers": {
+              "Craft": 3
+            },
+            "event_flags": {
+              "snowdrop_personal_stage_1_done": true
+            }
+          },
+          "failure": {
+            "money": -140,
+            "skill_modifiers": {
+              "Craft": 1
+            },
+            "event_flags": {
+              "snowdrop_personal_stage_1_done": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "snowdrop_personal_stage_2",
+    "arc_id": "snowdrop_personal",
+    "arc_stage": 2,
+    "arc_kind": "character",
+    "completion_timestamp_flag": "snowdrop_personal_stage_2_at",
+    "description": "A former temple gardener left a crate of Snowdrop's bulbs at a neighbour's door with her name on it and no message. She carries the crate in like it weighs more than wood and soil. 'They were meant for the north wall,' she says. 'Nothing here is a north wall. But the sill will do. The sill has always been kind.'",
+    "weight": 2,
+    "limited": true,
+    "event_probability": 25,
+    "max_occurrences": 1,
+    "cooldown_days": 5,
+    "worker_name": "Snowdrop",
+    "worker_selection": "random",
+    "worker_progress": {
+      "min_level": 2
+    },
+    "background_image": "worker_charm",
+    "conditions": {
+      "start_when": "after_days_from_flag:snowdrop_personal_stage_1_at,5"
+    },
+    "excluded_flags": {
+      "snowdrop_personal_stage_2_done": true
+    },
+    "nsfw": false,
+    "choices": [
+      {
+        "option": "Let Snowdrop make the house feel like spring coming early. (Requires Charm 40+; Potential: Reputation)",
+        "condition": "Charm",
+        "threshold": 40,
+        "message_success": "Word of the winter garden reaches the street before the flowers do. Guests drift in just to sit near the green wall Snowdrop built from cuttings and old shelving, and two of them book rooms for the following week ( +3 Charm, +150 gold, +5 reputation ).",
+        "message_failure": "The cuttings sulk and the room smells of damp soil instead. Guests are kind about it, which is worse. Snowdrop apologises twice and is quiet for the rest of the evening ( +1 Charm, -120 gold ).",
+        "effect": {
+          "success": {
+            "money": 150,
+            "reputation": 5,
+            "skill_modifiers": {
+              "Charm": 3
+            },
+            "event_flags": {
+              "snowdrop_personal_stage_2_done": true
+            }
+          },
+          "failure": {
+            "money": -120,
+            "skill_modifiers": {
+              "Charm": 1
+            },
+            "event_flags": {
+              "snowdrop_personal_stage_2_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Have her tend the household stores and cut the waste. (Requires Craft 40+; Potential: Money)",
+        "condition": "Craft",
+        "threshold": 40,
+        "message_success": "Snowdrop finds money hiding in the larder: herbs dried instead of rotted, roots stored nose-down in sand, preserves sealed while there's still heat in them. The month's food bill drops with nothing taken from any plate ( +3 Craft, +200 gold ).",
+        "message_failure": "Her system asks more questions than the kitchen can answer, and two shelves of good stores go to seed while everyone decides where they belong ( +1 Craft, -140 gold ).",
+        "effect": {
+          "success": {
+            "money": 200,
+            "skill_modifiers": {
+              "Craft": 3
+            },
+            "event_flags": {
+              "snowdrop_personal_stage_2_done": true
+            }
+          },
+          "failure": {
+            "money": -140,
+            "skill_modifiers": {
+              "Craft": 1
+            },
+            "event_flags": {
+              "snowdrop_personal_stage_2_done": true
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "snowdrop_personal_stage_3",
+    "arc_id": "snowdrop_personal",
+    "arc_stage": 3,
+    "arc_kind": "character",
+    "completion_timestamp_flag": "snowdrop_personal_stage_3_at",
+    "description": "The first snowdrops open along your windowsill in the coldest week of the year, absurdly early and entirely unbothered. Neighbours stop to look through the glass. Snowdrop watches them with her hands around a cup, not smiling exactly — satisfied, the way gardeners are. 'They don't wait for permission,' she says. 'Neither, mostly, do I, anymore.'",
+    "weight": 2,
+    "limited": true,
+    "event_probability": 25,
+    "max_occurrences": 1,
+    "cooldown_days": 5,
+    "worker_name": "Snowdrop",
+    "worker_selection": "random",
+    "worker_progress": {
+      "min_level": 2
+    },
+    "background_image": "worker_charm",
+    "conditions": {
+      "start_when": "after_days_from_flag:snowdrop_personal_stage_2_at,7"
+    },
+    "excluded_flags": {
+      "snowdrop_personal_stage_3_done": true
+    },
+    "nsfw": false,
+    "choices": [
+      {
+        "option": "Let Snowdrop make the house feel like spring coming early. (Requires Charm 40+; Potential: Reputation)",
+        "condition": "Charm",
+        "threshold": 40,
+        "message_success": "Word of the winter garden reaches the street before the flowers do. Guests drift in just to sit near the green wall Snowdrop built from cuttings and old shelving, and two of them book rooms for the following week ( +3 Charm, +150 gold, +5 reputation ).",
+        "message_failure": "The cuttings sulk and the room smells of damp soil instead. Guests are kind about it, which is worse. Snowdrop apologises twice and is quiet for the rest of the evening ( +1 Charm, -120 gold ).",
+        "effect": {
+          "success": {
+            "money": 150,
+            "reputation": 5,
+            "skill_modifiers": {
+              "Charm": 3
+            },
+            "event_flags": {
+              "snowdrop_personal_stage_3_done": true
+            }
+          },
+          "failure": {
+            "money": -120,
+            "skill_modifiers": {
+              "Charm": 1
+            },
+            "event_flags": {
+              "snowdrop_personal_stage_3_done": true
+            }
+          }
+        }
+      },
+      {
+        "option": "Have her tend the household stores and cut the waste. (Requires Craft 40+; Potential: Money)",
+        "condition": "Craft",
+        "threshold": 40,
+        "message_success": "Snowdrop finds money hiding in the larder: herbs dried instead of rotted, roots stored nose-down in sand, preserves sealed while there's still heat in them. The month's food bill drops with nothing taken from any plate ( +3 Craft, +200 gold ).",
+        "message_failure": "Her system asks more questions than the kitchen can answer, and two shelves of good stores go to seed while everyone decides where they belong ( +1 Craft, -140 gold ).",
+        "effect": {
+          "success": {
+            "money": 200,
+            "skill_modifiers": {
+              "Craft": 3
+            },
+            "event_flags": {
+              "snowdrop_personal_stage_3_done": true
+            }
+          },
+          "failure": {
+            "money": -140,
+            "skill_modifiers": {
+              "Craft": 1
+            },
+            "event_flags": {
+              "snowdrop_personal_stage_3_done": true
+            }
+          }
+        }
+      }
+    ]
   }
 ]

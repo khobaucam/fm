@@ -1835,6 +1835,15 @@ screen load():
                     size 22
                     color "#f0e6c8"
 
+        # Daily-autosave recovery slots live on page 7; one click jumps there.
+        textbutton _("Daily Autosave"):
+            xpos 458
+            ypos 262
+            xsize 230
+            ysize 36
+            text_size 22
+            action FilePage(7)
+
         ## Load slots. FileLoad explicitly: FileAction resolves by the current
         ## screen name and would silently become a native FileSave (bypassing
         ## the snapshot sidecar) if this block were reused outside "load".
@@ -3969,6 +3978,7 @@ screen job_selection(worker):
                                     avg_skill = (total // count) if count > 0 else 0
                                     _is_rest_prof = str(profession.get("id", "")).strip().lower() == "rest"
                                     # Hover tooltip: per-skill values plus a weighted estimate using the actual daily-roll rules.
+                                    _est_success = None
                                     _prof_success_tt = None
                                     if not _is_rest_prof:
                                         _projected_roll_bonus = get_projected_job_roll_bonus(worker, profession, building, btype)
@@ -3992,6 +4002,7 @@ screen job_selection(worker):
                                         _prof_success_tt = "\n".join(_tt_parts)
                                 # For rest job, show "-" instead of skill value
                                 $ avg_skill_display = "-" if _is_rest_prof else f"{avg_skill}/100"
+                                $ _est_line = "\u2014" if _is_rest_prof else ("N/A" if _est_success is None else "~{}%".format(_est_success))
                                 $ max_limit = get_max_daily_workers(building, profession)
                                 # Count workers with this specific job - use servant_jobs as source of truth
                                 # Only count if the worker actually exists and is assigned to this building
@@ -4073,7 +4084,7 @@ screen job_selection(worker):
                                             text "{size=20}{color=#7a4b2a}[_prof_blurb]{/color}{/size}":
                                                 xsize 500
                                                 xalign 0.0
-                                            text "{color=#5a3a1a}{size=20}Skills Used: [required_skills!q]{/size}{/color}\n{size=19}{color=#6b6528}Average Skill: [avg_skill_display]{/color}{/size}":
+                                            text "{color=#5a3a1a}{size=20}Skills Used: [required_skills!q]{/size}{/color}\n{size=19}{color=#6b6528}Average Skill: [avg_skill_display]{/color}{/size}\n{size=19}{color=#6b6528}Estimated Success: [_est_line]{/size}{/color}":
                                                 xsize 500
                                                 xalign 0.0
                                     else:
@@ -4091,7 +4102,7 @@ screen job_selection(worker):
                                             text "{size=20}{color=#7a4b2a}[_prof_blurb]{/color}{/size}":
                                                 xsize 500
                                                 xalign 0.0
-                                            text "{color=#5a3a1a}{size=20}Skills Used: [required_skills!q]{/size}{/color}\n{size=19}{color=#6b6528}Average Skill: [avg_skill_display]{/color}{/size}\n{size=19}{color=#ff0000}Role Full{/color}{/size}":
+                                            text "{color=#5a3a1a}{size=20}Skills Used: [required_skills!q]{/size}{/color}\n{size=19}{color=#6b6528}Average Skill: [avg_skill_display]{/color}{/size}\n{size=19}{color=#6b6528}Estimated Success: [_est_line]{/size}{/color}\n{size=19}{color=#ff0000}Role Full{/color}{/size}":
                                                 xsize 500
                                                 xalign 0.0
                         else:
@@ -9053,28 +9064,25 @@ screen adjust_comfort(worker):
                             text "Adjust Comfort:" size font_size(24) color gui.journal_text_color
                             hbox:
                                 spacing 0
-                                textbutton "+" style "game_menu_button":
-                                    action [
-                                        Function(lambda w=worker, c=current_comfort: adjust_comfort_and_recalculate_relationship(w, c + 1))
-                                    ]
-                                    xsize 25
-                                    text_size font_size(28)
-                                    text_color gui.journal_text_color
-                                    text_hover_color gui.journal_hover_color
-                                    text_bold True
-                                    text_font "gui/font/MorrisRomanAlternate-Black.ttf"
-                                    sensitive current_comfort < 20
-                                textbutton "-" style "game_menu_button":
+                                # Proper minus/plus steppers (Christmas update): minus
+                                # left, plus right, full panel buttons — the old
+                                # 25px game_menu_button glyphs were hard to hit.
+                                textbutton "-" style "fm_panel_button":
                                     action [
                                         Function(lambda w=worker, c=current_comfort: adjust_comfort_and_recalculate_relationship(w, max(1, c - 1)))
                                     ]
-                                    xsize 25
-                                    text_size font_size(28)
-                                    text_color gui.journal_text_color
-                                    text_hover_color gui.journal_hover_color
-                                    text_bold True
-                                    text_font "gui/font/MorrisRomanAlternate-Black.ttf"
+                                    xsize 48
+                                    ysize 48
+                                    text_size font_size(30)
                                     sensitive current_comfort > 1
+                                textbutton "+" style "fm_panel_button":
+                                    action [
+                                        Function(lambda w=worker, c=current_comfort: adjust_comfort_and_recalculate_relationship(w, c + 1))
+                                    ]
+                                    xsize 48
+                                    ysize 48
+                                    text_size font_size(30)
+                                    sensitive current_comfort < 20
                             if current_comfort < 20:
                                 button:
                                     background None
@@ -12000,6 +12008,11 @@ screen report_details(report, nav_reports=None, nav_index=None):
         _report_content_visible = report_content_is_visible(report)
         if _report_content_visible:
             selected_media = report.get("story_image") or "images/event_bg.png"
+            # A video story that Ren'Py cannot load (missing file, unsupported
+            # codec on this platform) must degrade to the event background,
+            # never crash the end-of-day story viewer (0.9.6.2 crash reports).
+            if selected_media and str(selected_media).lower().endswith((".webm", ".mp4")) and not renpy.loadable(selected_media):
+                selected_media = None
             event_description = report.get("description", "No description available.")
             loot_items = report.get("loot", []) or []
         else:
@@ -12027,7 +12040,7 @@ screen report_details(report, nav_reports=None, nav_index=None):
                 xsize 1600
                 ysize 1080
                 align (0.5, 0.5)
-            if selected_media and selected_media.lower().endswith(('.webm', '.mp4')):
+            if selected_media and selected_media.lower().endswith(('.webm', '.mp4')) and not getattr(store, "fm_safe_mode", False):
                 add Movie(
                     play=selected_media,
                     size=(1600, 900),

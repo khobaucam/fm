@@ -90,7 +90,8 @@ init python:
         image_selection_cache.clear()
         _image_selection_instance = 0
         _reset_media_file_caches()
-        renpy.log("Image selection cache cleared for new Daily Report")
+        if getattr(store, "fm_verbose_image_log", False):
+            renpy.log("Image selection cache cleared for new Daily Report")
 
     def get_cached_choice(choices, cache_key):
         """
@@ -381,21 +382,25 @@ init python:
         fallback = get_fallback_folder(worker)
         if hasattr(worker, 'get'):
             worker_folder = worker.get("folder", fallback)
-            renpy.log(f"Worker folder: {worker_folder}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"Worker folder: {worker_folder}")
         else:
             worker_folder = fallback
-            renpy.log(f"Worker has no get method, using {fallback} folder as fallback")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"Worker has no get method, using {fallback} folder as fallback")
         
         base_folder = f"images/workers/{worker_folder}/"
         default_folder = f"images/workers/{fallback}/"  # Use gender-appropriate fallback
         
-        renpy.log(f"Worker: {worker['name']}, Outcome: {outcome}, Skill: {skill_name}, Folder: {base_folder}")
+        if getattr(store, "fm_verbose_image_log", False):
+            renpy.log(f"Worker: {worker['name']}, Outcome: {outcome}, Skill: {skill_name}, Folder: {base_folder}")
         
         # Get story image name from event
         story_image = event.get("story_image")
         success_image = event.get("success_image")
         failure_image = event.get("failure_image")
-        renpy.log(f"Story image: {story_image}, Success image: {success_image}, Failure image: {failure_image}")
+        if getattr(store, "fm_verbose_image_log", False):
+            renpy.log(f"Story image: {story_image}, Success image: {success_image}, Failure image: {failure_image}")
 
         # Optional per-event image fallback: when set (e.g. ["beast", "extreme"]), skill-based image
         # search uses these patterns IN ORDER instead of the rolled skill's patterns. Lets monster
@@ -431,7 +436,8 @@ init python:
         is_success = outcome in ["success", "critical_success"]
         is_failure = outcome in ["failure", "mediocre"]  # Both "failure" and "mediocre" should look for failure images
         is_mediocre = outcome == "mediocre"
-        renpy.log(f"Outcome analysis - Raw: '{outcome}', Is success: {is_success}, Is failure: {is_failure}")
+        if getattr(store, "fm_verbose_image_log", False):
+            renpy.log(f"Outcome analysis - Raw: '{outcome}', Is success: {is_success}, Is failure: {is_failure}")
         
         # Get trait prefixes for the worker
         trait_prefixes = get_trait_prefixes(worker)
@@ -453,7 +459,8 @@ init python:
         
         # PRIORITY 1: Worker folder with traits (for event-specific images)
         if trait_prefixes and story_image:
-            renpy.log(f"Worker has relevant traits, trying event-specific images with traits: {trait_prefixes}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"Worker has relevant traits, trying event-specific images with traits: {trait_prefixes}")
             for prefix in trait_prefixes:
                 if is_failure:
                     # Try explicit failure image with trait
@@ -463,7 +470,8 @@ init python:
                         if failure_matches:
                             cache_key = f"{worker.get('name', 'unknown')}_{prefix}_{failure_image}_{outcome}_event_failure"
                             selected = get_cached_choice(failure_matches, cache_key)
-                            renpy.log(f"Found trait-specific event failure image: {selected}")
+                            if getattr(store, "fm_verbose_image_log", False):
+                                renpy.log(f"Found trait-specific event failure image: {selected}")
                             return selected
                     
                     # Try story_image with _failure suffix and trait
@@ -472,7 +480,8 @@ init python:
                     if failure_matches:
                         cache_key = f"{worker.get('name', 'unknown')}_{prefix}_{story_image}_{outcome}_event_story_failure"
                         selected = get_cached_choice(failure_matches, cache_key)
-                        renpy.log(f"Found trait-specific story failure image: {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found trait-specific story failure image: {selected}")
                         return selected
                 
                 elif is_success:
@@ -483,7 +492,8 @@ init python:
                         if success_matches:
                             cache_key = f"{worker.get('name', 'unknown')}_{prefix}_{success_image}_{outcome}_event_success"
                             selected = get_cached_choice(success_matches, cache_key)
-                            renpy.log(f"Found trait-specific event success image: {selected}")
+                            if getattr(store, "fm_verbose_image_log", False):
+                                renpy.log(f"Found trait-specific event success image: {selected}")
                             return selected
                     
                     # Try story_image without _failure suffix and trait
@@ -492,7 +502,8 @@ init python:
                     if success_matches:
                         cache_key = f"{worker.get('name', 'unknown')}_{prefix}_{story_image}_{outcome}_event_story_success"
                         selected = get_cached_choice(success_matches, cache_key)
-                        renpy.log(f"Found trait-specific story success image: {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found trait-specific story success image: {selected}")
                         return selected
 
                     # A story can declare venue-aware fallbacks such as
@@ -503,7 +514,8 @@ init python:
                         if fallback_matches:
                             cache_key = f"{worker.get('name', 'unknown')}_{prefix}_{fallback_story_image}_{outcome}_event_story_fallback"
                             selected = get_cached_choice(fallback_matches, cache_key)
-                            renpy.log(f"Found trait-specific story fallback image: {selected}")
+                            if getattr(store, "fm_verbose_image_log", False):
+                                renpy.log(f"Found trait-specific story fallback image: {selected}")
                             return selected
                 
                 # Try general story image with trait (flexible extension matching)
@@ -523,18 +535,21 @@ init python:
                     if filtered_matches:
                         cache_key = f"{worker.get('name', 'unknown')}_{prefix}_{story_image}_{outcome}_event_general_filtered"
                         selected = get_cached_choice(filtered_matches, cache_key)
-                        renpy.log(f"Found trait-specific story image (filtered): {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found trait-specific story image (filtered): {selected}")
                         return selected
                     else:
                         # If no filtered matches, use any match as fallback
                         cache_key = f"{worker.get('name', 'unknown')}_{prefix}_{story_image}_{outcome}_event_general_fallback"
                         selected = get_cached_choice(general_matches, cache_key)
-                        renpy.log(f"Found trait-specific story image (fallback): {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found trait-specific story image (fallback): {selected}")
                         return selected
         
         # PRIORITY 2: Worker folder without traits (for event-specific images)
         if story_image:
-            renpy.log(f"Processing story image in worker folder: {story_image}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"Processing story image in worker folder: {story_image}")
             
             # For failure outcomes
             if is_failure:
@@ -544,7 +559,8 @@ init python:
                     if failure_matches:
                         cache_key = f"{worker.get('name', 'unknown')}_{failure_image}_{outcome}_event_failure"
                         selected = get_cached_choice(failure_matches, cache_key)
-                        renpy.log(f"Found worker folder event failure image: {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found worker folder event failure image: {selected}")
                         return selected
                 
                 # Try story_image with _failure suffix (flexible extension matching)
@@ -553,7 +569,8 @@ init python:
                 if failure_matches:
                     cache_key = f"{worker.get('name', 'unknown')}_{story_image}_{outcome}_event_story_failure"
                     selected = get_cached_choice(failure_matches, cache_key)
-                    renpy.log(f"Found worker folder story failure image: {selected}")
+                    if getattr(store, "fm_verbose_image_log", False):
+                        renpy.log(f"Found worker folder story failure image: {selected}")
                     return selected
             
             # For success outcomes
@@ -564,7 +581,8 @@ init python:
                     if success_matches:
                         cache_key = f"{worker.get('name', 'unknown')}_{success_image}_{outcome}_event_success"
                         selected = get_cached_choice(success_matches, cache_key)
-                        renpy.log(f"Found worker folder event success image: {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found worker folder event success image: {selected}")
                         return selected
                 
                 # Try story_image without _failure suffix (flexible extension matching)
@@ -582,7 +600,8 @@ init python:
                 if success_matches:
                     cache_key = f"{worker.get('name', 'unknown')}_{story_image}_{outcome}_event_story_success"
                     selected = get_cached_choice(success_matches, cache_key)
-                    renpy.log(f"Found worker folder story success image: {selected}")
+                    if getattr(store, "fm_verbose_image_log", False):
+                        renpy.log(f"Found worker folder story success image: {selected}")
                     return selected
 
             # Try general story image (flexible extension matching)
@@ -592,7 +611,8 @@ init python:
                 for rest_pattern in [story_image] + story_image_fallback_patterns + ["rest"]:
                     general_matches = get_pattern_matches_flexible(base_folder, rest_pattern)
                     if general_matches:
-                        renpy.log(f"Using rest image pattern '{rest_pattern}' for story '{story_image}'")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Using rest image pattern '{rest_pattern}' for story '{story_image}'")
                         break
             else:
                 general_matches = get_image_matches_flexible(base_folder, story_image)
@@ -610,18 +630,21 @@ init python:
                 if filtered_matches:
                     cache_key = f"{worker.get('name', 'unknown')}_{story_image}_{outcome}_event_general_filtered"
                     selected = get_cached_choice(filtered_matches, cache_key)
-                    renpy.log(f"Found worker folder story image (filtered): {selected}")
+                    if getattr(store, "fm_verbose_image_log", False):
+                        renpy.log(f"Found worker folder story image (filtered): {selected}")
                     return selected
                 else:
                     # If no filtered matches, use any match as fallback
                     cache_key = f"{worker.get('name', 'unknown')}_{story_image}_{outcome}_event_general_fallback"
                     selected = get_cached_choice(general_matches, cache_key)
-                    renpy.log(f"Found worker folder story image (fallback): {selected}")
+                    if getattr(store, "fm_verbose_image_log", False):
+                        renpy.log(f"Found worker folder story image (fallback): {selected}")
                     return selected
         
         # PRIORITY 3: Worker folder with traits (for skill-based images)
         if trait_prefixes and skill_name is not None:
-            renpy.log(f"Worker has relevant traits, trying skill-based images with traits: {trait_prefixes}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"Worker has relevant traits, trying skill-based images with traits: {trait_prefixes}")
             skill_name_for_search = get_skill_name_for_images(skill_name)
             skill_patterns = event_image_fallback_patterns or get_skill_search_patterns(skill_name_for_search)
             
@@ -629,7 +652,8 @@ init python:
                 if str(skill_pattern_name).lower() in profile_before_fallback_patterns:
                     selected = _event_worker_profile_fallback("event_pattern")
                     if selected:
-                        renpy.log(f"Using worker profile before image fallback pattern '{skill_pattern_name}': {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Using worker profile before image fallback pattern '{skill_pattern_name}': {selected}")
                         return selected
                 for prefix in trait_prefixes:
                     if is_failure:
@@ -639,7 +663,8 @@ init python:
                         if skill_failure_matches:
                             cache_key = f"{worker.get('name', 'unknown')}_{prefix}_{skill_pattern_name}_{outcome}_skill_failure"
                             selected = get_cached_choice(skill_failure_matches, cache_key)
-                            renpy.log(f"Found trait-specific skill failure image: {selected}")
+                            if getattr(store, "fm_verbose_image_log", False):
+                                renpy.log(f"Found trait-specific skill failure image: {selected}")
                             return selected
                     
                     elif is_success:
@@ -649,7 +674,8 @@ init python:
                         if skill_success_matches:
                             cache_key = f"{worker.get('name', 'unknown')}_{prefix}_{skill_pattern_name}_{outcome}_skill_success"
                             selected = get_cached_choice(skill_success_matches, cache_key)
-                            renpy.log(f"Found trait-specific skill success image: {selected}")
+                            if getattr(store, "fm_verbose_image_log", False):
+                                renpy.log(f"Found trait-specific skill success image: {selected}")
                             return selected
                     
                     # Try general skill image with trait (flexible extension matching)
@@ -670,18 +696,21 @@ init python:
                         if filtered_matches:
                             cache_key = f"{worker.get('name', 'unknown')}_{prefix}_{skill_pattern_name}_{outcome}_skill_general_filtered"
                             selected = get_cached_choice(filtered_matches, cache_key)
-                            renpy.log(f"Found trait-specific skill image (filtered): {selected}")
+                            if getattr(store, "fm_verbose_image_log", False):
+                                renpy.log(f"Found trait-specific skill image (filtered): {selected}")
                             return selected
                         elif not event_image_fallback_patterns or not (is_success or is_failure):
                             # If no filtered matches, use any match as fallback
                             cache_key = f"{worker.get('name', 'unknown')}_{prefix}_{skill_pattern_name}_{outcome}_skill_general_fallback"
                             selected = get_cached_choice(skill_matches, cache_key)
-                            renpy.log(f"Found trait-specific skill image (fallback): {selected}")
+                            if getattr(store, "fm_verbose_image_log", False):
+                                renpy.log(f"Found trait-specific skill image (fallback): {selected}")
                             return selected
         
         # PRIORITY 4: Worker folder without traits (for skill-based images)
         if skill_name is not None:
-            renpy.log(f"No trait-specific images found, trying worker folder without traits for skill: {skill_name}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"No trait-specific images found, trying worker folder without traits for skill: {skill_name}")
             skill_name_for_search = get_skill_name_for_images(skill_name)
             skill_patterns = event_image_fallback_patterns or get_skill_search_patterns(skill_name_for_search)
             trait_file_prefixes = ("pregnant_", "futa_", "transformed_", "magical_")
@@ -690,7 +719,8 @@ init python:
                 if str(skill_pattern_name).lower() in profile_before_fallback_patterns:
                     selected = _event_worker_profile_fallback("event_pattern")
                     if selected:
-                        renpy.log(f"Using worker profile before image fallback pattern '{skill_pattern_name}': {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Using worker profile before image fallback pattern '{skill_pattern_name}': {selected}")
                         return selected
                 if is_failure:
                     skill_failure_pattern = f"{skill_pattern_name}_failure"
@@ -700,7 +730,8 @@ init python:
                     if skill_failure_matches:
                         cache_key = f"{worker.get('name', 'unknown')}_{skill_pattern_name}_{outcome}_skill_failure"
                         selected = get_cached_choice(skill_failure_matches, cache_key)
-                        renpy.log(f"Found worker folder skill failure image: {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found worker folder skill failure image: {selected}")
                         return selected
                 
                 elif is_success:
@@ -710,7 +741,8 @@ init python:
                     if skill_success_matches:
                         cache_key = f"{worker.get('name', 'unknown')}_{skill_pattern_name}_{outcome}_skill_success"
                         selected = get_cached_choice(skill_success_matches, cache_key)
-                        renpy.log(f"Found worker folder skill success image: {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found worker folder skill success image: {selected}")
                         return selected
                 
                 # Try general skill image (flexible extension matching)
@@ -731,13 +763,15 @@ init python:
                     if filtered_matches:
                         cache_key = f"{worker.get('name', 'unknown')}_{skill_pattern_name}_{outcome}_skill_general_filtered"
                         selected = get_cached_choice(filtered_matches, cache_key)
-                        renpy.log(f"Found worker folder skill image (filtered): {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found worker folder skill image (filtered): {selected}")
                         return selected
                     elif not event_image_fallback_patterns or not (is_success or is_failure):
                         # If no filtered matches, use any match as fallback
                         cache_key = f"{worker.get('name', 'unknown')}_{skill_pattern_name}_{outcome}_skill_general_fallback"
                         selected = get_cached_choice(skill_matches, cache_key)
-                        renpy.log(f"Found worker folder skill image (fallback): {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found worker folder skill image (fallback): {selected}")
                         return selected
         
         # Missing worker-authored rest variants must fall back to that worker's
@@ -754,17 +788,20 @@ init python:
                 if trait_profile_matches:
                     cache_key = f"{worker.get('name', 'unknown')}_rest_trait_profile_fallback"
                     selected = get_cached_choice(trait_profile_matches, cache_key)
-                    renpy.log(f"Found worker trait-priority profile for missing rest variant: {selected}")
+                    if getattr(store, "fm_verbose_image_log", False):
+                        renpy.log(f"Found worker trait-priority profile for missing rest variant: {selected}")
                     return selected
             if profile_matches:
                 cache_key = f"{worker.get('name', 'unknown')}_rest_profile_fallback"
                 selected = get_cached_choice(profile_matches, cache_key)
-                renpy.log(f"Found worker profile for missing rest variant: {selected}")
+                if getattr(store, "fm_verbose_image_log", False):
+                    renpy.log(f"Found worker profile for missing rest variant: {selected}")
                 return selected
 
         # PRIORITY 5: Default folder with traits (for event-specific images)
         if trait_prefixes and story_image and not _orientation_locked:
-            renpy.log(f"No worker folder images found, trying default folder with traits for event: {story_image}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"No worker folder images found, trying default folder with traits for event: {story_image}")
             for prefix in trait_prefixes:
                 if is_failure:
                     # Try explicit failure image with trait
@@ -773,7 +810,8 @@ init python:
                         failure_matches = get_pattern_matches_flexible(default_folder, failure_pattern)
                         if failure_matches:
                             selected = renpy.random.choice(failure_matches)
-                            renpy.log(f"Found default trait-specific event failure image: {selected}")
+                            if getattr(store, "fm_verbose_image_log", False):
+                                renpy.log(f"Found default trait-specific event failure image: {selected}")
                             return selected
                     
                     # Try story_image with _failure suffix and trait
@@ -781,7 +819,8 @@ init python:
                     failure_matches = get_pattern_matches_flexible(default_folder, failure_pattern)
                     if failure_matches:
                         selected = renpy.random.choice(failure_matches)
-                        renpy.log(f"Found default trait-specific story failure image: {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found default trait-specific story failure image: {selected}")
                         return selected
                 
                 elif is_success:
@@ -791,7 +830,8 @@ init python:
                         success_matches = get_pattern_matches_flexible(default_folder, success_pattern)
                         if success_matches:
                             selected = renpy.random.choice(success_matches)
-                            renpy.log(f"Found default trait-specific event success image: {selected}")
+                            if getattr(store, "fm_verbose_image_log", False):
+                                renpy.log(f"Found default trait-specific event success image: {selected}")
                             return selected
                     
                     # Try story_image without _failure suffix and trait
@@ -799,7 +839,8 @@ init python:
                     success_matches = get_pattern_matches_flexible(default_folder, success_pattern, exclude_failure=True)
                     if success_matches:
                         selected = renpy.random.choice(success_matches)
-                        renpy.log(f"Found default trait-specific story success image: {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found default trait-specific story success image: {selected}")
                         return selected
                 
                 # Try general story image with trait (flexible extension matching)
@@ -820,17 +861,20 @@ init python:
                     
                     if filtered_matches:
                         selected = renpy.random.choice(filtered_matches)
-                        renpy.log(f"Found default trait-specific story image (filtered): {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found default trait-specific story image (filtered): {selected}")
                         return selected
                     else:
                         # If no filtered matches, use any match as fallback
                         selected = renpy.random.choice(general_matches)
-                        renpy.log(f"Found default trait-specific story image (fallback): {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found default trait-specific story image (fallback): {selected}")
                         return selected
         
         # PRIORITY 6: Default folder without traits (for event-specific images)
         if story_image and not _orientation_locked:
-            renpy.log(f"No worker folder images found, trying default folder without traits for event: {story_image}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"No worker folder images found, trying default folder without traits for event: {story_image}")
             
             # For failure outcomes
             if is_failure:
@@ -839,7 +883,8 @@ init python:
                     failure_matches = get_image_matches_flexible(default_folder, failure_image)
                     if failure_matches:
                         selected = renpy.random.choice(failure_matches)
-                        renpy.log(f"Found default event failure image: {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found default event failure image: {selected}")
                         return selected
                 
                 # Try story_image with _failure suffix (flexible extension matching)
@@ -847,7 +892,8 @@ init python:
                 failure_matches = get_pattern_matches_flexible(default_folder, failure_pattern)
                 if failure_matches:
                     selected = renpy.random.choice(failure_matches)
-                    renpy.log(f"Found default story failure image: {selected}")
+                    if getattr(store, "fm_verbose_image_log", False):
+                        renpy.log(f"Found default story failure image: {selected}")
                     return selected
             
             # For success outcomes
@@ -857,7 +903,8 @@ init python:
                     success_matches = get_image_matches_flexible(default_folder, success_image)
                     if success_matches:
                         selected = renpy.random.choice(success_matches)
-                        renpy.log(f"Found default event success image: {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found default event success image: {selected}")
                         return selected
                 
                 # Try story_image without _failure suffix
@@ -872,7 +919,8 @@ init python:
                     success_matches = get_image_matches_flexible(default_folder, story_image, exclude_failure=True)
                 if success_matches:
                     selected = renpy.random.choice(success_matches)
-                    renpy.log(f"Found default story success image: {selected}")
+                    if getattr(store, "fm_verbose_image_log", False):
+                        renpy.log(f"Found default story success image: {selected}")
                     return selected
             
             # Try general story image (flexible extension matching)
@@ -882,7 +930,8 @@ init python:
                 general_matches = get_pattern_matches_flexible(default_folder, story_image)
                 if not general_matches:
                     # If not found, try generic "rest" pattern
-                    renpy.log(f"Specific rest image '{story_image}' not found in default folder, trying generic 'rest' pattern")
+                    if getattr(store, "fm_verbose_image_log", False):
+                        renpy.log(f"Specific rest image '{story_image}' not found in default folder, trying generic 'rest' pattern")
                     general_matches = get_pattern_matches_flexible(default_folder, "rest")
             else:
                 general_matches = get_image_matches_flexible(default_folder, story_image)
@@ -899,17 +948,20 @@ init python:
                 
                 if filtered_matches:
                     selected = renpy.random.choice(filtered_matches)
-                    renpy.log(f"Found default story image (filtered): {selected}")
+                    if getattr(store, "fm_verbose_image_log", False):
+                        renpy.log(f"Found default story image (filtered): {selected}")
                     return selected
                 else:
                     # If no filtered matches, use any match as fallback
                     selected = renpy.random.choice(general_matches)
-                    renpy.log(f"Found default story image (fallback): {selected}")
+                    if getattr(store, "fm_verbose_image_log", False):
+                        renpy.log(f"Found default story image (fallback): {selected}")
                     return selected
         
         # PRIORITY 7: Default folder with traits (for skill-based images)
         if trait_prefixes and skill_name is not None and not _orientation_locked:
-            renpy.log(f"No worker folder images found, trying default folder with traits for skill: {skill_name}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"No worker folder images found, trying default folder with traits for skill: {skill_name}")
             skill_name_for_search = get_skill_name_for_images(skill_name)
             skill_patterns = event_image_fallback_patterns or get_skill_search_patterns(skill_name_for_search)
             
@@ -921,7 +973,8 @@ init python:
                         skill_failure_matches = [f for f in skill_failure_matches if not should_exclude_interaction_file(f)]
                         if skill_failure_matches:
                             selected = renpy.random.choice(skill_failure_matches)
-                            renpy.log(f"Found default trait-specific skill failure image: {selected}")
+                            if getattr(store, "fm_verbose_image_log", False):
+                                renpy.log(f"Found default trait-specific skill failure image: {selected}")
                             return selected
                     
                     elif is_success:
@@ -930,7 +983,8 @@ init python:
                         skill_success_matches = [f for f in skill_success_matches if not should_exclude_interaction_file(f)]
                         if skill_success_matches:
                             selected = renpy.random.choice(skill_success_matches)
-                            renpy.log(f"Found default trait-specific skill success image: {selected}")
+                            if getattr(store, "fm_verbose_image_log", False):
+                                renpy.log(f"Found default trait-specific skill success image: {selected}")
                             return selected
                     
                     # Try general skill image with trait (flexible extension matching)
@@ -950,17 +1004,20 @@ init python:
                         
                         if filtered_matches:
                             selected = renpy.random.choice(filtered_matches)
-                            renpy.log(f"Found default trait-specific skill image (filtered): {selected}")
+                            if getattr(store, "fm_verbose_image_log", False):
+                                renpy.log(f"Found default trait-specific skill image (filtered): {selected}")
                             return selected
                         else:
                             # If no filtered matches, use any match as fallback
                             selected = renpy.random.choice(skill_matches)
-                            renpy.log(f"Found default trait-specific skill image (fallback): {selected}")
+                            if getattr(store, "fm_verbose_image_log", False):
+                                renpy.log(f"Found default trait-specific skill image (fallback): {selected}")
                             return selected
         
         # PRIORITY 8: Default folder without traits (for skill-based images)
         if skill_name is not None and not _orientation_locked:
-            renpy.log(f"No worker folder images found, trying default folder without traits for skill: {skill_name}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"No worker folder images found, trying default folder without traits for skill: {skill_name}")
             skill_name_for_search = get_skill_name_for_images(skill_name)
             skill_patterns = event_image_fallback_patterns or get_skill_search_patterns(skill_name_for_search)
             trait_file_prefixes = ("pregnant_", "futa_", "transformed_", "magical_")
@@ -972,7 +1029,8 @@ init python:
                     skill_failure_matches = [f for f in skill_failure_matches if not should_exclude_trait_file(f, trait_file_prefixes, skill_patterns) and not should_exclude_interaction_file(f)]
                     if skill_failure_matches:
                         selected = renpy.random.choice(skill_failure_matches)
-                        renpy.log(f"Found default skill failure image: {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found default skill failure image: {selected}")
                         return selected
                 
                 elif is_success:
@@ -980,7 +1038,8 @@ init python:
                     skill_success_matches = [f for f in skill_success_matches if not should_exclude_trait_file(f, trait_file_prefixes, skill_patterns) and not should_exclude_interaction_file(f)]
                     if skill_success_matches:
                         selected = renpy.random.choice(skill_success_matches)
-                        renpy.log(f"Found default skill success image: {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found default skill success image: {selected}")
                         return selected
                 
                 # Try general skill image (flexible extension matching)
@@ -999,34 +1058,40 @@ init python:
                     
                     if filtered_matches:
                         selected = renpy.random.choice(filtered_matches)
-                        renpy.log(f"Found default skill image (filtered): {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found default skill image (filtered): {selected}")
                         return selected
                     else:
                         # If no filtered matches, use any match as fallback
                         selected = renpy.random.choice(skill_matches)
-                        renpy.log(f"Found default skill image (fallback): {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Found default skill image (fallback): {selected}")
                         return selected
         
         # FALLBACK FOR REST IMAGES: Try "rest" pattern before profile
         if story_image and story_image.startswith("rest_"):
-            renpy.log("No specific rest images found, trying generic 'rest' pattern")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log("No specific rest images found, trying generic 'rest' pattern")
             
             # Try worker's rest images (flexible extension matching)
             rest_matches = get_pattern_matches_flexible(base_folder, "rest")
             if rest_matches:
                 selected = renpy.random.choice(rest_matches)
-                renpy.log(f"Found worker rest image: {selected}")
+                if getattr(store, "fm_verbose_image_log", False):
+                    renpy.log(f"Found worker rest image: {selected}")
                 return selected
             
             # Try default rest images (flexible extension matching)
             default_rest_matches = get_pattern_matches_flexible(default_folder, "rest")
             if default_rest_matches:
                 selected = renpy.random.choice(default_rest_matches)
-                renpy.log(f"Found default rest image: {selected}")
+                if getattr(store, "fm_verbose_image_log", False):
+                    renpy.log(f"Found default rest image: {selected}")
                 return selected
         
         # FALLBACK TO PROFILE IMAGE
-        renpy.log("No specific images found, falling back to profile image")
+        if getattr(store, "fm_verbose_image_log", False):
+            renpy.log("No specific images found, falling back to profile image")
         
         # Try worker's profile image (flexible extension matching)
         profile_matches = get_pattern_matches_flexible(base_folder, "profile")
@@ -1040,12 +1105,14 @@ init python:
             if trait_profile_matches:
                 cache_key = f"{worker.get('name', 'unknown')}_trait_profile_fallback"
                 selected = get_cached_choice(trait_profile_matches, cache_key)
-                renpy.log(f"Found worker trait-priority profile image: {selected}")
+                if getattr(store, "fm_verbose_image_log", False):
+                    renpy.log(f"Found worker trait-priority profile image: {selected}")
                 return selected
         if profile_matches:
             cache_key = f"{worker.get('name', 'unknown')}_profile_fallback"
             selected = get_cached_choice(profile_matches, cache_key)
-            renpy.log(f"Found worker profile image: {selected}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"Found worker profile image: {selected}")
             return selected
 
         # Orientation-locked: default-folder art was skipped above. After the worker's
@@ -1065,7 +1132,8 @@ init python:
                     _locked_filtered.append(f)
                 if _locked_filtered:
                     selected = renpy.random.choice(_locked_filtered)
-                    renpy.log(f"Found default remapped skill image (orientation-locked): {selected}")
+                    if getattr(store, "fm_verbose_image_log", False):
+                        renpy.log(f"Found default remapped skill image (orientation-locked): {selected}")
                     return selected
 
         # Try default profile image (flexible extension matching)
@@ -1078,15 +1146,18 @@ init python:
             ]
             if trait_default_matches:
                 selected = renpy.random.choice(trait_default_matches)
-                renpy.log(f"Found default trait-priority profile image: {selected}")
+                if getattr(store, "fm_verbose_image_log", False):
+                    renpy.log(f"Found default trait-priority profile image: {selected}")
                 return selected
         if default_profile_matches:
             selected = renpy.random.choice(default_profile_matches)
-            renpy.log(f"Found default profile image: {selected}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"Found default profile image: {selected}")
             return selected
         
         # If no profile image exists, return None
-        renpy.log("No profile images found for worker")
+        if getattr(store, "fm_verbose_image_log", False):
+            renpy.log("No profile images found for worker")
         return None
 
     def _resolve_event_media_name(media_name):
@@ -1147,14 +1218,16 @@ init python:
         matches = get_image_matches_flexible(base_folder, media_name)
         if matches:
             selected = renpy.random.choice(matches)
-            renpy.log(f"Using worker-specific media (exact): {selected}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"Using worker-specific media (exact): {selected}")
             return selected
 
         # Then allow pattern matches (numbered variants, etc.).
         pattern_matches = get_pattern_matches_flexible(base_folder, media_name)
         if pattern_matches:
             selected = renpy.random.choice(pattern_matches)
-            renpy.log(f"Using worker-specific media (pattern): {selected}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"Using worker-specific media (pattern): {selected}")
             return selected
 
         return None
@@ -1195,14 +1268,16 @@ init python:
                     failure_matches = get_pattern_matches_flexible(base_folder, failure_pattern)
                     if failure_matches:
                         selected = renpy.random.choice(failure_matches)
-                        renpy.log(f"Using worker trait-skill failure media: {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Using worker trait-skill failure media: {selected}")
                         return selected
                 elif is_success:
                     success_pattern = f"{prefix}_{skill_pattern_name}"
                     success_matches = get_pattern_matches_flexible(base_folder, success_pattern, exclude_failure=True)
                     if success_matches:
                         selected = renpy.random.choice(success_matches)
-                        renpy.log(f"Using worker trait-skill success media: {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Using worker trait-skill success media: {selected}")
                         return selected
 
                 general_pattern = f"{prefix}_{skill_pattern_name}"
@@ -1218,7 +1293,8 @@ init python:
                         filtered_matches.append(f)
                     if filtered_matches:
                         selected = renpy.random.choice(filtered_matches)
-                        renpy.log(f"Using worker trait-skill filtered media: {selected}")
+                        if getattr(store, "fm_verbose_image_log", False):
+                            renpy.log(f"Using worker trait-skill filtered media: {selected}")
                         return selected
 
         # 2) Non-trait skill images (explicitly excluding trait-prefixed files).
@@ -1229,14 +1305,16 @@ init python:
                 failure_matches = [f for f in failure_matches if not should_exclude_trait_file(f, trait_file_prefixes, skill_patterns)]
                 if failure_matches:
                     selected = renpy.random.choice(failure_matches)
-                    renpy.log(f"Using worker skill failure media: {selected}")
+                    if getattr(store, "fm_verbose_image_log", False):
+                        renpy.log(f"Using worker skill failure media: {selected}")
                     return selected
             elif is_success:
                 success_matches = get_pattern_matches_flexible(base_folder, skill_pattern_name, exclude_failure=True)
                 success_matches = [f for f in success_matches if not should_exclude_trait_file(f, trait_file_prefixes, skill_patterns)]
                 if success_matches:
                     selected = renpy.random.choice(success_matches)
-                    renpy.log(f"Using worker skill success media: {selected}")
+                    if getattr(store, "fm_verbose_image_log", False):
+                        renpy.log(f"Using worker skill success media: {selected}")
                     return selected
 
             general_matches = get_pattern_matches_flexible(base_folder, skill_pattern_name)
@@ -1252,7 +1330,8 @@ init python:
                     filtered_matches.append(f)
                 if filtered_matches:
                     selected = renpy.random.choice(filtered_matches)
-                    renpy.log(f"Using worker skill filtered media: {selected}")
+                    if getattr(store, "fm_verbose_image_log", False):
+                        renpy.log(f"Using worker skill filtered media: {selected}")
                     return selected
 
         return None
@@ -1291,17 +1370,20 @@ init python:
         # Fallback to global event media (images/events, then images root).
         resolved = _resolve_event_media_name(media_name)
         if resolved:
-            renpy.log(f"Using resolved event media: {resolved}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"Using resolved event media: {resolved}")
             return resolved
 
         # Generic fallback chain.
         generic_name = "generic_success" if outcome in ("success", "critical_success") else ("generic_failure" if ("failure" in outcome or outcome == "mediocre") else "event_bg")
         resolved_generic = _resolve_event_media_name(generic_name)
         if resolved_generic:
-            renpy.log(f"Using generic event media fallback: {resolved_generic}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"Using generic event media fallback: {resolved_generic}")
             return resolved_generic
 
-        renpy.log(f"Using default event background: {event_bg}")
+        if getattr(store, "fm_verbose_image_log", False):
+            renpy.log(f"Using default event background: {event_bg}")
         return event_bg
 
     def get_image_matches_flexible(base_folder, image_name, exclude_failure=False):
@@ -1371,12 +1453,17 @@ init python:
         # Debug logging for troubleshooting
         if getattr(config, "developer", False) and ("Android" in base_folder or pattern == "profile"):
             files_in_folder = list(folder_files)
-            renpy.log(f"DEBUG get_pattern_matches_flexible:")
-            renpy.log(f"  Base folder: {base_folder}")
-            renpy.log(f"  Pattern: {pattern}")
-            renpy.log(f"  Files in folder: {len(files_in_folder)}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"DEBUG get_pattern_matches_flexible:")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"  Base folder: {base_folder}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"  Pattern: {pattern}")
+            if getattr(store, "fm_verbose_image_log", False):
+                renpy.log(f"  Files in folder: {len(files_in_folder)}")
             if len(files_in_folder) > 0 and len(files_in_folder) < 10:
-                renpy.log(f"  First few files: {files_in_folder[:5]}")
+                if getattr(store, "fm_verbose_image_log", False):
+                    renpy.log(f"  First few files: {files_in_folder[:5]}")
 
         for f in folder_files:
             filename = os.path.basename(f)

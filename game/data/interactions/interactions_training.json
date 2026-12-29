@@ -3443,5 +3443,560 @@
         "money": "Money"
       }
     }
+  },
+  {
+    "id": "training_same_sex_ff",
+    "name": "Training: Sex",
+    "description": "You train full sex the way it's sold between women: foreplay until she's wet—mouth, hands, teasing—then strap-on or fingers to finish, rhythm, angle, dirty talk that doesn't embarrass the establishment. Finish per rule; aftercare still counts as labor. Bodies leave ready to repeat the same for paying clients. Manager-led {skill} training—hands-on, timed.",
+    "interaction_level": null,
+    "cost_energy": 1,
+    "cost_health": 0,
+    "cost_money": 0,
+    "effect": {},
+    "categories": [
+      "Training"
+    ],
+    "training_skill": "Sex",
+    "training_pair": "FF",
+    "nsfw": true,
+    "gender_filter": "female",
+    "worker_gender": "female",
+    "image": "Training_Sex_Lady_Female",
+    "training_branch_images": {
+      "refused": "Training_Refused_Lady_Female",
+      "punished": "Training_Punished_Lady_Female"
+    },
+    "training_texts": {
+      "trained": "{Subj} takes your hands and mouth from foreplay into the full sequence without breaking the flow—hips meeting yours at the right angle, pace held where you set it, {subj} finishing on cue. The body works like it's selling a session, not surviving one.",
+      "leave_be_first": "{name} is hard but frozen—can't bring {poss} hips to move. Fucking on command is different from fucking on instinct, and tonight the command isn't landing.",
+      "leave_be_second": "{Subj} won't get back between your legs. You pull your clothes on. A cock that won't move won't learn.",
+      "punished": [
+        "You pull {obj} on top of you and guide {poss} cock inside yourself. {Subj} gasps but you lock your legs around {obj} and set the rhythm with your hips. The body learns to fuck by being forced to keep up.",
+        "You push {obj} down, mount {obj}, and ride {poss} cock yourself—setting depth, angle, and pace. {Subj} doesn't get to choose the rhythm. Before long, {poss} hips are moving on their own."
+      ],
+      "trained_after_insist": "{Subj} enters you stiffly, barely thrusting. You grab {poss} hips and pull {obj} deeper, setting the pace yourself. After a few positions {poss} body catches the rhythm—still reluctant, but the cock does the work and the transitions hold.",
+      "learn_fail": "{Subj} handles the foreplay and enters you fine, but when you call a position change, {subj} pulls out awkwardly and can't find the angle again. The cock goes soft for a moment. One position is all {subj} can manage—switching mid-fuck breaks {obj}.",
+      "intro_trained": [
+        "You bring {name} in and undress. Tonight: {subj} fucks you—foreplay, penetration, position changes, all of it.",
+        "You explain what a female client expects: hands and mouth first, then cock at the right pace, then stamina.",
+        "{name} enters you and works through the full sequence as you correct {poss} depth and angle.",
+        "The sex runs like a paid hour—smooth transitions, steady rhythm, deliberate finish."
+      ]
+    },
+    "training_results": {
+      "trained": {
+        "skill_uses": 1,
+        "effect": {
+          "energy": -1,
+          "relationship": 1
+        }
+      },
+      "leave_be_first": {
+        "skill_uses": 0,
+        "effect": {
+          "joy": 3
+        }
+      },
+      "trained_after_insist": {
+        "skill_uses": 1,
+        "effect": {
+          "energy": -2,
+          "romance": -1
+        }
+      },
+      "leave_be_second": {
+        "skill_uses": 0,
+        "effect": {
+          "joy": 1
+        }
+      },
+      "punished": {
+        "skill_uses": 0,
+        "effect": {
+          "rebelliousness": -3,
+          "joy": -5
+        },
+        "trait_chance": [
+          {
+            "trait": "Masochist",
+            "chance_percent": 2
+          }
+        ]
+      },
+      "learn_fail": {
+        "skill_uses": 0,
+        "effect": {
+          "energy": -1
+        }
+      }
+    },
+    "training_insist_effects": {
+      "insist": {
+        "rebelliousness": 1
+      },
+      "command": {
+        "rebelliousness": 1
+      },
+      "romance": {
+        "romance": -1
+      },
+      "relationship": {
+        "relationship": -1
+      },
+      "compliance": {
+        "rebelliousness": 1
+      }
+    },
+    "training_intro_sequences": {
+      "first_refusal": [
+        "You bring {name} in, undress, and lie back. Tonight: {subj} fucks you—foreplay through finish, your pace.",
+        "You tell {obj} what clients expect: wet first, then cock, then stamina. You want the full sequence.",
+        "{name} undresses and gets hard, but {subj} can't bring {poss} hips to move toward you. Frozen in place.",
+        "{Subj} says {subj} can't fuck on command—not like this, not with you watching {obj} perform.",
+        "You can let {obj} go, or pull {obj} between your legs and start the lesson yourself."
+      ],
+      "second_refusal": [
+        "You pull {name} on top of you one last time. You tell {obj} to enter you.",
+        "{Subj} positions {poss} cock but can't push in. The body is hard but the hips won't thrust.",
+        "{Subj} rolls off. You get dressed. The cock needs a night when the man behind it shows up."
+      ],
+      "learn_fail": [
+        "You bring {name} in and have {obj} fuck you through the full sequence—foreplay, entry, rhythm, positions.",
+        "You coach {poss} depth and angle in real time, correcting {poss} hips between each position change.",
+        "{Subj} fucks well in one position but falls apart on the transition—cock slips, rhythm dies, angle's wrong.",
+        "You push {obj} off and end the drill. Needs more work on switching positions mid-fuck."
+      ],
+      "trained": [
+        "You bring {name} in and lock the door. Tonight: full sex training—foreplay through finish, same as a paying booking.",
+        "You explain what clients expect: wet before penetration, rhythm that holds under position changes, clean finish. Then you undress {obj}.",
+        "You run {obj} through the sequence, correcting angle and pace in real time.",
+        "{name} takes you smoothly through the transitions and holds the rhythm you set."
+      ],
+      "punished": [
+        "You pull {obj} on top of you and guide {poss} cock inside yourself.",
+        "{Subj} freezes but you lock your legs around {obj} and set the rhythm with your hips.",
+        "{poss} body learns to fuck because yours won't let {obj} stop."
+      ],
+      "insist_accepted": [
+        "{name} positions {poss}self between your legs, hard but hesitant.",
+        "{Subj} enters you slowly. The first thrust is stiff but the cock stays in. You guide {poss} hips and start."
+      ]
+    }
+  },
+  {
+    "id": "training_same_sex_mm",
+    "name": "Training: Sex",
+    "description": "You train full sex the way it's sold between men: foreplay—mouth, hands, teasing—then anal or mouth to finish, depth, angle, hip rhythm, and talk that doesn't embarrass the establishment. Finish per rule; aftercare still counts as labor. Bodies leave ready to repeat the same for paying clients. Manager-led {skill} training—hands-on, timed.",
+    "interaction_level": null,
+    "cost_energy": 1,
+    "cost_health": 0,
+    "cost_money": 0,
+    "effect": {},
+    "categories": [
+      "Training"
+    ],
+    "training_skill": "Sex",
+    "training_pair": "MM",
+    "nsfw": true,
+    "gender_filter": "male",
+    "worker_gender": "male",
+    "image": "Training_Sex_Lord_Male",
+    "training_branch_images": {
+      "refused": "Training_Refused_Lord_Male",
+      "punished": "Training_Punished_Lord_Male"
+    },
+    "training_texts": {
+      "trained": "{Subj} takes your mouth and hands from foreplay into the full sequence without breaking the flow—hips meeting yours at the right angle, rhythm held where you set it, {subj} finishing on cue. The body works like it's selling a session, not surviving one.",
+      "leave_be_first": "{name} is so tense you'd need force to get inside {obj}, and force teaches nothing about how to fuck for clients. The body needs to want to open before technique matters.",
+      "leave_be_second": "{Subj} won't spread {poss} legs again. You pull your trousers up. Some nights the lesson doesn't happen.",
+      "punished": [
+        "You push {obj} onto {poss} back, hold {poss} thighs apart, and enter {obj}. {Subj} gasps but you set a steady pace—controlled, deliberate. The lesson runs on your timeline. When {poss} hips finally match your rhythm, you know the body learned something.",
+        "You pin {poss} hips and fuck {obj} through the full sequence yourself—foreplay skipped, straight to depth and pace. {Subj} grips the bench and takes it until the body stops fighting and the rhythm catches."
+      ],
+      "trained_after_insist": "{Subj} lies back with {poss} jaw clenched. You enter slow, giving {obj} time to adjust. The first few thrusts are stiff—{subj} braces instead of receiving. You correct {poss} hips twice. Eventually {poss} body stops fighting your rhythm and the transitions smooth out enough to hold together.",
+      "learn_fail": "{Subj} handles the foreplay and initial penetration but loses control on the first position change. The hips go rigid, depth shifts wrong, and {subj} can't find the angle again. Sex technique breaks when the body has to adapt mid-fuck.",
+      "intro_trained": [
+        "You bring {name} in and lock the door. Tonight: full sex training—foreplay through penetration, all positions.",
+        "You explain what clients expect: wet before entry, hips that meet the pace, smooth transitions. Then you undress {obj}.",
+        "You fuck {obj} through the full sequence, correcting depth and angle in real time.",
+        "{name} takes you smoothly through position changes and holds the rhythm you set."
+      ]
+    },
+    "training_results": {
+      "trained": {
+        "skill_uses": 1,
+        "effect": {
+          "energy": -1,
+          "relationship": 1
+        }
+      },
+      "leave_be_first": {
+        "skill_uses": 0,
+        "effect": {
+          "joy": 3
+        }
+      },
+      "trained_after_insist": {
+        "skill_uses": 1,
+        "effect": {
+          "energy": -2,
+          "romance": -1
+        }
+      },
+      "leave_be_second": {
+        "skill_uses": 0,
+        "effect": {
+          "joy": 1
+        }
+      },
+      "punished": {
+        "skill_uses": 0,
+        "effect": {
+          "rebelliousness": -3,
+          "joy": -5
+        },
+        "trait_chance": [
+          {
+            "trait": "Masochist",
+            "chance_percent": 2
+          }
+        ]
+      },
+      "learn_fail": {
+        "skill_uses": 0,
+        "effect": {
+          "energy": -1
+        }
+      }
+    },
+    "training_insist_effects": {
+      "insist": {
+        "rebelliousness": 1
+      },
+      "command": {
+        "rebelliousness": 1
+      },
+      "romance": {
+        "romance": -1
+      },
+      "relationship": {
+        "relationship": -1
+      },
+      "compliance": {
+        "rebelliousness": 1
+      }
+    },
+    "training_intro_sequences": {
+      "first_refusal": [
+        "You bring {name} in, lock the door, and tell {obj} to undress. Tonight: full sex—foreplay to finish.",
+        "You explain the sequence: hands and mouth first, then you enter {obj}, and {subj} holds rhythm through every position.",
+        "{name} undresses but freezes when you tell {obj} to lie back. {poss} legs stay closed, {poss} body drawn tight.",
+        "{Subj} says {subj} can't do it tonight. Not the sex itself—being fucked as a drill, on command, by you.",
+        "You can give {obj} the night off, or tell {obj} to spread {poss} legs and take it."
+      ],
+      "second_refusal": [
+        "You tell {name} to lie back one more time. You're hard and the lesson is waiting.",
+        "{Subj} lies down but clamps {poss} thighs shut the moment you get between them.",
+        "The body won't open. You stand up and put your clothes back on. Not tonight."
+      ],
+      "learn_fail": [
+        "You undress {name}, run through foreplay, and enter {obj}. Depth first, then rhythm, then position changes.",
+        "You correct {poss} hip angle and coach {obj} through each transition—missionary, from behind, on top.",
+        "{Subj} handles the first position but goes rigid on the switch. Depth shifts, rhythm dies, the flow breaks.",
+        "You pull out and end the drill. The body can fuck but can't transition yet. Needs more reps."
+      ],
+      "trained": [
+        "You bring {name} in and lock the door. Tonight: full sex training—foreplay through finish, same as a paying booking.",
+        "You explain what clients expect: hard before entry, mouth and hands warm-up first, clean transitions. Then you undress {obj}.",
+        "You run {obj} through the sequence, correcting depth, angle and pace in real time.",
+        "{name} holds rhythm through the position changes and finishes on cue."
+      ],
+      "punished": [
+        "You push {obj} onto {poss} back and hold {poss} thighs apart.",
+        "You enter {obj} at a steady pace. {Subj} gasps but you don't stop.",
+        "The hips fall in line because you set the pace and hold it until {poss} body catches up."
+      ],
+      "insist_accepted": [
+        "{name} lies back with a clenched jaw and spreads {poss} legs.",
+        "You enter {obj} slow, giving {poss} body time to adjust. The first thrust is stiff but {subj} doesn't close up."
+      ]
+    }
+  },
+  {
+    "id": "training_same_special_ff",
+    "name": "Training: Special",
+    "description": "You train whatever extra the client prepaid—anal prep, toy scenes, roleplay, pain, group rules—step by step with filthy-clear names, hygiene and limits first. You meet the worker in the training room and run the scene hands-on until they can sell the same booking without improvisation. Manager-led {skill} training—hands-on, timed.",
+    "interaction_level": null,
+    "cost_energy": 1,
+    "cost_health": 0,
+    "cost_money": 0,
+    "effect": {},
+    "categories": [
+      "Training"
+    ],
+    "training_skill": "Special",
+    "training_pair": "FF",
+    "nsfw": true,
+    "gender_filter": "female",
+    "worker_gender": "female",
+    "image": "Training_Special_Lady_Female",
+    "training_branch_images": {
+      "refused": "Training_Refused_Lady_Female",
+      "punished": "Training_Punished_Lady_Female"
+    },
+    "training_texts": {
+      "trained": "{Subj} runs the full custom routine in sequence—toy, position, the specific acts the booking requires—without hesitation or improvisation. The body executes what was rehearsed, clean and on pace.",
+      "leave_be_first": "{name} stares at the instructions like you wrote them in another language. The confusion isn't defiance—{subj} genuinely doesn't know where to start. Needs a slower intro than tonight.",
+      "leave_be_second": "{Subj} shakes {poss} head and won't attempt the position again. Too much, too strange, too fast. You close the session and shelve the routine for now.",
+      "punished": [
+        "You put {obj} in the position yourself—folding {poss} limbs into place, setting each toy, dictating the order. {Subj} protests but you run the full routine over {obj} until the body memorizes the sequence the hard way.",
+        "You run the special on {obj} without stopping to explain—if {subj} won't practice willingly, {subj} learns by receiving. When it's over, {poss} body carries the memory whether {poss} pride does or not."
+      ],
+      "trained_after_insist": "{Subj} goes through the motions with a clenched jaw—dropping the toy, fumbling the position, bracing at the wrong moments. You reposition {poss} body each time. By the last pass the sequence stumbles through to the end, graceless but serviceable.",
+      "learn_fail": "{Subj} gets through the first two steps but loses the thread when the routine gets complex. The toy goes wrong, the position change is late, and the specific act collapses. Too many steps for the body to hold at once.",
+      "intro_trained": [
+        "You bring {name} in and explain the special: every act, every tool, in exact order.",
+        "You run {obj} through the routine step by step, correcting position and timing hands-on.",
+        "By the end, {name} follows the full chain unprompted. Each act lands where it should.",
+        "The custom routine runs like a rehearsed booking."
+      ]
+    },
+    "training_results": {
+      "trained": {
+        "skill_uses": 1,
+        "effect": {
+          "energy": -2,
+          "joy": 1
+        }
+      },
+      "leave_be_first": {
+        "skill_uses": 0,
+        "effect": {
+          "joy": 3
+        }
+      },
+      "trained_after_insist": {
+        "skill_uses": 1,
+        "effect": {
+          "energy": -2,
+          "joy": -1
+        }
+      },
+      "leave_be_second": {
+        "skill_uses": 0,
+        "effect": {
+          "joy": 1
+        }
+      },
+      "punished": {
+        "skill_uses": 0,
+        "effect": {
+          "rebelliousness": -3,
+          "joy": -5
+        },
+        "trait_chance": [
+          {
+            "trait": "Masochist",
+            "chance_percent": 1
+          }
+        ]
+      },
+      "learn_fail": {
+        "skill_uses": 0,
+        "effect": {
+          "energy": -1
+        }
+      }
+    },
+    "training_insist_effects": {
+      "insist": {
+        "rebelliousness": 1
+      },
+      "command": {
+        "rebelliousness": 1
+      },
+      "romance": {
+        "romance": -1
+      },
+      "relationship": {
+        "relationship": -1
+      },
+      "compliance": {
+        "rebelliousness": 1
+      }
+    },
+    "training_intro_sequences": {
+      "first_refusal": [
+        "You bring {name} in and lay out the special—every act, every position, every tool. No vague language.",
+        "You explain the sequence step by step, then tell {obj} to take the first position.",
+        "{name} listens but {poss} face says {subj} didn't follow half of it. The acts are too far from anything {subj} knows.",
+        "{Subj} says {subj} can't—not refusal, genuine confusion. {Subj} doesn't know how to begin.",
+        "You can scale back for tonight, or put {obj} in position and walk {obj} through it physically."
+      ],
+      "second_refusal": [
+        "You tell {name} to try the first position one more time. You'll guide {poss} body through it.",
+        "{Subj} gets into position but freezes the moment the first tool touches {obj}. Can't follow through.",
+        "The routine is too unfamiliar. {Subj} can't make {poss} body do what {poss} mind doesn't understand. Session over."
+      ],
+      "learn_fail": [
+        "You put {name} through the full special—position, toy, sequence, timing—hands-on, step by step.",
+        "You correct {poss} body and the order of acts in real time as {subj} works through the routine.",
+        "{Subj} holds the first steps but the sequence falls apart when the complexity builds.",
+        "You stop the drill. Needs simpler building blocks before the full chain runs."
+      ],
+      "trained": [
+        "You bring {name} in and lay out the special. Every act, every tool, in order.",
+        "You run {obj} through the full routine, correcting position and timing in real time.",
+        "By the end, {name} executes the sequence clean. No guessing, no improvising."
+      ],
+      "punished": [
+        "You arrange {poss} body into the position and place the tools yourself.",
+        "{Subj} protests but you run the special over {obj} without stopping to explain.",
+        "The body learns the sequence by being put through it. Your timeline, not {poss}."
+      ],
+      "insist_accepted": [
+        "{name} takes the position with a set jaw, body stiff.",
+        "You place {poss} hands where they need to be and start the routine. {Subj} follows."
+      ]
+    }
+  },
+  {
+    "id": "training_same_special_mm",
+    "name": "Training: Special",
+    "description": "You train whatever extra the client prepaid—anal prep, toy scenes, roleplay, pain, group rules—step by step with filthy-clear names, hygiene and limits first. You meet the worker in the training room and run the scene hands-on until they can sell the same booking without improvisation. Manager-led {skill} training—hands-on, timed.",
+    "interaction_level": null,
+    "cost_energy": 1,
+    "cost_health": 0,
+    "cost_money": 0,
+    "effect": {},
+    "categories": [
+      "Training"
+    ],
+    "training_skill": "Special",
+    "training_pair": "MM",
+    "nsfw": true,
+    "gender_filter": "male",
+    "worker_gender": "male",
+    "image": "Training_Special_Lord_Male",
+    "training_branch_images": {
+      "refused": "Training_Refused_Lord_Male",
+      "punished": "Training_Punished_Lord_Male"
+    },
+    "training_texts": {
+      "trained": "{Subj} runs the full custom routine in sequence—toy, position, the specific acts the booking requires—without hesitation or improvisation. The body executes what was rehearsed, clean and on pace.",
+      "leave_be_first": "{name} doesn't even understand what you're asking {obj} to do. The confusion isn't resistance—it's genuine bewilderment. This needs a slower start than tonight allows.",
+      "leave_be_second": "{Subj} shakes {poss} head and won't try the position again. The routine is too unfamiliar. You close the session—some specials need groundwork before drills.",
+      "punished": [
+        "You put {obj} in the position yourself, bending and placing {poss} limbs where they need to go. {Subj} protests but you hold {obj} there and run the routine over {obj}—toy, position, sequence—until {poss} body learns through repetition what {poss} mouth refused.",
+        "You run the full special on {obj} without pausing to explain—if {subj} won't practice, {subj} learns by receiving. By the time you're done, {poss} body knows the sequence, whether {subj} wanted to or not."
+      ],
+      "trained_after_insist": "{Subj} goes through the motions with visible distaste—fumbling the toy placement, bracing at the wrong moments. You correct {obj} physically, repositioning {poss} body each time. By the last pass the sequence holds together, rough but functional.",
+      "learn_fail": "{Subj} manages the first two steps but loses the sequence when the routine gets complex. Toy goes in wrong, position change is late, and the specific act the booking requires falls apart. The body can't hold a multi-step special under pressure yet.",
+      "intro_trained": [
+        "You bring {name} in and explain tonight's special: the exact acts, the order, the tools. Nothing vague.",
+        "You walk {obj} through it step by step, then run the full sequence with {obj} as the receiving body.",
+        "By the end, {name} hits every mark without prompting. No fumbling, no shortcuts.",
+        "The special looks like something a client could book with confidence."
+      ]
+    },
+    "training_results": {
+      "trained": {
+        "skill_uses": 1,
+        "effect": {
+          "energy": -2,
+          "joy": 1
+        }
+      },
+      "leave_be_first": {
+        "skill_uses": 0,
+        "effect": {
+          "joy": 3
+        }
+      },
+      "trained_after_insist": {
+        "skill_uses": 1,
+        "effect": {
+          "energy": -2,
+          "joy": -1
+        }
+      },
+      "leave_be_second": {
+        "skill_uses": 0,
+        "effect": {
+          "joy": 1
+        }
+      },
+      "punished": {
+        "skill_uses": 0,
+        "effect": {
+          "rebelliousness": -3,
+          "joy": -5
+        },
+        "trait_chance": [
+          {
+            "trait": "Masochist",
+            "chance_percent": 1
+          }
+        ]
+      },
+      "learn_fail": {
+        "skill_uses": 0,
+        "effect": {
+          "energy": -1
+        }
+      }
+    },
+    "training_insist_effects": {
+      "insist": {
+        "rebelliousness": 1
+      },
+      "command": {
+        "rebelliousness": 1
+      },
+      "romance": {
+        "romance": -1
+      },
+      "relationship": {
+        "relationship": -1
+      },
+      "compliance": {
+        "rebelliousness": 1
+      }
+    },
+    "training_intro_sequences": {
+      "first_refusal": [
+        "You bring {name} in and lay out what tonight's special requires—every act, every position, every tool.",
+        "You explain the sequence with filthy-clear detail so there's no room for confusion or improvisation.",
+        "{name} listens but {poss} face says {subj} doesn't know what to do with half of what you described.",
+        "{Subj} says {subj} can't. Not refusal exactly—{subj} doesn't know how to start. The acts are too unfamiliar.",
+        "You can simplify for tonight, or put {obj} in position and walk {obj} through it physically."
+      ],
+      "second_refusal": [
+        "You tell {name} to try the first position one more time. You'll guide {obj} through it physically.",
+        "{Subj} gets into position but pulls away the moment the first tool touches {poss} body.",
+        "{Subj} can't make {poss} body cooperate with something it doesn't understand. You close the kit."
+      ],
+      "learn_fail": [
+        "You put {name} through the full special routine—position, toy, sequence, timing—step by step.",
+        "You run it hands-on, correcting {poss} body and the order of acts in real time.",
+        "{Subj} holds the first two steps but the sequence collapses when complexity builds.",
+        "You stop the drill. The special needs simpler building blocks before the full chain works."
+      ],
+      "trained": [
+        "You bring {name} in and lay out the special. Every act, every tool, in order.",
+        "You run {obj} through the full routine, correcting position and timing hands-on.",
+        "By the end, {name} executes the custom order without breaking pace.",
+        "The routine runs clean enough for a paying client."
+      ],
+      "punished": [
+        "You put {obj} in the position yourself, arranging {poss} body like a prop.",
+        "{Subj} protests but you run the full routine over {obj}—toy, position, sequence.",
+        "If {subj} won't practice, {subj} learns by receiving. The routine finishes on your schedule."
+      ],
+      "insist_accepted": [
+        "{name} takes the first position reluctantly, fumbling with the placement.",
+        "You correct {poss} body and start the sequence. {Subj} follows, clumsy but present."
+      ]
+    }
   }
 ]

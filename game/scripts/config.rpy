@@ -276,7 +276,9 @@ init python:
             # Event screens
             "random_event_choice": Return(),
             "choose_event_worker_screen": Return(None),
-            "recruitment_choice_screen": Return(),
+            # Dismiss dict, not bare Return(): Return() yields True, which the
+            # recruitment caller must not mistake for a choice dict.
+            "recruitment_choice_screen": Return({"_dismiss_recruitment": True}),
             "recruitment_event_screen": Return(),
             
             # Confirmation dialogs

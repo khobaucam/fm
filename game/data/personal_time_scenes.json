@@ -1,0 +1,62 @@
+{
+  "unique": {
+    "Aspen": [
+      "You find Aspen on the roof at dusk, checking the weather vane with a wrench she's clearly not supposed to have. 'It points wrong,' she says, by way of greeting. 'Storm coming in two days. The shutters on the east side stick.' She says it the way other people say good morning, and she is already reaching for the ladder."
+    ],
+    "Florian": [
+      "Florian has reorganized the cellar by 'sentimental value' and will defend this system to anyone who asks. 'The good years face the wall,' he explains, entirely seriously, holding a bottle up to the light. 'We are not drinking our memories. We are merely visiting them.'"
+    ],
+    "Lily": [
+      "Lily is teaching the house cat to sit by offering it increasingly resigned pieces of sausage. 'Patience,' she tells the cat, and it sounds like advice for both of them. The cat sits. Lily looks quietly triumphant, the way people do when a small thing has gone exactly right."
+    ],
+    "Rose": [
+      "Rose prunes the climbing roses along the fence with surgical attention, naming each cut like a diagnosis. 'This one was dreaming of being a gate,' she says. 'You've got to be kind, but you've got to mean it.' The garden looks better for the conversation."
+    ],
+    "Holly": [
+      "Holly is hanging strings of dried berries by the door 'for the winter birds and the winter guests, who are largely the same.' She hums while she works, off-key and unbothered. 'Make something pretty and useful,' she says. 'That's the whole trick. Don't tell anyone I said so.'"
+    ],
+    "Iris": [
+      "Iris has labeled every shelf in the storeroom in three inks: what it is, when it arrived, and what she thinks of it. 'The jam,' she says, tapping a jar, 'is optimistic. The pickles are honest.' She closes the ledger like a book she wrote herself, which she did."
+    ],
+    "Chestnut": [
+      "Chestnut returns from the market with her satchel organized by regret: what she should have bought, what she nearly bought, and one extravagant thing for the staff that she is clearly delighted about. 'It's chestnuts,' she admits. 'We are many things here, but we are not embarrassed about chestnuts.'"
+    ],
+    "Cedar": [
+      "Cedar sits with a stack of other people's letters, unopened, keeping them safe in a tin box. 'People trust me with paper the way they trust bread to rise,' she says, and puts the lid back with care. 'It is a heavy sort of compliment. I am learning to carry it.'"
+    ],
+    "Laurel": [
+      "Laurel practices her listening face in the mirror by the stairs: attentive, warm, noncommittal. 'For debtors,' she tells you. 'They confess better when the face doesn't flinch.' She drops the expression instantly. 'That one's for you, by the way. The real one.'"
+    ],
+    "Sage": [
+      "Sage is out back with a guitar older than the building, working through a song about a river that changes its mind. 'Every verse argues with the last,' she says. 'That's not a flaw. That's the chorus doing its job.' She plays it again, slower."
+    ],
+    "Primrose": [
+      "Primrose rearranges the front room's chairs into a more flattering argument and stands back to admire it. 'People decide what kind of evening they're having by where they sit,' she explains. 'I'm just helping them decide correctly.' She is, as always, hard to argue with."
+    ],
+    "Jasmine": [
+      "Jasmine is reading two ledgers at once, which is to say she is reading one ledger and politely pretending the numbers in the other haven't noticed her. 'Everything balances,' she says, 'once you find the page where it lies.' She turns the page."
+    ],
+    "Marigold": [
+      "Marigold has been trying to teach the house's kettle to whistle in harmony and considers this a reasonable use of an afternoon. 'It has range,' she says gravely. 'It lacks commitment.' The kettle, unhelpfully, whistles. She beams like a conductor."
+    ],
+    "Poppy": [
+      "Poppy is drafting a strongly worded letter to the city council about the street lamp, and reads you the second paragraph with genuine feeling. 'It flickers in a way that suggests opinions,' she says. 'I intend to get to the bottom of them.' The lamp, outside, flickers."
+    ],
+    "Margarita": [
+      "Margarita sits at the long table after closing with a cup she has reheated twice, watching the rain decide what to do. 'Road weather,' she says. 'It argues with itself all night and settles by morning.' She pushes the second cup toward you without comment, which from her counts as a speech."
+    ],
+    "Snowdrop": [
+      "Snowdrop is repotting the windowsill bulbs into a row with the seriousness of a border crossing. 'The tall ones get the east light,' she says. 'They complain the least.' She waters each one with the same measured patience, as if earliness were a kind of care."
+    ]
+  },
+  "generic": [
+    "{worker} is found on the back steps with a cup gone cold, watching the street do its evening errands. 'Just sitting,' {worker} says. 'Everything in this house is scheduled except the sitting. I'm keeping it that way.'",
+    "You catch {worker} humming while mending something small and badly damaged, entirely unselfconscious about both. 'It doesn't need to be perfect,' {worker} says. 'It needs to hold.'",
+    "{worker} has claimed the kitchen's warmest corner and a plate of leftovers, and appears to be conducting a serious review of both. 'People judge a house by its corners,' {worker} says. 'This one's passing.'",
+    "Rain has driven everyone indoors, and {worker} is losing gracefully at cards to the housekeeper while pretending, very badly, that the outcome is in doubt. 'I let her win the small ones,' {worker} whispers, at a volume suggesting the opposite.",
+    "{worker} is writing a letter, crossing out the first line, then the second, then laughing at both. 'It's harder than it looks,' {worker} says, 'saying the true thing first.' The third line stays.",
+    "You find {worker} walking the perimeter of the yard with the focus of someone inspecting a border. 'All quiet,' {worker} reports. 'I check anyway. Quiet that isn't checked is just quiet nobody's minding.'",
+    "{worker} has been teaching the new scullery hand how to fold napkins into something resembling swans. The first attempts are ominous. 'Patience,' {worker} says. 'Even swans started as lumps.'",
+    "Late light through the front windows, and {worker} standing in it with no errand at all. 'Day's nearly done judging us,' {worker} says. 'I'll take the verdict.'"
+  ]
+}

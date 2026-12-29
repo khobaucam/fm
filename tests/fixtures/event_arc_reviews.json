@@ -433,6 +433,24 @@
       "current_sha256": "95cc261895117521527751e9c051bdd9b21347fc4d87c7c5d35d86e91af50468",
       "premise": "Stage three assumes only that she is still employed here and that southern caravans keep arriving, both carried by the earlier premises.",
       "branches": "She stays in all four stage-two outcomes: refusing the guide's wage, taking the night to think, signing the share, or seeing the partnership fall through. The standing-stop proposal never refers to a share being agreed."
+    },
+    {
+      "arc": "snowdrop_personal",
+      "from": "snowdrop_personal_stage_1",
+      "to": "snowdrop_personal_stage_2",
+      "previous_sha256": "a7d79d66ac41c6ef908a7d48f9a3a0ff70761683b4c0ce25c80ec2b8d73d10b7",
+      "current_sha256": "c3d42a50ca0b23623fec326904572ed55dc24fa5dbe6241b23926b7ca90e473f",
+      "premise": "Snowdrop asks for a windowsill corner for her cuttings and is granted one; the house now holds something she tends in public.",
+      "branches": "Stage 2 follows five days later with the crate of her temple bulbs. Either stage-1 branch (green wall success or damp failure) still leaves the sill arrangement in place, so the crate arrival works after failure too; no text assumes the first attempt succeeded."
+    },
+    {
+      "arc": "snowdrop_personal",
+      "from": "snowdrop_personal_stage_2",
+      "to": "snowdrop_personal_stage_3",
+      "previous_sha256": "c3d42a50ca0b23623fec326904572ed55dc24fa5dbe6241b23926b7ca90e473f",
+      "current_sha256": "9b7918d6f673d4d8204077c973e5b3897d3ab08f7f4b4c33f725d335b1454352",
+      "premise": "Her temple bulbs arrive and are planted on the sill she chose in stage 1.",
+      "branches": "Stage 3 opens seven days after planting with the first snowdrops flowering. The text is about the bulbs' timing, not the player's earlier successes, so both stage-2 branches (stores tidied or shelves left to seed) lead into it without contradiction."
     }
   ]
 }

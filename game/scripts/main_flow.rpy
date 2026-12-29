@@ -255,6 +255,12 @@ label day_transition:
     hide screen monthly_transition
     if store.current_day == 1:
         call screen monthly_card(transition=True)
+    # Personal Time (Christmas update): a short scene with one worker every
+    # 3-4 days, shown after the transition and before control returns to the
+    # hub. The helper no-ops on days when it is not due.
+    python:
+        if fm_personal_time_due():
+            fm_show_personal_time()
     # Fade to tavern
     jump tavern_screen
 
@@ -1014,6 +1020,9 @@ label tavern_screen():
 
 label next_day:
     $ renpy.log("DEBUG: next_day label - STARTING")
+    # Daily autosave (Christmas update): snapshot the pre-day state into one
+    # of two rotating recovery slots BEFORE the day runs. Silent on success.
+    $ fm_daily_autosave()
     # The day is being processed from here on, not only from day_transition:
     # an objective dialogue (call_in_new_context) or an event waiting in this
     # file with a bare scene made fm_recover_hub_if_bare re-show the tavern

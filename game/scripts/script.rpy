@@ -306,7 +306,9 @@ init python:
         has_valid_year = hasattr(store, 'current_year') and store.current_year is not None and isinstance(store.current_year, int) and store.current_year > 0
         
         if has_valid_day and has_valid_month and has_valid_year:
-            renpy.log(f"Calendar init (kept store): Day {store.current_day}, {month_names[store.current_month - 1]} {store.current_year}")
+            # Silent on purpose: initialize_calendar() runs on hot paths (every
+            # condition evaluation, every HUD render). Logging here produced
+            # ~4,000 lines in a single 38-day session (log.txt 2026-12-29).
             return
 
         # Only set defaults if calendar is truly uninitialized (0, None, or missing)
@@ -2159,6 +2161,13 @@ init python:
 
     # process_manager_auto_rest: definido en building_logic.rpy (poner a descansar + restaurar).
 
+    # Condition-evaluation tracing is opt-in (store.fm_verbose_condition_log):
+    # a 38-day session logged ~20k evaluate_condition lines (log.txt
+    # 2026-12-29). The two local helpers below are deliberately INSIDE
+    # evaluate_condition (not module-level) so the function stays
+    # self-contained — contract tests extract it wholesale into a stub
+    # namespace. Genuine data errors warn once per message; the warned-set
+    # lives on store and simply resets on load (warnings repeat once).
     def evaluate_condition(condition_str):
         """
         Evaluates a condition string dynamically based on current game state.
@@ -2171,8 +2180,21 @@ init python:
         Returns:
             bool: True if the condition is met, False otherwise
         """
+        def _fm_log(message):
+            if getattr(store, "fm_verbose_condition_log", False):
+                renpy.log(message)
+
+        def _fm_warn_once(message):
+            warned = getattr(store, "_fm_condition_warned", None)
+            if warned is None:
+                warned = set()
+                store._fm_condition_warned = warned
+            if message not in warned:
+                warned.add(message)
+                renpy.log(message)
+
         if not condition_str or not isinstance(condition_str, str):
-            renpy.log(f"evaluate_condition: No condition provided or invalid format ('{condition_str}'), defaulting to True")
+            _fm_log(f"evaluate_condition: No condition provided or invalid format ('{condition_str}'), defaulting to True")
             return True
 
         condition_str = condition_str.strip() # Remove leading/trailing whitespace
@@ -2183,42 +2205,42 @@ init python:
         current_game_month = store.current_month # 1-based
         current_game_year = store.current_year
 
-        renpy.log(f"evaluate_condition: Top level evaluating '{condition_str}' with date {current_game_day}/{current_game_month}/{current_game_year}")
+        _fm_log(f"evaluate_condition: Top level evaluating '{condition_str}' with date {current_game_day}/{current_game_month}/{current_game_year}")
 
         try:
             # --- Handle logical operators FIRST using explicit loops ---
             if " AND " in condition_str:
                 parts = condition_str.split(" AND ")
-                renpy.log(f"evaluate_condition: Evaluating AND parts: {parts}")
+                _fm_log(f"evaluate_condition: Evaluating AND parts: {parts}")
                 final_result = True # Start assuming true for AND
                 for part in parts:
                     part_strip = part.strip()
-                    renpy.log(f"evaluate_condition:   Recursing for AND part: '{part_strip}'")
+                    _fm_log(f"evaluate_condition:   Recursing for AND part: '{part_strip}'")
                     part_result = evaluate_condition(part_strip) # Recursive call
-                    renpy.log(f"evaluate_condition:   Result for '{part_strip}': {part_result}")
+                    _fm_log(f"evaluate_condition:   Result for '{part_strip}': {part_result}")
                     if not part_result:
                         final_result = False
                         break # Short-circuit AND
-                renpy.log(f"evaluate_condition: AND final result for '{condition_str}' is {final_result}")
+                _fm_log(f"evaluate_condition: AND final result for '{condition_str}' is {final_result}")
                 return final_result # Return result for AND
 
             if " OR " in condition_str:
                 parts = condition_str.split(" OR ")
-                renpy.log(f"evaluate_condition: Evaluating OR parts: {parts}")
+                _fm_log(f"evaluate_condition: Evaluating OR parts: {parts}")
                 final_result = False # Start assuming false for OR
                 for part in parts:
                     part_strip = part.strip()
-                    renpy.log(f"evaluate_condition:   Recursing for OR part: '{part_strip}'")
+                    _fm_log(f"evaluate_condition:   Recursing for OR part: '{part_strip}'")
                     part_result = evaluate_condition(part_strip) # Recursive call
-                    renpy.log(f"evaluate_condition:   Result for '{part_strip}': {part_result}")
+                    _fm_log(f"evaluate_condition:   Result for '{part_strip}': {part_result}")
                     if part_result:
                         final_result = True
                         break # Short-circuit OR
-                renpy.log(f"evaluate_condition: OR final result for '{condition_str}' is {final_result}")
+                _fm_log(f"evaluate_condition: OR final result for '{condition_str}' is {final_result}")
                 return final_result # Return result for OR
 
             # --- If not AND/OR, evaluate the single condition ---
-            renpy.log(f"evaluate_condition: Evaluating single condition: '{condition_str}'")
+            _fm_log(f"evaluate_condition: Evaluating single condition: '{condition_str}'")
 
             if condition_str == "True": return True
             if condition_str == "False": return False
@@ -2226,13 +2248,13 @@ init python:
             if condition_str.startswith("has_flag:"):
                 flag_name = condition_str.split(":", 1)[1].strip()
                 result = flag_name in store.event_flags
-                renpy.log(f"evaluate_condition: has_flag:{flag_name}? {result} (Flags: {store.event_flags})")
+                _fm_log(f"evaluate_condition: has_flag:{flag_name}? {result} (Flags: {store.event_flags})")
                 return result
 
             if condition_str.startswith("flag_value:"):
                 parts = condition_str.split(":", 1)[1].strip().split("=", 1)
                 if len(parts) != 2:
-                    renpy.log(f"evaluate_condition: Invalid flag_value format (missing '='): {condition_str}")
+                    _fm_warn_once(f"evaluate_condition: Invalid flag_value format (missing '='): {condition_str}")
                     return False
                 flag_name, value_str = parts
                 flag_name = flag_name.strip(); value_str = value_str.strip()
@@ -2248,86 +2270,87 @@ init python:
 
                 current_value = store.event_flags.get(flag_name)
                 result = current_value == required_value
-                renpy.log(f"evaluate_condition: flag_value:{flag_name}={value_str}? Current is {current_value}. Result: {result}")
+                _fm_log(f"evaluate_condition: flag_value:{flag_name}={value_str}? Current is {current_value}. Result: {result}")
                 return result
 
             if condition_str.startswith("after_days_from_flag:"):
                 parts = condition_str.split(":", 1)[1].strip().split(",")
                 if len(parts) != 2:
-                    renpy.log(f"evaluate_condition: Invalid after_days_from_flag format: {condition_str}")
+                    _fm_warn_once(f"evaluate_condition: Invalid after_days_from_flag format: {condition_str}")
                     return False
                 flag_name, days_str = parts
                 flag_name = flag_name.strip()
                 days_to_wait = int(days_str.strip())
                 
                 if flag_name not in store.event_flags:
-                    renpy.log(f"evaluate_condition: after_days_from_flag failed because flag '{flag_name}' is not set.")
+                    # Expected flow, not an error: a later stage is being
+                    # checked before its predecessor set the timestamp flag.
                     return False
                     
                 flag_timestamp = store.event_flags.get(flag_name)
                 if not isinstance(flag_timestamp, (int, float)):
-                    renpy.log(f"evaluate_condition: after_days_from_flag failed because flag '{flag_name}' is not a valid number ({flag_timestamp}).")
+                    _fm_warn_once(f"evaluate_condition: after_days_from_flag flag '{flag_name}' is not a valid number ({flag_timestamp}).")
                     return False
                 
                 current_total_days = calculate_total_days()
                 days_since_flag_set = current_total_days - flag_timestamp
                 
                 result = days_since_flag_set >= days_to_wait
-                renpy.log(f"evaluate_condition: after_days_from_flag:{flag_name},{days_to_wait}? Days since: {days_since_flag_set}. Result: {result}")
+                _fm_log(f"evaluate_condition: after_days_from_flag:{flag_name},{days_to_wait}? Days since: {days_since_flag_set}. Result: {result}")
                 return result
 
             if condition_str.startswith("exact_date:"):
                 # Format: exact_date:day,month (month is 1-based in JSON, matches specific day/month regardless of year)
                 date_parts = condition_str.split(":", 1)[1].strip().split(",")
                 if len(date_parts) != 2:
-                    renpy.log(f"evaluate_condition: Invalid exact_date format: {condition_str}")
+                    _fm_warn_once(f"evaluate_condition: Invalid exact_date format: {condition_str}")
                     return False
                 try:
                     required_day = int(date_parts[0]); required_month_1based = int(date_parts[1])
                 except ValueError:
-                    renpy.log(f"evaluate_condition: Invalid number in exact_date: {condition_str}")
+                    _fm_warn_once(f"evaluate_condition: Invalid number in exact_date: {condition_str}")
                     return False
 
                 # Check if current date matches exactly (day and month, any year) - both are 1-based now
                 result = (current_game_day == required_day and current_game_month == required_month_1based)
-                renpy.log(f"evaluate_condition: exact_date:{required_day},{required_month_1based}? Current={current_game_day}/{current_game_month}/{current_game_year}. Result: {result}")
+                _fm_log(f"evaluate_condition: exact_date:{required_day},{required_month_1based}? Current={current_game_day}/{current_game_month}/{current_game_year}. Result: {result}")
                 return result
 
             # New: check roster for a specific worker
             if condition_str.startswith("has_worker:"):
                 target = condition_str.split(":", 1)[1].strip()
                 result = any(w.get("name") == target for w in store.workers)
-                renpy.log(f"evaluate_condition: has_worker:{target}? Result: {result}")
+                _fm_log(f"evaluate_condition: has_worker:{target}? Result: {result}")
                 return result
 
             if condition_str.startswith("not_has_worker:"):
                 target = condition_str.split(":", 1)[1].strip()
                 result = not any(w.get("name") == target for w in store.workers)
-                renpy.log(f"evaluate_condition: not_has_worker:{target}? Result: {result}")
+                _fm_log(f"evaluate_condition: not_has_worker:{target}? Result: {result}")
                 return result
 
             if condition_str.startswith("has_folder_worker:"):
                 target_folder = condition_str.split(":", 1)[1].strip()
                 result = any(w.get("folder") == target_folder for w in store.workers)
-                renpy.log(f"evaluate_condition: has_folder_worker:{target_folder}? Result: {result}")
+                _fm_log(f"evaluate_condition: has_folder_worker:{target_folder}? Result: {result}")
                 return result
 
             if condition_str.startswith("not_has_folder_worker:"):
                 target_folder = condition_str.split(":", 1)[1].strip()
                 result = not any(w.get("folder") == target_folder for w in store.workers)
-                renpy.log(f"evaluate_condition: not_has_folder_worker:{target_folder}? Result: {result}")
+                _fm_log(f"evaluate_condition: not_has_folder_worker:{target_folder}? Result: {result}")
                 return result
 
             if condition_str.startswith("after_date:"):
                 # Format: after_date:day,month,year (month is 1-based in JSON)
                 date_parts = condition_str.split(":", 1)[1].strip().split(",")
                 if len(date_parts) != 3:
-                    renpy.log(f"evaluate_condition: Invalid after_date format: {condition_str}")
+                    _fm_warn_once(f"evaluate_condition: Invalid after_date format: {condition_str}")
                     return False
                 try:
                     required_day = int(date_parts[0]); required_month_1based = int(date_parts[1]); required_year = int(date_parts[2])
                 except ValueError:
-                    renpy.log(f"evaluate_condition: Invalid number in after_date: {condition_str}")
+                    _fm_warn_once(f"evaluate_condition: Invalid number in after_date: {condition_str}")
                     return False
 
                 # Compare dates. Calendar state and authored JSON months are both 1-based.
@@ -2337,7 +2360,7 @@ init python:
                     elif current_game_month == required_month_1based: result = current_game_day >= required_day
                     else: result = False # Current month is earlier in the same year
                 else: result = False # Current year is earlier
-                renpy.log(f"evaluate_condition: after_date:{required_day},{required_month_1based},{required_year}? Current={current_game_day},{current_game_month},{current_game_year}. Result: {result}")
+                _fm_log(f"evaluate_condition: after_date:{required_day},{required_month_1based},{required_year}? Current={current_game_day},{current_game_month},{current_game_year}. Result: {result}")
                 return result
 
             if condition_str.startswith("before_days:"):
@@ -2345,7 +2368,7 @@ init python:
                 days_str = condition_str.split(":", 1)[1].strip()
                 try: required_days_limit = int(days_str)
                 except ValueError:
-                    renpy.log(f"evaluate_condition: Invalid number in before_days: {condition_str}")
+                    _fm_warn_once(f"evaluate_condition: Invalid number in before_days: {condition_str}")
                     return False
 
                 # Calculate total days from start (Year 1, Month 1, Day 1) to current date
@@ -2353,7 +2376,7 @@ init python:
                 start_total_days = 1 # Day 1 of Month 1 (1-based) of Year 1
                 days_passed = current_total_days - start_total_days
                 result = days_passed < required_days_limit
-                renpy.log(f"evaluate_condition: before_days:{required_days_limit}? Days passed: {days_passed}. Result: {result}")
+                _fm_log(f"evaluate_condition: before_days:{required_days_limit}? Days passed: {days_passed}. Result: {result}")
                 return result
 
             if condition_str.startswith("after_days:"):
@@ -2361,7 +2384,7 @@ init python:
                 days_str = condition_str.split(":", 1)[1].strip()
                 try: required_days_passed = int(days_str)
                 except ValueError:
-                    renpy.log(f"evaluate_condition: Invalid number in after_days: {condition_str}")
+                    _fm_warn_once(f"evaluate_condition: Invalid number in after_days: {condition_str}")
                     return False
 
                 # Calculate total days from start (Year 1, Month 1, Day 1) to current date
@@ -2369,11 +2392,11 @@ init python:
                 start_total_days = 1 # Day 1 of Month 1 (1-based) of Year 1
                 days_passed = current_total_days - start_total_days
                 result = days_passed >= required_days_passed
-                renpy.log(f"evaluate_condition: after_days:{required_days_passed}? Days passed: {days_passed}. Result: {result}")
+                _fm_log(f"evaluate_condition: after_days:{required_days_passed}? Days passed: {days_passed}. Result: {result}")
                 return result
 
             # --- Fallback eval for simple comparisons (use cautiously) ---
-            renpy.log(f"evaluate_condition: No specific prefix matched. Trying fallback eval for '{condition_str}'.")
+            _fm_log(f"evaluate_condition: No specific prefix matched. Trying fallback eval for '{condition_str}'.")
             try:
                 safe_globals = {"__builtins__": {}}
                 safe_locals = { "money": store.money, "store": store, "persistent": persistent, "available_buildings": available_buildings }
@@ -2385,10 +2408,10 @@ init python:
                     raise ValueError("Potential unsafe eval attempt detected")
 
                 result = eval(condition_str, safe_globals, safe_locals)
-                renpy.log(f"evaluate_condition: Fallback eval result for '{condition_str}': {result}")
+                _fm_log(f"evaluate_condition: Fallback eval result for '{condition_str}': {result}")
                 return bool(result) # Ensure boolean return
             except Exception as eval_e:
-                renpy.log(f"evaluate_condition: Fallback eval FAILED for '{condition_str}': {eval_e} - Likely invalid syntax for eval.")
+                _fm_warn_once(f"evaluate_condition: Fallback eval FAILED for '{condition_str}': {eval_e} - Likely invalid syntax for eval.")
                 return False # Fallback eval failed
 
         except Exception as e:

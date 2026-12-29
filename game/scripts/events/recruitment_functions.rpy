@@ -381,6 +381,11 @@ init python:
         """
         Process a recruitment event choice and return the outcome.
         """
+        # Legacy screen sentinels (True/False from Return()/Return(None)) and
+        # any other non-dict result mean the player dismissed the recruitment.
+        # Never call .get() on them (crash 2026-11-14).
+        if not hasattr(choice_data, "get"):
+            return {"message": "You thank them politely and let the moment pass. The door stays open if they change their mind.", "outcome": "default"}
         effect = choice_data.get("effect", {})
         condition = choice_data.get("condition")
         
@@ -551,8 +556,8 @@ init python:
         Apply recruitment event effects and return applied values for message formatting.
         """
         applied_values = {}
-        
-        if not effect_dict:
+
+        if not effect_dict or not hasattr(effect_dict, "get"):
             return applied_values
 
         # Validate the whole hire before applying money, reputation or attributes.

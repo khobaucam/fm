@@ -17,3 +17,13 @@ pass, các audit nội bộ, và mục cảnh báo tài liệu cũ/mâu thuẫn 
 > Đây là tài liệu nghiên cứu không chính thức. Game, code và art thuộc về tác
 > giả gốc — xem nguồn tại https://github.com/Horologist1/fantasy-manager và tải
 > game tại https://clockwork-horologist.itch.io/fantasy-manager.
+
+## Christmas fixes (29/12/2026)
+
+Từ log + traceback thật của bản 0.9.6.2 và thông báo Christmas của tác giả,
+repo đã sửa crash recruitment (`.get()` trên bool khi ESC đóng màn hình),
+gác cổng toàn bộ log spam, và hiện thực hóa các tính năng mới: Personal
+Time, daily autosave 2 recovery slots, Batch Assign cho Academy/Arena kèm
+preview ghế, estimated success trên job card, training Sex/Special cặp
+FF/MM, Safe Mode Windows, ngưỡng Lanista corruption mới, nút −/+ Adjust
+Comfort, và worker mới Snowdrop. Chi tiết: [docs/CHRISTMAS_FIXES_2026-12-29.md](docs/CHRISTMAS_FIXES_2026-12-29.md)

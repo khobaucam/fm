@@ -68,7 +68,9 @@
     "nsfw": false,
     "completion_timestamp_flag": "cedar_personal_stage_1_at",
     "event_probability": 25,
-    "worker_progress": {"min_level": 2},
+    "worker_progress": {
+      "min_level": 2
+    },
     "description": "Cedar is waiting in the back office, tension written across their jaw. They produce a crumpled letter—cheap ink, expensive seal. A debt collector from Cedar's past has tracked them to your district. The letter names an inflated sum and a three-day deadline. 'The original amount was a fraction of this,' Cedar says. 'They've been stacking interest since I left. If they come here looking for me, it won't just be my problem.'",
     "weight": 2,
     "limited": true,
@@ -133,7 +135,9 @@
     "nsfw": false,
     "completion_timestamp_flag": "laurel_personal_stage_1_at",
     "event_probability": 25,
-    "worker_progress": {"min_level": 2},
+    "worker_progress": {
+      "min_level": 2
+    },
     "description": "A sealed letter arrives at dusk, carried by a boy who won't give his name. The wax bears the crest of a house that no longer exists—at least, not officially. Laurel recognizes it at once. 'This is from someone who owned me before,' they say. The letter is devastatingly polite. It requests a meeting and closes with a line that reads like velvet over iron: 'I trust we can resolve this between friends, without involving the magistrate.' Laurel sets it down. 'If I don't answer, they'll come here. If I answer wrong, they'll use it against me.'",
     "weight": 2,
     "limited": true,
@@ -198,7 +202,9 @@
     "nsfw": false,
     "completion_timestamp_flag": "sage_personal_stage_1_at",
     "event_probability": 25,
-    "worker_progress": {"min_level": 2},
+    "worker_progress": {
+      "min_level": 2
+    },
     "description": "Sage finds you before breakfast with a map spread across your desk—fresh ink, their hand. 'I recognized the markings on yesterday's supply crate. Those aren't merchant stamps. They're smuggler glyphs from a network I used to run with.' The map shows three transfer points in your district. Sage taps the nearest one. 'This drop happens tomorrow night. The cargo is valuable—medicines, rare dyes. We can intercept it, or report it and let the guard handle it. Slower, safer, and we don't make coin.'",
     "weight": 2,
     "limited": true,
@@ -262,7 +268,9 @@
     "nsfw": true,
     "completion_timestamp_flag": "lotus_personal_stage_1_at",
     "event_probability": 25,
-    "worker_progress": {"min_level": 2},
+    "worker_progress": {
+      "min_level": 2
+    },
     "description": "A troupe of traveling performers has camped in the market square—acrobats, fire-eaters, a fortune teller. Their lead dancer keeps glancing toward your establishment. Lotus notices. 'The Stellara Company. I trained with them before I came here. Their patron pulled funding and they've been playing market squares instead of theaters.' Lotus turns from the window. 'Maren won't beg, but she wants a joint performance. My name draws a crowd. Theirs doesn't, not anymore.'",
     "weight": 2,
     "limited": true,
@@ -327,7 +335,9 @@
     "nsfw": false,
     "completion_timestamp_flag": "primrose_personal_stage_1_at",
     "event_probability": 25,
-    "worker_progress": {"min_level": 2},
+    "worker_progress": {
+      "min_level": 2
+    },
     "description": "Primrose hasn't been themselves for three days—quieter, distracted, lingering in doorways. You corner them in the storeroom. A former employer has been spreading whispers through the district: that Primrose left under a cloud, that they stole from the house. None of it is true, but gossip is faster than truth. Merchants and suppliers are already forming opinions. Primrose pulls out copied broadsheets, each carrying the same poisoned insinuations. 'If we don't answer this, it answers itself.'",
     "weight": 2,
     "limited": true,
@@ -392,7 +402,9 @@
     "nsfw": false,
     "completion_timestamp_flag": "jasmine_personal_stage_1_at",
     "event_probability": 25,
-    "worker_progress": {"min_level": 2},
+    "worker_progress": {
+      "min_level": 2
+    },
     "description": "Two strangers arrive within an hour, neither knowing about the other. Both ask for Jasmine by name. 'The Varenthi siblings,' Jasmine explains after you seat them in separate rooms. 'They were my employers before the family split over an inheritance. Both used me as a go-between. Now each claims I can settle the dispute with my testimony.' The problem: whichever side loses will not forget. 'If I pick wrong,' Jasmine says, 'the other one burns every bridge they can reach. Including yours.'",
     "weight": 2,
     "limited": true,
@@ -457,7 +469,9 @@
     "nsfw": false,
     "completion_timestamp_flag": "marigold_personal_stage_1_at",
     "event_probability": 25,
-    "worker_progress": {"min_level": 2},
+    "worker_progress": {
+      "min_level": 2
+    },
     "description": "Marigold bursts into your office holding a contract—not yours. The seal is a convincing replica of your own, the paper the right weight, but the terms are fabricated: inflated fees, penalty clauses that would bankrupt anyone who signs. 'I found this in the morning post, addressed to a new family in the market district. They were about to sign.' Someone is using your name to defraud newcomers. If it continues, the victims will come looking for you, and no amount of protest will undo the damage.",
     "weight": 2,
     "limited": true,
@@ -522,7 +536,9 @@
     "nsfw": false,
     "completion_timestamp_flag": "poppy_personal_stage_1_at",
     "event_probability": 25,
-    "worker_progress": {"min_level": 2},
+    "worker_progress": {
+      "min_level": 2
+    },
     "description": "The man in your front room doesn't look like trouble—well-dressed, patient, hands folded. But Poppy freezes the moment they see him. 'That's Harwick,' Poppy whispers. 'He's a broker. He finds workers, trains them just enough, and leases them on terms that make them dependent for life. I broke free, but the contract was designed so that leaving looks like breach.' Harwick's proposal is simple: Poppy returns to his roster, or your household compensates him. The figure he names is calculated to hurt.",
     "weight": 2,
     "limited": true,
@@ -587,7 +603,9 @@
     "nsfw": true,
     "completion_timestamp_flag": "aspen_personal_stage_1_at",
     "event_probability": 25,
-    "worker_progress": {"min_level": 2},
+    "worker_progress": {
+      "min_level": 2
+    },
     "description": "Aspen is pacing with focused energy, closing every window before speaking. A former associate called Corvus has resurfaced—someone from the crew Aspen ran with before joining you. Corvus has been asking questions in places where answers cost money. 'I left the crew without permission,' Aspen says. 'In their world, that's betrayal. They've been patient because they didn't know where I was. Now they do.' Corvus operates with a small band of enforcers, and their method is direct.",
     "weight": 2,
     "limited": true,
@@ -651,7 +669,9 @@
     "nsfw": true,
     "completion_timestamp_flag": "florian_personal_stage_1_at",
     "event_probability": 25,
-    "worker_progress": {"min_level": 2},
+    "worker_progress": {
+      "min_level": 2
+    },
     "description": "A courier delivers a parcel wrapped in oiled cloth—inside, a half-finished manuscript of breathtaking artistry. Florian recognizes it instantly. 'Master Aldric. The best illuminator in the province, until the governor decided independent artists were a political risk.' The note explains: Aldric needs Florian's hands to complete a genealogical record for a noble house. His eyesight is failing. The work is sensitive—the noble house has enemies who'd pay to see it botched. Completing it means payment and a powerful ally, but also days away in a location that isn't safe.",
     "weight": 2,
     "limited": true,
@@ -715,7 +735,9 @@
     "nsfw": true,
     "completion_timestamp_flag": "violet_personal_stage_1_at",
     "event_probability": 25,
-    "worker_progress": {"min_level": 2},
+    "worker_progress": {
+      "min_level": 2
+    },
     "description": "Violet pulls you aside after the evening service. Three glass vials sit in a velvet-lined case—each a different perfume. 'Smell the middle one,' they say. Under rose and sandalwood, there's a faint chemical sharpness. 'That's a cipher scent. Information brokers use coded perfumes to mark safe houses and dead drops. This one means a broker's cache is active in our neighborhood.' The cache would contain a ledger of transactions—leverage, or a liability. 'We can find it,' Violet says. 'But once we open it, we own whatever's inside.'",
     "weight": 2,
     "limited": true,
@@ -779,7 +801,9 @@
     "nsfw": true,
     "completion_timestamp_flag": "lily_personal_stage_1_at",
     "event_probability": 25,
-    "worker_progress": {"min_level": 2},
+    "worker_progress": {
+      "min_level": 2
+    },
     "description": "A gaunt man in dusty scholar's robes appears at your door, clutching a worn parchment. His eyes linger on Lily with the cold satisfaction of a creditor. 'She signed,' he says, spreading the document on your table. 'Years of training—dancing, poise, comportment—all financed by this contract.' He names a sum that would crush most households. Lily stands rigid. 'I thought I had paid... I worked for him for seasons...' The tutor smirks. 'The contract says five years. You served two. Three remain—or you settle now.' He taps the parchment. 'The law backs me.'",
     "weight": 2,
     "limited": true,
@@ -844,7 +868,9 @@
     "nsfw": true,
     "completion_timestamp_flag": "rose_personal_stage_1_at",
     "event_probability": 25,
-    "worker_progress": {"min_level": 2},
+    "worker_progress": {
+      "min_level": 2
+    },
     "description": "Rose is staring at a handbill advertising 'The Crimson Petal'—a new act at a rival venue with a silhouette that looks uncomfortably familiar. 'That's my routine,' Rose says, voice flat. 'The opening, the costume changes, even the signature finale. Someone memorized my show and is selling it as their own.' Worse, the imitator performs under a name deliberately close to Rose's, charging premium prices. 'If this goes on, people will stop coming to see me. Why pay for the real thing when the copy is cheaper?'",
     "weight": 2,
     "limited": true,
@@ -909,7 +935,9 @@
     "nsfw": true,
     "completion_timestamp_flag": "iris_personal_stage_1_at",
     "event_probability": 25,
-    "worker_progress": {"min_level": 2},
+    "worker_progress": {
+      "min_level": 2
+    },
     "description": "A black envelope arrives sealed with silver wax—no crest, no return address. Just a date, a time, and a location in elegant script. 'The Silvered Table,' Iris says after a long pause. 'Brokers of favors and arrangements that don't appear in any ledger. I was connected to them before—not a member, a resource.' An invitation means they want something and they're willing to pay. 'But they'll want something in return. They always do. And once you sit at their table, they remember your face.'",
     "weight": 2,
     "limited": true,
@@ -1089,6 +1117,55 @@
           "joy_worker_name": "Chestnut",
           "event_flags": {
             "unique_chestnut_relay_done": true
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "unique_snowdrop_lore_event",
+    "arc_id": "snowdrop_bond",
+    "arc_stage": 1,
+    "arc_kind": "character",
+    "nsfw": false,
+    "completion_timestamp_flag": "snowdrop_bond_stage_1_at",
+    "event_probability": 25,
+    "worker_progress": {
+      "min_level": 2
+    },
+    "description": "The temple's steward arrives with a sealed envelope and the careful manners of a man returning something he should never have held. Inside is Snowdrop's release — and a debt line she never signed, for three winters of glasshouse coal charged to the gardener who kept the panes intact. 'The house is closed,' he says. 'The account is not.' Snowdrop reads the figures twice. She does not argue. She simply asks what this house thinks such a sum is worth.",
+    "weight": 2,
+    "limited": true,
+    "max_occurrences": 1,
+    "cooldown_days": 14,
+    "worker_name": "Snowdrop",
+    "worker_selection": "none",
+    "background_image": "worker_private_talk",
+    "conditions": {
+      "start_when": "has_worker:Snowdrop"
+    },
+    "excluded_flags": {
+      "unique_snowdrop_bond_done": true
+    },
+    "choices": [
+      {
+        "option": "Pay the coal account in full and keep the release. (Potential: Money, Relationship)",
+        "message_success": "You pay, and the steward leaves with the envelope's twin. Snowdrop stands a long moment with her hands flat on the counter. 'Three winters,' she says at last, 'and that is the first time the garden has belonged to anyone who stayed.' ( -300 gold, +6 joy )",
+        "message_failure": "The steward questions the amount and the house spends the evening being audited by a man with a ruler. Nothing is resolved; Snowdrop waters the windowsill and says nothing at all. ( -150 gold )",
+        "effect": {
+          "success": {
+            "money": -300,
+            "joy": 6,
+            "joy_worker_name": "Snowdrop",
+            "event_flags": {
+              "unique_snowdrop_bond_done": true
+            }
+          },
+          "failure": {
+            "money": -150,
+            "event_flags": {
+              "unique_snowdrop_bond_done": true
+            }
           }
         }
       }

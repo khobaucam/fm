@@ -56,7 +56,10 @@ init python:
     CHARACTER_EVENT_POOL_CAP = 1
 
     def _event_filter_log(message, force=False):
-        if force or EVENT_FILTER_DEBUG or getattr(config, "developer", False):
+        # Explicit opt-in only. Gating on config.developer leaked thousands of
+        # trace lines into player logs (2026-12-29 session: "Checking event
+        # index ..." for every candidate); players must stay silent by default.
+        if force or EVENT_FILTER_DEBUG or getattr(store, "fm_verbose_event_filter_log", False):
             renpy.log(message)
 
     def _normalize_event_profession_id(pid):
@@ -888,13 +891,6 @@ init python:
 
                 # Check each event before adding
                 for index, event in enumerate(events_in_file):
-                    # --->>> ADD LOGGING HERE <<<---
-                    event_id_check = event.get("id", "MISSING_ID")
-                    event_desc_check = event.get("description", "MISSING_DESCRIPTION")
-                    _event_filter_log(
-                        f"  Checking event index {index} from {file}: id='{event_id_check}', desc_start='{str(event_desc_check)[:50]}...'"
-                    )
-                    # --->>> END LOGGING <<<---
 
                     # Original filtering logic
                     if not persistent.nsfw_enabled and content_object_is_restricted(event):

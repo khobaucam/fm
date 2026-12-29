@@ -1136,6 +1136,24 @@ init python:
             except Exception:
                 pass
 
+    def fm_journal_scroll_hint(st, at):
+        """'scroll down' text while content remains below the fold.
+
+        The arrow alone was easy to miss (Christmas-update complaint); the
+        words make the affordance obvious. Same poll cadence as the arrow.
+        """
+        adj = renpy.session.get("fm_journal_adj")
+        more = False
+        if adj is not None:
+            try:
+                more = (float(adj.range) - float(adj.value)) > 4
+            except Exception:
+                more = False
+        if more:
+            hint = Text("scroll down\u25bc", font="DejaVuSans.ttf", size=font_size(21), color="#7a4b2a", xalign=0.0)
+            return Fixed(hint, xsize=150, ysize=font_size(21) + 6), 0.1
+        return Fixed(xsize=150, ysize=1), 0.1
+
     def fm_journal_more_arrow(st, at):
         """Down arrow while content remains below the fold.
 
@@ -1701,6 +1719,14 @@ screen journal_panel():
             xoffset -45
             yalign 1.0
             yoffset 17
+
+        # Words next to the arrow: players asked for an explicit reminder
+        # that the Journal continues below (Christmas update).
+        add DynamicDisplayable(fm_journal_scroll_hint):
+            xalign 1.0
+            xoffset -205
+            yalign 1.0
+            yoffset 20
 
 
 # ===== SKIP TUTORIAL CONFIRMATION =====

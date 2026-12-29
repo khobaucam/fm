@@ -464,7 +464,8 @@ init python:
         worker_name = worker.get("name", "Unknown")
         _parse = getattr(store, "_parse_identity_string_list", None)
         _match = getattr(store, "_worker_matches_identity_filters", None)
-        renpy.log(f"Filtering interactions for worker: {worker_name}")
+        # No per-call logging: this runs on every worker-details render
+        # (6,066 lines / 38 days in the 2026-12-29 session log).
 
         for interaction in interactions:
             name_list = []
@@ -500,10 +501,7 @@ init python:
                 )
 
             if matched:
-                renpy.log(f"✓ Added specific interaction for {worker_name}: {interaction.get('name')}")
                 filtered.append(interaction)
-            else:
-                renpy.log(f"✗ Skipped specific interaction, not for {worker_name}: {interaction.get('name')} (names={name_list} folders={folder_list})")
 
         return filtered
 

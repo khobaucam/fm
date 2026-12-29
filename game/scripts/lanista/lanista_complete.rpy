@@ -930,15 +930,17 @@ init python:
         # label Exhibitionist but uses the unique Arena Exhibitionist catalog key
         # so it cannot override the generic worker trait of the same name.
         corr = int(getattr(store, "lanista_corruption", 0) or 0)
-        if corr < 20:
+        # Christmas-update thresholds (was 20/40/55/70/85): tiers arrive a
+        # little sooner. Tier ids, labels and traits are unchanged.
+        if corr < 15:
             return (0, "Unbroken", ["Unbroken"])
-        if corr < 40:
+        if corr < 25:
             return (1, "Curious", ["Curious"])
-        if corr < 55:
+        if corr < 35:
             return (2, "Open-Minded", ["Open-Minded"])
-        if corr < 70:
+        if corr < 45:
             return (3, "Uninhibited", ["Uninhibited"])
-        if corr < 85:
+        if corr < 55:
             return (4, "Exhibitionist", ["Arena Exhibitionist"])
         return (5, "Pin-Up Barbarian", ["Pin-Up Barbarian"])
 

@@ -577,5 +577,53 @@
         "description": "A dark-skinned traveller from the south, generous of figure and unhurried in everything she does. Margarita worked out long ago exactly what she is worth, and she prices herself accordingly.",
         "gender": "female",
         "comfort_desired": 4
+    },
+    {
+        "name": "Snowdrop",
+        "folder": "snowdrop",
+        "cost": 1200,
+        "nsfw": true,
+        "unique": true,
+        "encounter_only": false,
+        "monster": false,
+        "procedural": false,
+        "skills": {
+            "Sex": 34,
+            "Anal": 22,
+            "BDSM": 20,
+            "Hand": 38,
+            "Oral": 36,
+            "Homo": 18,
+            "Special": 30,
+            "Group": 26,
+            "Extreme": 12,
+            "Striptease": 40,
+            "Combat": 24,
+            "Clever": 48,
+            "Charm": 52,
+            "Service": 54,
+            "Agility": 50,
+            "Craft": 44,
+            "Specialty 4": 36,
+            "Specialty 5": 34,
+            "Specialty 6": 38,
+            "Specialty 7": 33,
+            "Specialty 8": 35,
+            "Specialty 9": 37,
+            "Specialty 10": 34,
+            "Specialty 11": 36,
+            "Specialty 12": 39
+        },
+        "names_list": "western_female",
+        "traits": [
+            "Human",
+            "Delicate",
+            "Meek",
+            "Wise",
+            "Large Breasts"
+        ],
+        "description": "A gardener's daughter who kept the temple's winter garden through three cold years, Snowdrop came down to the city when the temple let its grounds go. Soft-spoken, unhurried, and far less fragile than she looks, she prices her company carefully and never apologises for it.",
+        "gender": "female",
+        "comfort_desired": 3
     }
 ]

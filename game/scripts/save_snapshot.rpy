@@ -25,6 +25,11 @@ init -2 python:
         # reset to [] so dead workers came back as recruits. Captured and, for
         # older snapshots, recovered from the native save like the fields above.
         "dead_worker_names": [],
+        # Personal Time cadence (game/scripts/core/personal_time.rpy): losing
+        # these on load would re-deal the 3-4 day interval every load.
+        "fm_personal_time_last_day": 0,
+        "fm_personal_time_interval": 3,
+        "fm_personal_time_last_worker": None,
     }
 
     def _snapshot_progress_value_valid(field, value):
@@ -2936,6 +2941,36 @@ init -2 python:
         except Exception as restore_error:
             renpy.log(f"SNAPSHOT: ERROR - Could not restore snapshot after native save failure for {slot_name}: {restore_error}")
             return False
+
+    def fm_daily_autosave():
+        """Write one of two rotating recovery slots (page 7, slots 1-2).
+
+        Called immediately before a day runs (label next_day), so a crash
+        mid-day can be recovered from the previous evening's state. Uses the
+        normal SnapshotFileSave path (native save + JSON sidecar pair) with
+        the file page temporarily switched to 7, then restored — the player
+        never sees page 7 unless they open the load screen and jump there via
+        the Daily Autosave button. Failures are logged, never raised: an
+        autosave problem must not block the day transition.
+        """
+        try:
+            if not save_is_allowed():
+                return False
+        except Exception:
+            return False
+        slot = 2 if int(getattr(store, "fm_autosave_next_slot", 1) or 1) == 1 else 1
+        page_before = getattr(persistent, "_file_page", "1")
+        try:
+            persistent._file_page = "7"
+            SnapshotFileSave(slot, confirm=False)()
+        except Exception as e:
+            renpy.log(f"AUTOSAVE: daily recovery save failed (slot {slot}): {e}")
+            return False
+        finally:
+            persistent._file_page = page_before
+        store.fm_autosave_next_slot = 1 if slot == 2 else 2
+        renpy.log(f"AUTOSAVE: daily recovery slot {slot} written (page 7).")
+        return True
 
     class SnapshotFileSave(renpy.store.Action):
         """Save snapshot first; only save if snapshot succeeds."""

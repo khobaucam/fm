@@ -696,11 +696,11 @@ screen batch_building_picker(worker_pool=None):
                 vbox:
                     spacing 8
                     xfill True
-                    for building_name in sorted(getattr(store, "owned_buildings", []) or []):
+                    for building_name in sorted(batch_picker_buildings()):
                         $ _batch_bdata = available_buildings.get(building_name, {})
                         $ _batch_bt = next((entry for entry in building_types_json.get("building_types", []) if entry.get("id") == _batch_bdata.get("type")), None)
-                        if _batch_bdata and is_standard_managed_building(building_name, _batch_bdata) and building_type_is_visible(_batch_bt):
-                            $ _batch_label = building_type_display_name(_batch_bt, building_name) + ": " + store.custom_names.get(building_name, building_name.replace("_", " "))
+                        if _batch_bdata and building_type_is_visible(_batch_bt):
+                            $ _batch_label = building_type_display_name(_batch_bt, building_name) + ": " + store.custom_names.get(building_name, building_name.replace("_", " ")) + " [%d workers]" % batch_building_headcount(building_name)
                             textbutton "[_batch_label]":
                                 xfill True
                                 text_size font_size(25)
@@ -749,9 +749,11 @@ screen batch_job_picker(building_name, worker_pool=None):
                         text_size font_size(25)
                         action [Function(batch_apply_job, building_name, "rest"), Hide("batch_job_picker"), Show("batch_worker_manager", worker_pool=worker_pool)]
                     for profession in _batch_jobs:
-                        textbutton "[profession.get('name', profession.get('id', 'Job'))]":
+                        $ _batch_seat_suffix, _batch_has_seat = batch_job_seat_preview(building_name, profession)
+                        textbutton "[profession.get('name', profession.get('id', 'Job'))!q][_batch_seat_suffix]":
                             xfill True
                             text_size font_size(25)
+                            sensitive _batch_has_seat
                             action [Function(batch_apply_job, building_name, profession.get("id")), Hide("batch_job_picker"), Show("batch_worker_manager", worker_pool=worker_pool)]
 
         # Return button inset onto the parchment, top-right (same as worker_history_popup)

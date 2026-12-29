@@ -52,6 +52,20 @@ define config.has_sound = True
 define config.has_music = True
 define config.has_voice = True
 
+## Safe Mode (Fantasy_Manager_Safe_Mode.cmd sets FM_SAFE_MODE=1): for players
+## whose machine crashes on sound/video. Disabling sound/music at define time
+## mirrors Ren'Py's own no-sound builds; the store flag additionally stops
+## video backgrounds from starting (Movie displays check fm_safe_mode).
+init python:
+    import os as _fm_os
+    store.fm_safe_mode = _fm_os.environ.get("FM_SAFE_MODE", "").strip() in ("1", "true", "True")
+    if store.fm_safe_mode:
+        config.has_sound = False
+        config.has_music = False
+        config.has_voice = False
+        renpy.log("SAFE MODE: sound/music/voice disabled by FM_SAFE_MODE (video backgrounds will use stills).")
+
+
 
 ## To allow the user to play a test sound on the sound or voice channel,
 ## uncomment a line below and use it to set a sample sound to play.

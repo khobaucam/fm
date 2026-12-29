@@ -1256,6 +1256,88 @@
           "joy": 0,
           "relationship_bonus": 0
         }
+      },
+      {
+        "option": "Politely decline — but leave the door open.",
+        "message": "‘Steady work, then? Or better?’ [event_worker] asks, not offended. ‘Suit yourself. The road brings me past this door often enough — ask again when you can answer properly.’ She tips her hoops to you and goes, unhurried.",
+        "effect": {
+          "recruit_worker": false,
+          "reputation": 0,
+          "success_chance": 0,
+          "joy": 0,
+          "cost_modifier": 0,
+          "relationship_bonus": 0
+        },
+        "outcome_override": "default"
+      }
+    ]
+  },
+  {
+    "id": "event_recruit_snowdrop",
+    "description": "A young woman stands just inside the door holding a small potted bulb in wrapped cloth, as if she's deciding whether this is the right house for it to overwinter in. Her hands are clean and her coat smells of frost and green earth. She kept a temple garden through three winters; the temple has let the grounds go, and she has come looking for warmer work.",
+    "dialogue": "\"My name is [event_worker]. I tend things. Gardens, mostly — but a house is not so different.\\n\\nI can keep a room warm, a table set, and a guest comfortable. I don't ask for much. Steady work, a roof that holds heat, and terms said plainly.\"",
+    "weight": 1,
+    "unlimited": true,
+    "max_occurrences": 1,
+    "random_worker": false,
+    "worker_name": "Snowdrop",
+    "always_available": true,
+    "background_image": "event_bg",
+    "success_image": "generic_success",
+    "failure_image": "generic_failure",
+    "choices": [
+      {
+        "option": "Offer her a position for [COST] per day. (Potential: Reputation)",
+        "message": "You name [COST] per day. [event_worker] nods as if you'd confirmed the weather. 'That winters well,' she says, and sets the potted bulb on your sill where the light lands first. By evening the house smells faintly of green tea, and the guests have stopped raising their voices without knowing why (+5 Reputation).",
+        "effect": {
+          "recruit_worker": true,
+          "reputation": 5,
+          "success_chance": 0,
+          "joy": 0,
+          "cost_modifier": 0,
+          "relationship_bonus": 0
+        }
+      },
+      {
+        "option": "Offer better terms than she asked for. (Potential: Reputation, Relationship)",
+        "message": "You offer more than she asked: [actual_cost] per day. [event_worker] looks surprised, then steadies. 'No one has ever begun by offering more,' she says. 'Then I'll begin by staying.' She is still here at closing, watering things that were not hers to water (+8 Reputation, +12 Relationship).",
+        "effect": {
+          "recruit_worker": true,
+          "reputation": 8,
+          "relationship_bonus": 12,
+          "success_chance": 0,
+          "joy": 0,
+          "cost_modifier": 1.15
+        }
+      },
+      {
+        "option": "Negotiate a trial period with performance-based pay. (Potential: Discount, Trial Worker)",
+        "message": "You propose a month's trial. [event_worker] considers it the way gardeners consider frost dates. 'Fair,' she says. 'A month tells the truth better than a bargain.' She agrees to a reduced daily cost ([actual_cost]) for the first month and gains the 'Trial Worker' trait for 30 days.",
+        "effect": {
+          "recruit_worker": true,
+          "cost_modifier": 0.7,
+          "add_trait": {
+            "name": "Trial Worker",
+            "duration": 30,
+            "target": "recruited_worker"
+          },
+          "success_chance": 0,
+          "joy": 0,
+          "relationship_bonus": 0
+        }
+      },
+      {
+        "option": "Politely decline — but leave the door open.",
+        "message": "‘Then you'll have peace from me today,’ [event_worker] says, wrapping the bulb again. ‘The plant and I will go on being patient. If the house changes its mind, we winter better than most.’ She leaves quietly, the way snow arrives.",
+        "effect": {
+          "recruit_worker": false,
+          "reputation": 0,
+          "success_chance": 0,
+          "joy": 0,
+          "cost_modifier": 0,
+          "relationship_bonus": 0
+        },
+        "outcome_override": "default"
       }
     ]
   }

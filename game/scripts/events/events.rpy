@@ -228,7 +228,7 @@ init python:
         try:
             renpy.scene()
             renpy.show("random_event_black", what=Solid("#000000"), zorder=-1)
-            if media and isinstance(media, str) and media.lower().endswith((".webm", ".mp4")):
+            if media and isinstance(media, str) and media.lower().endswith((".webm", ".mp4")) and not getattr(store, "fm_safe_mode", False):
                 what = Movie(play=media, size=(1920, 1080), loop=True)
             elif media:
                 what = Transform(Image(media), xalign=0.5, yalign=0.5, fit="contain", xysize=(1920, 1080))
@@ -358,7 +358,7 @@ label _random_event_show_bg(media):
     # Same idea as interaction image layers in screens.rpy (fit "contain" + 1920×1080 stage):
     # avoids cropping/"zoom" when art is not exactly the game's aspect ratio.
     scene black
-    if media and isinstance(media, str) and media.lower().endswith((".webm", ".mp4")):
+    if media and isinstance(media, str) and media.lower().endswith((".webm", ".mp4")) and not getattr(store, "fm_safe_mode", False):
         show expression Movie(play=media, size=(1920, 1080), loop=True) zorder 0 as random_event_bg:
             xalign 0.5
             yalign 0.5
