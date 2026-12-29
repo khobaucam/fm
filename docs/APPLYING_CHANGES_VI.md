@@ -12,6 +12,7 @@ Christmas) trên nền game mã nguồn mở **Fantasy Manager** của Horologis
 | `patches/fantasy-manager-christmas-fixes.patch` | Toàn bộ thay đổi dưới dạng patch (30 file: code `.rpy`, dữ liệu JSON, test, launcher Safe Mode, tài liệu). Tạo trên nền upstream `3421a17f44432a6c4337a65cf28814e0d6374643` (06/10/2026). |
 | `apply_to_latest.sh` | Script Linux/macOS: tải upstream mới nhất → áp patch → (tùy chọn) chạy test. |
 | `apply_to_latest.ps1` | Script Windows/PowerShell tương đương. |
+| `apply_to_installed_game.ps1` + `APPLY_CHRISTMAS_FIXES.cmd` | Áp thẳng vào bản game đã cài trên Windows (kèm sao lưu + hoàn nguyên). |
 | `regenerate_patch.sh` | Dành cho maintainer: tạo lại patch sau khi upstream ra bản mới và đã chuyển các thay đổi sang nền mới. |
 
 Chi tiết nội dung bản vá xem [CHRISTMAS_FIXES_2026-12-29.md](CHRISTMAS_FIXES_2026-12-29.md).
@@ -41,6 +42,25 @@ Script sẽ:
 4. Chuẩn hóa xuống dòng CRLF cho `Fantasy_Manager_Safe_Mode.cmd`.
 5. Với `--test`/`-Test`: chạy `tests/test_christmas_update_contracts.py`
    (cần `pytest`, ví dụ `pip install pytest` trong venv).
+
+## Cách 3 — Áp trực tiếp vào bản đã cài trên Windows (itch.io)
+
+Dành cho người đã cài sẵn `Fantasy_Manager-0.9.6.2-pc` mà không muốn build lại game:
+
+1. Double-click **`APPLY_CHRISTMAS_FIXES.cmd`** trong thư mục repo này
+   (hoặc chạy tay: `powershell -ExecutionPolicy Bypass -File .\apply_to_installed_game.ps1`).
+2. Script tự tìm thư mục game đã cài (chưa thấy thì hỏi đường dẫn), tự lấy cây đã
+   áp patch (thư mục `fantasy-manager-latest` nếu có, không thì tự clone upstream +
+   áp patch), **sao lưu toàn bộ file gốc** vào
+   `<GameDir>\_christmas_fixes_backup\<ngày-giờ>\`, chép đè 26 file thuộc game
+   (18 `.rpy` + 7 JSON + `Fantasy_Manager_Safe_Mode.cmd` cạnh exe), xóa `.rpyc` cũ
+   tương ứng và `game\cache` để Ren'Py biên dịch lại.
+3. Mở game bình thường. Hoàn nguyên bất cứ lúc nào bằng
+   **`RESTORE_ORIGINAL_GAME.cmd`** (khôi phục từ backup đã lưu, xóa file mới).
+
+Hướng dẫn ngắn gọn cho người dùng cuối: `HUONG_DAN_AP_VAO_GAME_DA_CAI.txt` ở gốc repo.
+Lưu ý: cách này cần bản cài còn giữ file `.rpy` (mặc định của bản itch); nếu bản build
+chỉ có `.rpyc`, script dừng lại và báo rõ — khi đó phải build từ source bằng Ren'Py SDK.
 
 ## Sau khi áp xong — chơi thế nào
 

@@ -38,3 +38,7 @@ Chạy một lệnh để tải upstream mới nhất và áp patch:
 
 Hướng dẫn đầy đủ (áp thủ công, cách chuyển nền khi upstream ra bản mới, xử lý xung đột):
 [docs/APPLYING_CHANGES_VI.md](docs/APPLYING_CHANGES_VI.md)
+
+**Đã cài game trên Windows (itch.io)?** Double-click `APPLY_CHRISTMAS_FIXES.cmd`
+để áp thẳng vào bản cài (tự sao lưu để hoàn nguyên bằng `RESTORE_ORIGINAL_GAME.cmd`).
+Hướng dẫn ngắn: [HUONG_DAN_AP_VAO_GAME_DA_CAI.txt](HUONG_DAN_AP_VAO_GAME_DA_CAI.txt)

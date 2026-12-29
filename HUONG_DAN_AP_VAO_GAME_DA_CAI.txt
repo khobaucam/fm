@@ -1,0 +1,119 @@
+﻿ÁP BẢN VÁ CHRISTMAS VÀO GAME ĐÃ CÀI (WINDOWS)
+==============================================
+
+Dành cho bạn đã cài sẵn Fantasy_Manager-0.9.6.2-pc (bản itch.io).
+Cách này chép trực tiếp các file đã sửa đè lên bản cài — không cần build lại game.
+
+LƯU Ý TRƯỚC: nên có sẵn git trên máy (https://git-scm.com) và mạng Internet ở lần chạy đầu
+(script tải mã nguồn mới nhất từ GitHub và tự áp bản vá). Nếu đã có thư mục
+"fantasy-manager-latest" (đã áp patch) cạnh file script thì không cần mạng/git.
+
+----------------------------------------------------------------------
+CÁCH LÀM (3 bước)
+----------------------------------------------------------------------
+
+Bước 1 — Lấy repo này về máy
+  Tải ZIP repo khobaucam/fm từ GitHub rồi giải nén, hoặc:
+      git clone https://github.com/khobaucam/fm.git
+
+Bước 2 — Double-click file:
+      APPLY_CHRISTMAS_FIXES.cmd
+  (nằm trong thư mục repo vừa tải)
+
+  Script sẽ tự tìm thư mục game đã cài (có file FantasyManager.exe) ở Desktop,
+  Downloads, Documents, C:\Games... Không tìm thấy thì nó sẽ hỏi bạn đường dẫn —
+  hãy mở thư mục game, bấm vào thanh địa chỉ của File Explorer, chép đường dẫn
+  rồi dán vào và nhấn Enter. Ví dụ:
+      C:\Games\Fantasy_Manager-0.9.6.2-pc
+  Nếu máy có nhiều thư mục game, script liệt kê ra để bạn chọn bằng số.
+
+Bước 3 — Mở game chơi bình thường.
+  Lần mở đầu game sẽ biên dịch lại mã nguồn (hơi lâu hơn vài giây là bình thường).
+
+Script tự động làm các việc sau:
+  * Sao lưu TOÀN BỘ file gốc sắp bị ghi đè vào thư mục
+        <Thư mục game>\_christmas_fixes_backup\<ngày-giờ>\
+    (đừng xóa thư mục này nếu còn muốn quay lại bản gốc).
+  * Chép đè 26 file thuộc game (các file .rpy đã sửa + dữ liệu JSON mới),
+    xóa file .rpyc cũ tương ứng để Ren'Py dùng bản mới.
+  * Xóa thư mục cache biên dịch cũ (game tự sinh lại).
+  * Đặt file Fantasy_Manager_Safe_Mode.cmd ở thư mục gốc của game (cạnh .exe)
+    để bạn dùng Safe Mode khi cần (xem dưới).
+
+----------------------------------------------------------------------
+KIỂM TRA NHANH (5 điểm, khoảng 2 phút trong game)
+----------------------------------------------------------------------
+
+1. Mở màn hình tuyển dụng worker mới, nhấn ESC:
+   -> thoát ra êm, KHÔNG crash. (Đây là lỗi crash trong bản gốc.)
+2. Ở màn hình gán việc (Assign Role), di chuột lên job.
+   -> Thấy dòng "Estimated Success: ~xx%".
+3. Mở Adjust Comfort của một worker.
+   -> Nút  -  bên trái và nút  +  bên phải, to và dễ bấm.
+4. Chơi qua đêm, xem Daily Report:
+   -> Sau vài ngày sẽ xuất hiện màn "PERSONAL TIME" với một worker.
+5. Mở màn hình Load:
+   -> Có nút "Daily Autosave" (bấm vào sẽ tới trang 7 — nơi chứa 2 slot
+      tự động lưu trước mỗi ngày).
+
+Các tính năng mới khác (batch assign cả cho Academy/Arena kèm preview ghế,
+training Sex/Special cặp FF/MM, Lanista đổi ngưỡng nhanh hơn, Safe Mode...)
+đều nằm trong các file đã chép. Chi tiết đầy đủ: docs\CHRISTMAS_FIXES_2026-12-29.md
+
+----------------------------------------------------------------------
+SAFE MODE (khi game crash vì âm thanh/video)
+----------------------------------------------------------------------
+
+Double-click file  Fantasy_Manager_Safe_Mode.cmd  trong thư mục game
+(cạnh FantasyManager.exe). Game sẽ mở với âm thanh tắt và video nền
+được thay bằng ảnh tĩnh. Muốn chơi thường thì mở bằng icon FantasyManager.exe như cũ.
+
+----------------------------------------------------------------------
+QUAY LẠI BẢN GỐC (HOÀN NGUYÊN) BẤT CỨ LÚC NÀO
+----------------------------------------------------------------------
+
+Double-click  RESTORE_ORIGINAL_GAME.cmd  trong thư mục repo.
+Script khôi phục đúng các file gốc từ thư mục backup đã lưu, xóa các file mới
+(kể cả Safe Mode .cmd nếu trước đó chưa có) và cache. Chơi tiếp bình thường.
+
+----------------------------------------------------------------------
+LÀM TAY NẾU KHÔNG DÙNG ĐƯỢC SCRIPT (không khuyến khích, nhưng làm được)
+----------------------------------------------------------------------
+
+1. Chạy apply_to_latest.ps1 trong repo để tạo thư mục "fantasy-manager-latest" đã áp patch.
+2. Mở thư mục đó, chép các thư mục/file sau đè vào thư mục game đã cài
+   (theo đúng cấu trúc bên dưới), ghi đè khi được hỏi:
+     game\scripts\config.rpy
+     game\scripts\script.rpy
+     game\scripts\main_flow.rpy
+     game\scripts\save_snapshot.rpy
+     game\scripts\core\*.rpy        (gameplay_improvements, gameplay_improvements_ui,
+                                      options, personal_time, screens, tutorial_system)
+     game\scripts\events\*.rpy      (event_visuals, events, events_logic,
+                                      recruitment_flow, recruitment_functions)
+     game\scripts\lanista\lanista_complete.rpy
+     game\scripts\workers\worker_interactions.rpy
+     game\scripts\yvara\yvara_complete.rpy
+     game\data\events\events_character_arcs_sfw.json
+     game\data\events\events_special.json
+     game\data\events\recruit\event_recruit_unique_workers.json
+     game\data\interactions\interactions_training.json
+     game\data\personal_time_scenes.json   (file mới)
+     game\data\workers\workers_sfw_unique.json
+     game\data\workers\workers_nsfw_unique.json
+     Fantasy_Manager_Safe_Mode.cmd  -> chép vào thư mục gốc của game (cạnh .exe)
+3. Xóa các file .rpyc cùng tên với các .rpy vừa chép (nằm ngay cạnh .rpy),
+   và xóa thư mục  game\cache  nếu có.
+4. Mở game. Ren'Py sẽ tự biên dịch lại.
+
+Khuyến khích dùng script để tự động sao lưu trước khi ghi đè — lỡ có sự cố còn quay lại được.
+
+----------------------------------------------------------------------
+LƯU Ý
+----------------------------------------------------------------------
+* Save cũ chơi tiếp bình thường (bản vá tương thích ngược; worker Snowdrop và
+  các nội dung mới tự xuất hiện trong game mới/recruitment như các unique khác).
+* Art của Snowdrop/ảnh training FF-MM nếu bản cài chưa có sẵn sẽ hiện ảnh dự phòng
+  cho tới khi tác giả bổ sung hình vào bản build sau.
+* Nếu script báo bản cài "chỉ có .rpyc, không có .rpy": bản build đó đã đóng gói
+  dạng chỉ-biên-dịch; cần build lại từ source bằng Ren'Py SDK rồi mới áp cách này được.
