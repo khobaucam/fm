@@ -23,6 +23,23 @@ $BaseSha = "3421a17f44432a6c4337a65cf28814e0d6374643"  # base của patch hiện
 
 function Say($msg) { Write-Host $msg }
 function Die($msg) { Write-Host "LỖI: $msg" -ForegroundColor Red; exit 1 }
+# Chay git ma KHONG de stderr cua git bi $ErrorActionPreference="Stop" bien thanh
+# loi chet (PS 5.1 coi bat ky output stderr nao cua lenh native la NativeCommandError,
+# ke ca canh bao vo hai nhu "trailing whitespace" cua git apply). Ham tra ma thoat
+# va in moi dong output cua git ra console (transcript se ghi lai neu co).
+function Invoke-Git {
+    param([string[]]$GitArgs, [string]$What)
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $output = & git @GitArgs 2>&1
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prevEap
+    }
+    foreach ($line in $output) { if ($line) { Say "git ($What): $line" } }
+    return $code
+}
 
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
     Die "Chưa cài git. Cài tại https://git-scm.com rồi chạy lại."
@@ -40,11 +57,13 @@ if (Test-Path $Dest) {
 }
 
 Say "== Tải bản upstream mới nhất từ $UpstreamUrl =="
-git clone --quiet $UpstreamUrl $Dest
-if ($LASTEXITCODE -ne 0) { Die "Clone thất bại (mạng?). Kiểm tra kết nối rồi chạy lại." }
+$cloneCode = Invoke-Git @("clone", "--quiet", $UpstreamUrl, $Dest) "clone upstream"
+if ($cloneCode -ne 0) { Die "Clone thất bại (mạng?). Kiểm tra kết nối rồi chạy lại." }
 Set-Location $Dest
 
+$prevEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
 $HeadSha = (git rev-parse HEAD).Trim()
+$ErrorActionPreference = $prevEap
 Say "Upstream mới nhất: $HeadSha"
 if ($HeadSha -ne $BaseSha) {
     Say "LƯU Ý: upstream đã có commit mới hơn base của patch ($BaseSha)."
@@ -52,18 +71,19 @@ if ($HeadSha -ne $BaseSha) {
 }
 
 function Reset-Tree {
-    git checkout -- . 2>$null | Out-Null
-    git clean -fd 2>$null | Out-Null
+    [void](Invoke-Git @("checkout", "--", ".") "reset cay")
+    [void](Invoke-Git @("clean", "-fd") "don file la sau khi reset")
 }
 
 $Applied = ""
-git apply --3way $Patch 2>$null
-if ($LASTEXITCODE -eq 0) {
+$prevEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+$applyCode = Invoke-Git @("apply", "--3way", "--whitespace=nowarn", $Patch) "apply patch theo kieu 3way"
+if ($applyCode -eq 0) {
     $Applied = "git apply --3way"
 } else {
     Reset-Tree
-    git apply $Patch 2>$null
-    if ($LASTEXITCODE -eq 0) {
+    $applyCode = Invoke-Git @("apply", "--whitespace=nowarn", $Patch) "apply patch truc tiep"
+    if ($applyCode -eq 0) {
         $Applied = "git apply"
     } else {
         Reset-Tree
@@ -73,6 +93,7 @@ if ($LASTEXITCODE -eq 0) {
         }
     }
 }
+$ErrorActionPreference = $prevEap
 
 if (-not $Applied) {
     Say ""
@@ -91,7 +112,9 @@ if (Test-Path $CmdFile) {
     [System.IO.File]::WriteAllBytes($CmdFile, [System.Text.Encoding]::UTF8.GetBytes($text))
 }
 
+$prevEap = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
 $Changed = (git status --porcelain | Measure-Object -Line).Lines
+$ErrorActionPreference = $prevEap
 Say "Số file thay đổi/thêm mới so với upstream gốc: $Changed"
 
 if ($Test) {

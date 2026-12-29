@@ -66,6 +66,24 @@ function Say($msg) { Write-Host $msg }
 function Stop-Log {
     try { Stop-Transcript | Out-Null } catch { }
 }
+# Chay git ma KHONG de stderr cua git bi $ErrorActionPreference="Stop" bien thanh
+# loi chet (PS 5.1 coi bat ky output stderr nao cua lenh native la NativeCommandError,
+# ke ca canh bao vo hai nhu "trailing whitespace" cua git apply). Ham tra ma thoat
+# va in moi dong output cua git ra console (transcript se ghi lai neu co).
+function Invoke-Git {
+    param([string[]]$GitArgs, [string]$What)
+    $prevEap = $ErrorActionPreference
+    $ErrorActionPreference = 'Continue'
+    try {
+        $output = & git @GitArgs 2>&1
+        $code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $prevEap
+    }
+    foreach ($line in $output) { if ($line) { Say "git ($What): $line" } }
+    return $code
+}
+
 function Die($msg) {
     Write-Host ""; Write-Host "LOI: $msg" -ForegroundColor Red
     try { "LOI: $msg" | Out-File -Append -FilePath $LogFile -Encoding UTF8 } catch { }
@@ -155,14 +173,14 @@ function Resolve-PatchedDir {
     $target = Join-Path $env:TEMP "fm-christmas-patched-latest"
     if (Test-Path $target) { Remove-Item $target -Recurse -Force }
     Say "Dang tai upstream moi nhat va ap ban va (co the mat vai phut)..."
-    git clone --quiet "https://github.com/Horologist1/fantasy-manager.git" $target
-    if ($LASTEXITCODE -ne 0) { Die "Clone upstream that bai. Kiem tra mang (git + github.com) roi chay lai." }
+    $cloneCode = Invoke-Git @("clone", "--quiet", "https://github.com/Horologist1/fantasy-manager.git", $target) "clone upstream"
+    if ($cloneCode -ne 0) { Die "Clone upstream that bai. Kiem tra mang (git + github.com) roi chay lai." }
     Push-Location $target
-    git apply --3way $patchFile 2>$null
-    if ($LASTEXITCODE -ne 0) {
-        git checkout -- . 2>$null | Out-Null
-        git apply $patchFile 2>$null
-        if ($LASTEXITCODE -ne 0) {
+    $applyCode = Invoke-Git @("apply", "--3way", "--whitespace=nowarn", $patchFile) "apply patch theo kieu 3way"
+    if ($applyCode -ne 0) {
+        [void](Invoke-Git @("checkout", "--", ".") "reset cay sau khi 3way that bai")
+        $applyCode = Invoke-Git @("apply", "--whitespace=nowarn", $patchFile) "apply patch truc tiep"
+        if ($applyCode -ne 0) {
             Pop-Location
             Die "Ap patch len upstream moi nhat bi xung dot. Xem docs\APPLYING_CHANGES_VI.md muc 'Khi upstream ra ban moi hon'."
         }
