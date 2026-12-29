@@ -3900,7 +3900,7 @@ screen job_selection(worker):
                                     text_hover_color gui.journal_hover_color
                                     sensitive True
                                     action [
-                                        Function(add_worker_to_building, worker, b_name),
+                                        Function(_fm_void_call, add_worker_to_building, worker, b_name),
                                         Hide("job_selection"),
                                         Show("job_selection", worker=worker)
                                     ]
@@ -3929,7 +3929,7 @@ screen job_selection(worker):
                                 sensitive True
                                 action [
                                     # CRITICAL: Use function to set job, ensuring we modify the real dict
-                                    Function(set_worker_job, worker, building_name, "unassigned"),
+                                    Function(_fm_void_call, set_worker_job, worker, building_name, "unassigned"),
                                     # Clear autorest state when manually unassigning
                                     Function(clear_worker_autorest_state, worker),
                                     Hide("job_selection")
@@ -4065,9 +4065,9 @@ screen job_selection(worker):
                                             unhovered SetScreenVariable("_job_tt_text", "")
                                             action [
                                                 # Add worker to building with dedup protection
-                                                Function(add_worker_to_building, worker, building_name),
+                                                Function(_fm_void_call, add_worker_to_building, worker, building_name),
                                                 # CRITICAL: Use function to set job, ensuring we modify the real dict
-                                                Function(set_worker_job, worker, building_name, profession["id"]),
+                                                Function(_fm_void_call, set_worker_job, worker, building_name, profession["id"]),
                                                 # Clear autorest state when manually changing profession
                                                 Function(clear_worker_autorest_state, worker),
                                                 # Auto-equip best items for new profession if worker has auto_equip on
@@ -6501,7 +6501,7 @@ screen building_selection(worker, return_to_workers=True):
                                 action [
                                     Function(remove_worker_from_building, worker),
                                     # Add worker to building with dedup protection
-                                    Function(add_worker_to_building, worker, building_name),
+                                    Function(_fm_void_call, add_worker_to_building, worker, building_name),
                                     Hide("building_selection"),
                                     If(return_to_workers, Show("workers"), NullAction())
                                 ]

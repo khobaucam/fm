@@ -218,6 +218,7 @@ label start_recruitment_system:
     else:
         call recruitment_event_simple(selected_event, selected_worker) from _call_recruitment_event_simple
     # Clear recruitment context, consume the day's attempt, and return to tavern
+    $ remove_unhired_candidate_from_buildings()
     $ store.can_recruit_today = False
     $ store.in_recruitment = False
     jump tavern_screen
@@ -254,6 +255,7 @@ label resume_content_filtered_recruitment:
     else:
         call recruitment_event_simple(_resume_event, _resume_worker) from _call_resumed_recruitment_event_simple
     $ store.can_recruit_today = False
+    $ remove_unhired_candidate_from_buildings()
     $ clear_restricted_recruitment_context("resume_complete")
     jump tavern_screen
 

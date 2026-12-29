@@ -3938,6 +3938,21 @@ init python:
             pass
         return True
 
+    def _fm_void_call(fn, *args, **kwargs):
+        """Call fn(*args, **kwargs) and discard its result (return None).
+
+        Ren'Py ends the current interaction with any non-None value a
+        Function action returns. The assignment helpers
+        (add_worker_to_building / set_worker_job) return True/False, so
+        assigning a role from Examine Worker during recruitment handed
+        True to the `call screen` in recruitment_flow, which read it as
+        "cancel recruitment": the day's recruit quota was consumed and
+        the player was dumped back at the tavern. Wrap those calls in
+        screens that can be shown over a `call screen`.
+        """
+        fn(*args, **kwargs)
+        return None
+
     def clear_worker_autorest_state(worker):
         """Clear a stale reservation after leaving Rest or changing assignment."""
         if not worker or not hasattr(worker, "get"):

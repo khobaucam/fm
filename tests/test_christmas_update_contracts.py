@@ -203,5 +203,90 @@ class ComfortAndJobCardTests(unittest.TestCase):
         self.assertLess(block.index('textbutton "-"'), block.index('textbutton "+"'))
 
 
+class RecruitmentExamineAssignmentTests(unittest.TestCase):
+    """Assigning a role from Examine Worker must not end recruitment.
+
+    Ren'Py ends the current interaction when a Function action returns a
+    non-None value. add_worker_to_building/set_worker_job return
+    True/False, so mid-recruitment assignment handed True to the
+    `call screen` running recruitment_choice_loop; the flow read that as
+    a dismissal, consumed the day's recruit quota and jumped to the
+    tavern. The screen call sites now discard the result via
+    _fm_void_call, and an unhired candidate pre-assigned to a building is
+    scrubbed when recruitment ends without a hire.
+    """
+
+    def test_void_call_discards_function_result(self):
+        source = read("game/scripts/script.rpy")
+        namespace = {}
+        fn = extract_function(source, "_fm_void_call", namespace)
+        calls = []
+
+        def fake(*args, **kwargs):
+            calls.append((args, kwargs))
+            return True
+
+        self.assertIsNone(fn(fake, "worker", "Building 1", job="dealer"))
+        self.assertEqual(calls, [(("worker", "Building 1"), {"job": "dealer"})])
+        self.assertIsNone(fn(fake))
+        with self.assertRaises(ZeroDivisionError):
+            fn(lambda: 1 / 0)
+
+    def test_assignment_sites_wrap_result_returning_helpers(self):
+        source = read("game/scripts/core/screens.rpy")
+        self.assertNotRegex(
+            source, r"Function\((?:add_worker_to_building|set_worker_job),"
+        )
+        self.assertEqual(source.count("Function(_fm_void_call, add_worker_to_building,"), 3)
+        self.assertEqual(source.count("Function(_fm_void_call, set_worker_job,"), 2)
+
+    def test_unhired_candidate_scrubbed_from_buildings(self):
+        source = read("game/scripts/events/recruitment_functions.rpy")
+        candidate = {"name": "Cand"}
+        other = {"name": "Other"}
+        building = {
+            "assigned_servants": [candidate, other],
+            "servant_jobs": {"Cand": "dealer", "Other": "rest"},
+        }
+        store = SimpleNamespace(
+            current_recruitment_worker=candidate,
+            workers=[],
+            available_buildings={"Building 1": building},
+        )
+        namespace = {"store": store}
+        extract_function(source, "_recruitment_worker_already_hired", namespace)
+        fn = extract_function(source, "remove_unhired_candidate_from_buildings", namespace)
+        fn()
+        self.assertEqual(building["assigned_servants"], [other])
+        self.assertEqual(building["servant_jobs"], {"Other": "rest"})
+
+    def test_hired_worker_is_never_scrubbed(self):
+        source = read("game/scripts/events/recruitment_functions.rpy")
+        roster_worker = {"name": "Cand"}
+        building = {
+            "assigned_servants": [roster_worker],
+            "servant_jobs": {"Cand": "dealer"},
+        }
+        store = SimpleNamespace(
+            current_recruitment_worker=roster_worker,
+            workers=[roster_worker],
+            available_buildings={"Building 1": building},
+        )
+        namespace = {"store": store}
+        extract_function(source, "_recruitment_worker_already_hired", namespace)
+        fn = extract_function(source, "remove_unhired_candidate_from_buildings", namespace)
+        fn()
+        self.assertEqual(building["assigned_servants"], [roster_worker])
+        self.assertEqual(building["servant_jobs"], {"Cand": "dealer"})
+
+    def test_flow_scrubs_candidate_before_ending_recruitment(self):
+        source = read("game/scripts/events/recruitment_flow.rpy")
+        self.assertEqual(source.count("remove_unhired_candidate_from_buildings()"), 2)
+        scrub_at = source.rfind("remove_unhired_candidate_from_buildings()")
+        clear_at = source.index('clear_restricted_recruitment_context("resume_complete")')
+        # Resume path must scrub while current_recruitment_worker is still set.
+        self.assertLess(scrub_at, clear_at)
+
+
 if __name__ == "__main__":
     unittest.main()

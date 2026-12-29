@@ -1,14 +1,18 @@
-From 03780847b813d81a3de35c5bdbe53822f88cee28 Mon Sep 17 00:00:00 2001
+From 588d992b7629e1dea31bc8260b4507229acb5307 Mon Sep 17 00:00:00 2001
 From: Arena Agent <agent@arena.invalid>
-Date: Tue, 29 Dec 2026 21:21:36 +0000
+Date: Tue, 29 Dec 2026 22:22:56 +0000
 Subject: [PATCH] fix: recruitment sentinel crash, log-spam gates, Christmas
  features
 
-Changes on top of upstream 3421a17. See docs/CHRISTMAS_FIXES_2026-12-29.md
-in the khobaucam/fm repo for the full description.
+Changes on top of the current upstream base. See docs/CHRISTMAS_FIXES_2026-12-29.md in the khobaucam/fm repo.
+
+Follow-up: role assignment from Examine Worker no longer ends
+recruitment (_fm_void_call wraps the True/False-returning assignment
+helpers at screen call sites; unhired candidates are scrubbed from
+buildings when recruitment ends).
 ---
  Fantasy_Manager_Safe_Mode.cmd                 |  14 +
- docs/CHRISTMAS_FIXES_2026-12-29.md            | 159 +++++
+ docs/CHRISTMAS_FIXES_2026-12-29.md            | 183 ++++++
  .../events/events_character_arcs_sfw.json     | 249 ++++++++
  game/data/events/events_special.json          | 105 +++-
  .../recruit/event_recruit_unique_workers.json |  82 +++
@@ -21,23 +25,23 @@ in the khobaucam/fm repo for the full description.
  .../scripts/core/gameplay_improvements_ui.rpy |  10 +-
  game/scripts/core/options.rpy                 |  14 +
  game/scripts/core/personal_time.rpy           | 154 +++++
- game/scripts/core/screens.rpy                 |  55 +-
+ game/scripts/core/screens.rpy                 |  65 +-
  game/scripts/events/event_visuals.rpy         | 261 +++++---
  game/scripts/events/events.rpy                |   4 +-
  game/scripts/events/events_logic.rpy          |  12 +-
- game/scripts/events/recruitment_flow.rpy      |   9 +
- game/scripts/events/recruitment_functions.rpy |   9 +-
+ game/scripts/events/recruitment_flow.rpy      |  11 +
+ game/scripts/events/recruitment_functions.rpy |  39 +-
  game/scripts/lanista/lanista_complete.rpy     |  12 +-
  game/scripts/main_flow.rpy                    |   9 +
  game/scripts/save_snapshot.rpy                |  35 ++
- game/scripts/script.rpy                       |  95 +--
+ game/scripts/script.rpy                       | 110 ++--
  game/scripts/tutorial_system.rpy              |  26 +
  game/scripts/workers/worker_interactions.rpy  |   6 +-
  game/scripts/yvara/yvara_complete.rpy         |   8 +-
  tests/fixtures/event_arc_reviews.json         |  18 +
- tests/test_christmas_update_contracts.py      | 207 +++++++
+ tests/test_christmas_update_contracts.py      | 292 +++++++++
  tests/test_event_presentation_contracts.py    |   2 +-
- 30 files changed, 2158 insertions(+), 190 deletions(-)
+ 30 files changed, 2319 insertions(+), 195 deletions(-)
  create mode 100644 Fantasy_Manager_Safe_Mode.cmd
  create mode 100644 docs/CHRISTMAS_FIXES_2026-12-29.md
  create mode 100644 game/data/personal_time_scenes.json
@@ -66,10 +70,10 @@ index 0000000..c055ae7
 +)
 diff --git a/docs/CHRISTMAS_FIXES_2026-12-29.md b/docs/CHRISTMAS_FIXES_2026-12-29.md
 new file mode 100644
-index 0000000..e01d1cf
+index 0000000..d0b873b
 --- /dev/null
 +++ b/docs/CHRISTMAS_FIXES_2026-12-29.md
-@@ -0,0 +1,159 @@
+@@ -0,0 +1,183 @@
 +# Christmas fixes & feature implementation — 29 December 2026
 +
 +Built on upstream `Horologist1/fantasy-manager` @ `3421a17` (0.9.6.2t1),
@@ -229,6 +233,30 @@ index 0000000..e01d1cf
 +  stale; on a read-only install this is noisy but non-fatal (the game
 +  continued). No code change — keep the install directory writable or ship
 +  precompiled `.rpyc`/`game/cache`.
++
++## 8. Follow-up fix: role assignment from Examine Worker ended recruitment
++
++Ren'Py ends the current interaction whenever a `Function(...)` action
++returns a non-None value. `add_worker_to_building` and `set_worker_job`
++return `True`/`False`, and the assignment buttons in `job_selection` /
++`building_selection` called them bare. During recruitment the choice loop
++waits on `call screen recruitment_choice_screen`; assigning a role to the
++examined candidate therefore ended that interaction with `True`, which the
++flow treated as a dismissal — `can_recruit_today` was consumed and the
++player was jumped back to `tavern_screen`.
++
++Fix: those five call sites now route through `_fm_void_call(...)`
++(`script.rpy`), which runs the helper and discards its result, so the
++interaction continues and closing Examine returns to the recruitment
++choices with the day's quota intact. Python-level callers (batch assign,
++upstream invariants tests) keep the original `True`/`False` contract.
++
++Related cleanup: a candidate pre-assigned during Examine but never hired
++would otherwise linger in a building's `assigned_servants` as a ghost.
++`remove_unhired_candidate_from_buildings()` (`recruitment_functions.rpy`)
++detaches such a candidate when recruitment ends; hired workers are never
++touched. It runs in both flow exits (start + resume), before the
++recruitment context is cleared.
 diff --git a/game/data/events/events_character_arcs_sfw.json b/game/data/events/events_character_arcs_sfw.json
 index 9ffae7f..9e96e29 100644
 --- a/game/data/events/events_character_arcs_sfw.json
@@ -1866,7 +1894,7 @@ index 0000000..52b57dc
 +                action Return()
 +    key "K_BACKSPACE" action Return()
 diff --git a/game/scripts/core/screens.rpy b/game/scripts/core/screens.rpy
-index d72e47c..bb84bb4 100644
+index d72e47c..6611220 100644
 --- a/game/scripts/core/screens.rpy
 +++ b/game/scripts/core/screens.rpy
 @@ -1835,6 +1835,15 @@ screen load():
@@ -1885,6 +1913,24 @@ index d72e47c..bb84bb4 100644
          ## Load slots. FileLoad explicitly: FileAction resolves by the current
          ## screen name and would silently become a native FileSave (bypassing
          ## the snapshot sidecar) if this block were reused outside "load".
+@@ -3891,7 +3900,7 @@ screen job_selection(worker):
+                                     text_hover_color gui.journal_hover_color
+                                     sensitive True
+                                     action [
+-                                        Function(add_worker_to_building, worker, b_name),
++                                        Function(_fm_void_call, add_worker_to_building, worker, b_name),
+                                         Hide("job_selection"),
+                                         Show("job_selection", worker=worker)
+                                     ]
+@@ -3920,7 +3929,7 @@ screen job_selection(worker):
+                                 sensitive True
+                                 action [
+                                     # CRITICAL: Use function to set job, ensuring we modify the real dict
+-                                    Function(set_worker_job, worker, building_name, "unassigned"),
++                                    Function(_fm_void_call, set_worker_job, worker, building_name, "unassigned"),
+                                     # Clear autorest state when manually unassigning
+                                     Function(clear_worker_autorest_state, worker),
+                                     Hide("job_selection")
 @@ -3969,6 +3978,7 @@ screen job_selection(worker):
                                      avg_skill = (total // count) if count > 0 else 0
                                      _is_rest_prof = str(profession.get("id", "")).strip().lower() == "rest"
@@ -1901,6 +1947,18 @@ index d72e47c..bb84bb4 100644
                                  $ max_limit = get_max_daily_workers(building, profession)
                                  # Count workers with this specific job - use servant_jobs as source of truth
                                  # Only count if the worker actually exists and is assigned to this building
+@@ -4054,9 +4065,9 @@ screen job_selection(worker):
+                                             unhovered SetScreenVariable("_job_tt_text", "")
+                                             action [
+                                                 # Add worker to building with dedup protection
+-                                                Function(add_worker_to_building, worker, building_name),
++                                                Function(_fm_void_call, add_worker_to_building, worker, building_name),
+                                                 # CRITICAL: Use function to set job, ensuring we modify the real dict
+-                                                Function(set_worker_job, worker, building_name, profession["id"]),
++                                                Function(_fm_void_call, set_worker_job, worker, building_name, profession["id"]),
+                                                 # Clear autorest state when manually changing profession
+                                                 Function(clear_worker_autorest_state, worker),
+                                                 # Auto-equip best items for new profession if worker has auto_equip on
 @@ -4073,7 +4084,7 @@ screen job_selection(worker):
                                              text "{size=20}{color=#7a4b2a}[_prof_blurb]{/color}{/size}":
                                                  xsize 500
@@ -1919,6 +1977,15 @@ index d72e47c..bb84bb4 100644
                                                  xsize 500
                                                  xalign 0.0
                          else:
+@@ -6490,7 +6501,7 @@ screen building_selection(worker, return_to_workers=True):
+                                 action [
+                                     Function(remove_worker_from_building, worker),
+                                     # Add worker to building with dedup protection
+-                                    Function(add_worker_to_building, worker, building_name),
++                                    Function(_fm_void_call, add_worker_to_building, worker, building_name),
+                                     Hide("building_selection"),
+                                     If(return_to_workers, Show("workers"), NullAction())
+                                 ]
 @@ -9053,28 +9064,25 @@ screen adjust_comfort(worker):
                              text "Adjust Comfort:" size font_size(24) color gui.journal_text_color
                              hbox:
@@ -2800,10 +2867,26 @@ index 6cebe3d..dc61610 100644
                      # Original filtering logic
                      if not persistent.nsfw_enabled and content_object_is_restricted(event):
 diff --git a/game/scripts/events/recruitment_flow.rpy b/game/scripts/events/recruitment_flow.rpy
-index 41339d8..25bddb1 100644
+index 41339d8..366d5b8 100644
 --- a/game/scripts/events/recruitment_flow.rpy
 +++ b/game/scripts/events/recruitment_flow.rpy
-@@ -397,6 +397,15 @@ label recruitment_event_flow(event, worker):
+@@ -218,6 +218,7 @@ label start_recruitment_system:
+     else:
+         call recruitment_event_simple(selected_event, selected_worker) from _call_recruitment_event_simple
+     # Clear recruitment context, consume the day's attempt, and return to tavern
++    $ remove_unhired_candidate_from_buildings()
+     $ store.can_recruit_today = False
+     $ store.in_recruitment = False
+     jump tavern_screen
+@@ -254,6 +255,7 @@ label resume_content_filtered_recruitment:
+     else:
+         call recruitment_event_simple(_resume_event, _resume_worker) from _call_resumed_recruitment_event_simple
+     $ store.can_recruit_today = False
++    $ remove_unhired_candidate_from_buildings()
+     $ clear_restricted_recruitment_context("resume_complete")
+     jump tavern_screen
+ 
+@@ -397,6 +399,15 @@ label recruitment_event_flow(event, worker):
              # User returned from worker details - go back to choices
              jump recruitment_choice_loop
  
@@ -2820,10 +2903,47 @@ index 41339d8..25bddb1 100644
              return
      
 diff --git a/game/scripts/events/recruitment_functions.rpy b/game/scripts/events/recruitment_functions.rpy
-index b10a808..ea8f6d0 100644
+index b10a808..6f9862c 100644
 --- a/game/scripts/events/recruitment_functions.rpy
 +++ b/game/scripts/events/recruitment_functions.rpy
-@@ -381,6 +381,11 @@ init python:
+@@ -81,6 +81,36 @@ init python:
+             for w in (getattr(store, "workers", None) or [])
+         )
+ 
++    def remove_unhired_candidate_from_buildings():
++        """Detach a never-hired candidate from building rosters.
++
++        Examine Worker allows pre-assigning a building/role to a candidate
++        who is not on the roster yet. If recruitment then ends without a
++        hire, drop that candidate from assigned_servants/servant_jobs so no
++        ghost worker lingers in the building. Roster workers are untouched.
++        """
++        candidate = getattr(store, "current_recruitment_worker", None)
++        if not (candidate and hasattr(candidate, "get")):
++            return
++        name = candidate.get("name")
++        if not name:
++            return
++        if _recruitment_worker_already_hired(candidate):
++            return
++        for bdata in (getattr(store, "available_buildings", None) or {}).values():
++            if not hasattr(bdata, "get"):
++                continue
++            served = bdata.get("assigned_servants") or []
++            kept = [w for w in served if not (hasattr(w, "get") and w.get("name") == name)]
++            if len(kept) != len(served):
++                try:
++                    served[:] = kept
++                except TypeError:
++                    bdata["assigned_servants"] = kept
++            jobs = bdata.get("servant_jobs")
++            if isinstance(jobs, dict):
++                jobs.pop(name, None)
++
+     def purge_recruitment_transients(reason="stale_context"):
+         """Unconditionally drop every serialized recruitment transient.
+ 
+@@ -381,6 +411,11 @@ init python:
          """
          Process a recruitment event choice and return the outcome.
          """
@@ -2835,7 +2955,7 @@ index b10a808..ea8f6d0 100644
          effect = choice_data.get("effect", {})
          condition = choice_data.get("condition")
          
-@@ -551,8 +556,8 @@ init python:
+@@ -551,8 +586,8 @@ init python:
          Apply recruitment event effects and return applied values for message formatting.
          """
          applied_values = {}
@@ -2954,7 +3074,7 @@ index 53a523f..0ca1408 100644
          """Save snapshot first; only save if snapshot succeeds."""
          def __init__(self, slot_num, confirm=False):
 diff --git a/game/scripts/script.rpy b/game/scripts/script.rpy
-index a26448d..35d4efc 100644
+index a26448d..95db4ec 100644
 --- a/game/scripts/script.rpy
 +++ b/game/scripts/script.rpy
 @@ -306,7 +306,9 @@ init python:
@@ -3239,6 +3359,28 @@ index a26448d..35d4efc 100644
                  return False # Fallback eval failed
  
          except Exception as e:
+@@ -3915,6 +3938,21 @@ init python:
+             pass
+         return True
+ 
++    def _fm_void_call(fn, *args, **kwargs):
++        """Call fn(*args, **kwargs) and discard its result (return None).
++
++        Ren'Py ends the current interaction with any non-None value a
++        Function action returns. The assignment helpers
++        (add_worker_to_building / set_worker_job) return True/False, so
++        assigning a role from Examine Worker during recruitment handed
++        True to the `call screen` in recruitment_flow, which read it as
++        "cancel recruitment": the day's recruit quota was consumed and
++        the player was dumped back at the tavern. Wrap those calls in
++        screens that can be shown over a `call screen`.
++        """
++        fn(*args, **kwargs)
++        return None
++
+     def clear_worker_autorest_state(worker):
+         """Clear a stale reservation after leaving Rest or changing assignment."""
+         if not worker or not hasattr(worker, "get"):
 diff --git a/game/scripts/tutorial_system.rpy b/game/scripts/tutorial_system.rpy
 index aeb99ff..545ca6e 100644
 --- a/game/scripts/tutorial_system.rpy
@@ -3359,10 +3501,10 @@ index 994e80b..02e3e5b 100644
  }
 diff --git a/tests/test_christmas_update_contracts.py b/tests/test_christmas_update_contracts.py
 new file mode 100644
-index 0000000..83a3413
+index 0000000..7a91c87
 --- /dev/null
 +++ b/tests/test_christmas_update_contracts.py
-@@ -0,0 +1,207 @@
+@@ -0,0 +1,292 @@
 +"""Contracts for the 2026-12-29 fixes + Christmas-update features.
 +
 +Covers the crash root cause from the 0.9.6.2 traceback (a bare Return()
@@ -3566,6 +3708,91 @@ index 0000000..83a3413
 +        block = block[:block.index("Maximum Comfort Reached")]
 +        self.assertEqual(block.count('style "fm_panel_button"'), 2)
 +        self.assertLess(block.index('textbutton "-"'), block.index('textbutton "+"'))
++
++
++class RecruitmentExamineAssignmentTests(unittest.TestCase):
++    """Assigning a role from Examine Worker must not end recruitment.
++
++    Ren'Py ends the current interaction when a Function action returns a
++    non-None value. add_worker_to_building/set_worker_job return
++    True/False, so mid-recruitment assignment handed True to the
++    `call screen` running recruitment_choice_loop; the flow read that as
++    a dismissal, consumed the day's recruit quota and jumped to the
++    tavern. The screen call sites now discard the result via
++    _fm_void_call, and an unhired candidate pre-assigned to a building is
++    scrubbed when recruitment ends without a hire.
++    """
++
++    def test_void_call_discards_function_result(self):
++        source = read("game/scripts/script.rpy")
++        namespace = {}
++        fn = extract_function(source, "_fm_void_call", namespace)
++        calls = []
++
++        def fake(*args, **kwargs):
++            calls.append((args, kwargs))
++            return True
++
++        self.assertIsNone(fn(fake, "worker", "Building 1", job="dealer"))
++        self.assertEqual(calls, [(("worker", "Building 1"), {"job": "dealer"})])
++        self.assertIsNone(fn(fake))
++        with self.assertRaises(ZeroDivisionError):
++            fn(lambda: 1 / 0)
++
++    def test_assignment_sites_wrap_result_returning_helpers(self):
++        source = read("game/scripts/core/screens.rpy")
++        self.assertNotRegex(
++            source, r"Function\((?:add_worker_to_building|set_worker_job),"
++        )
++        self.assertEqual(source.count("Function(_fm_void_call, add_worker_to_building,"), 3)
++        self.assertEqual(source.count("Function(_fm_void_call, set_worker_job,"), 2)
++
++    def test_unhired_candidate_scrubbed_from_buildings(self):
++        source = read("game/scripts/events/recruitment_functions.rpy")
++        candidate = {"name": "Cand"}
++        other = {"name": "Other"}
++        building = {
++            "assigned_servants": [candidate, other],
++            "servant_jobs": {"Cand": "dealer", "Other": "rest"},
++        }
++        store = SimpleNamespace(
++            current_recruitment_worker=candidate,
++            workers=[],
++            available_buildings={"Building 1": building},
++        )
++        namespace = {"store": store}
++        extract_function(source, "_recruitment_worker_already_hired", namespace)
++        fn = extract_function(source, "remove_unhired_candidate_from_buildings", namespace)
++        fn()
++        self.assertEqual(building["assigned_servants"], [other])
++        self.assertEqual(building["servant_jobs"], {"Other": "rest"})
++
++    def test_hired_worker_is_never_scrubbed(self):
++        source = read("game/scripts/events/recruitment_functions.rpy")
++        roster_worker = {"name": "Cand"}
++        building = {
++            "assigned_servants": [roster_worker],
++            "servant_jobs": {"Cand": "dealer"},
++        }
++        store = SimpleNamespace(
++            current_recruitment_worker=roster_worker,
++            workers=[roster_worker],
++            available_buildings={"Building 1": building},
++        )
++        namespace = {"store": store}
++        extract_function(source, "_recruitment_worker_already_hired", namespace)
++        fn = extract_function(source, "remove_unhired_candidate_from_buildings", namespace)
++        fn()
++        self.assertEqual(building["assigned_servants"], [roster_worker])
++        self.assertEqual(building["servant_jobs"], {"Cand": "dealer"})
++
++    def test_flow_scrubs_candidate_before_ending_recruitment(self):
++        source = read("game/scripts/events/recruitment_flow.rpy")
++        self.assertEqual(source.count("remove_unhired_candidate_from_buildings()"), 2)
++        scrub_at = source.rfind("remove_unhired_candidate_from_buildings()")
++        clear_at = source.index('clear_restricted_recruitment_context("resume_complete")')
++        # Resume path must scrub while current_recruitment_worker is still set.
++        self.assertLess(scrub_at, clear_at)
 +
 +
 +if __name__ == "__main__":

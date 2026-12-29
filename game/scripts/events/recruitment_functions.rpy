@@ -81,6 +81,36 @@ init python:
             for w in (getattr(store, "workers", None) or [])
         )
 
+    def remove_unhired_candidate_from_buildings():
+        """Detach a never-hired candidate from building rosters.
+
+        Examine Worker allows pre-assigning a building/role to a candidate
+        who is not on the roster yet. If recruitment then ends without a
+        hire, drop that candidate from assigned_servants/servant_jobs so no
+        ghost worker lingers in the building. Roster workers are untouched.
+        """
+        candidate = getattr(store, "current_recruitment_worker", None)
+        if not (candidate and hasattr(candidate, "get")):
+            return
+        name = candidate.get("name")
+        if not name:
+            return
+        if _recruitment_worker_already_hired(candidate):
+            return
+        for bdata in (getattr(store, "available_buildings", None) or {}).values():
+            if not hasattr(bdata, "get"):
+                continue
+            served = bdata.get("assigned_servants") or []
+            kept = [w for w in served if not (hasattr(w, "get") and w.get("name") == name)]
+            if len(kept) != len(served):
+                try:
+                    served[:] = kept
+                except TypeError:
+                    bdata["assigned_servants"] = kept
+            jobs = bdata.get("servant_jobs")
+            if isinstance(jobs, dict):
+                jobs.pop(name, None)
+
     def purge_recruitment_transients(reason="stale_context"):
         """Unconditionally drop every serialized recruitment transient.
 

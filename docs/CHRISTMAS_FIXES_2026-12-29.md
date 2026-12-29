@@ -157,3 +157,27 @@ purpose — contract tests extract it wholesale into a stub namespace.
   stale; on a read-only install this is noisy but non-fatal (the game
   continued). No code change — keep the install directory writable or ship
   precompiled `.rpyc`/`game/cache`.
+
+## 8. Follow-up fix: role assignment from Examine Worker ended recruitment
+
+Ren'Py ends the current interaction whenever a `Function(...)` action
+returns a non-None value. `add_worker_to_building` and `set_worker_job`
+return `True`/`False`, and the assignment buttons in `job_selection` /
+`building_selection` called them bare. During recruitment the choice loop
+waits on `call screen recruitment_choice_screen`; assigning a role to the
+examined candidate therefore ended that interaction with `True`, which the
+flow treated as a dismissal — `can_recruit_today` was consumed and the
+player was jumped back to `tavern_screen`.
+
+Fix: those five call sites now route through `_fm_void_call(...)`
+(`script.rpy`), which runs the helper and discards its result, so the
+interaction continues and closing Examine returns to the recruitment
+choices with the day's quota intact. Python-level callers (batch assign,
+upstream invariants tests) keep the original `True`/`False` contract.
+
+Related cleanup: a candidate pre-assigned during Examine but never hired
+would otherwise linger in a building's `assigned_servants` as a ghost.
+`remove_unhired_candidate_from_buildings()` (`recruitment_functions.rpy`)
+detaches such a candidate when recruitment ends; hired workers are never
+touched. It runs in both flow exits (start + resume), before the
+recruitment context is cleared.
